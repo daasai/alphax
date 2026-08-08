@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { List } from "lucide-react";
 import { AiMessage } from "@/components/ask/AiMessage";
 import { SearchProgress } from "@/components/ask/SearchProgress";
 import { GlobalAskBar } from "@/components/shell/GlobalAskBar";
@@ -157,6 +158,7 @@ export default function ConversationsPage() {
   const isAsking = useAppStore((s) => s.isAsking);
 
   const [showArchived, setShowArchived] = useState(false);
+  const [showMobileList, setShowMobileList] = useState(false);
 
   const activeList = sortConversations(conversations.filter((c) => !c.archived));
   const archivedList = sortConversations(conversations.filter((c) => c.archived));
@@ -184,60 +186,99 @@ export default function ConversationsPage() {
     [active?.id, isAsking, rerun],
   );
 
+  const conversationSidebar = (
+    <>
+      <div className="border-b border-outline-variant/60 px-4 py-3 font-display text-sm font-semibold">
+        对话
+      </div>
+      {archivedList.length > 0 && (
+        <div className="border-b border-outline-variant/60 px-3 py-2">
+          <button
+            type="button"
+            onClick={() => setShowArchived((v) => !v)}
+            className="text-xs text-on-surface-variant hover:text-primary"
+          >
+            已归档 ({archivedList.length})
+            <span className="ml-1">{showArchived ? "▾" : "▸"}</span>
+          </button>
+        </div>
+      )}
+      <div className="custom-scrollbar flex-1 overflow-y-auto p-2">
+        {conversations.length === 0 ? (
+          <p className="px-2 py-6 text-center text-xs text-on-surface-variant">
+            在下方提问栏开始一条新对话。
+          </p>
+        ) : (
+          <>
+            {activeList.map((c) => (
+              <ConversationItem
+                key={c.id}
+                conv={c}
+                isActive={active?.id === c.id}
+                onSelect={() => {
+                  setActive(c.id);
+                  setShowMobileList(false);
+                }}
+              />
+            ))}
+            {archivedList.length > 0 && showArchived && (
+              <div className="mt-2 border-t border-outline-variant/40 pt-2">
+                <div className="mb-1 px-2 text-[11px] font-medium text-on-surface-variant">
+                  已归档 ({archivedList.length})
+                </div>
+                {archivedList.map((c) => (
+                  <ConversationItem
+                    key={c.id}
+                    conv={c}
+                    isActive={active?.id === c.id}
+                    onSelect={() => {
+                      setActive(c.id);
+                      setShowMobileList(false);
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </>
+  );
+
   return (
     <div className="flex h-full">
       <aside className="hidden w-64 shrink-0 border-r border-outline-variant/60 bg-surface-container-lowest md:flex md:flex-col">
-        <div className="border-b border-outline-variant/60 px-4 py-3 font-display text-sm font-semibold">
-          对话
-        </div>
-        {archivedList.length > 0 && (
-          <div className="border-b border-outline-variant/60 px-3 py-2">
-            <button
-              type="button"
-              onClick={() => setShowArchived((v) => !v)}
-              className="text-xs text-on-surface-variant hover:text-primary"
-            >
-              已归档 ({archivedList.length})
-              <span className="ml-1">{showArchived ? "▾" : "▸"}</span>
-            </button>
-          </div>
-        )}
-        <div className="custom-scrollbar flex-1 overflow-y-auto p-2">
-          {conversations.length === 0 ? (
-            <p className="px-2 py-6 text-center text-xs text-on-surface-variant">
-              在下方提问栏开始一条新对话。
-            </p>
-          ) : (
-            <>
-              {activeList.map((c) => (
-                <ConversationItem
-                  key={c.id}
-                  conv={c}
-                  isActive={active?.id === c.id}
-                  onSelect={() => setActive(c.id)}
-                />
-              ))}
-              {archivedList.length > 0 && showArchived && (
-                <div className="mt-2 border-t border-outline-variant/40 pt-2">
-                  <div className="mb-1 px-2 text-[11px] font-medium text-on-surface-variant">
-                    已归档 ({archivedList.length})
-                  </div>
-                  {archivedList.map((c) => (
-                    <ConversationItem
-                      key={c.id}
-                      conv={c}
-                      isActive={active?.id === c.id}
-                      onSelect={() => setActive(c.id)}
-                    />
-                  ))}
-                </div>
-              )}
-            </>
-          )}
-        </div>
+        {conversationSidebar}
       </aside>
 
+      {showMobileList && (
+        <div className="fixed inset-0 z-40 flex md:hidden">
+          <button
+            type="button"
+            className="absolute inset-0 bg-black/40"
+            aria-label="关闭对话列表"
+            onClick={() => setShowMobileList(false)}
+          />
+          <aside className="relative flex w-[min(85vw,20rem)] flex-col bg-surface-container-lowest shadow-xl">
+            {conversationSidebar}
+          </aside>
+        </div>
+      )}
+
       <div className="relative flex min-w-0 flex-1 flex-col">
+        <header className="flex min-h-11 shrink-0 items-center gap-2 border-b border-outline-variant/60 px-4 py-2 md:hidden">
+          <button
+            type="button"
+            onClick={() => setShowMobileList(true)}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low"
+            aria-label="打开对话列表"
+          >
+            <List className="h-5 w-5" />
+          </button>
+          <h1 className="min-w-0 flex-1 truncate font-display text-sm font-semibold text-on-surface">
+            {active?.title ?? "对话"}
+          </h1>
+        </header>
         <div className="custom-scrollbar flex-1 overflow-y-auto px-4 py-6 pb-36 lg:px-10">
           <div className="mx-auto max-w-3xl space-y-5">
             {!active && (

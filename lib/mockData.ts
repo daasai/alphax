@@ -133,7 +133,7 @@ export const RESEARCH_QUESTIONS: ResearchQuestion[] = [
 ];
 
 export const HISTORY_ITEMS: HistoryItem[] = [
-  { id: "h1", title: "通信设备里市盈率低于40的股票", preview: "14 条结果 · 工业富联、中兴通讯…", createdAt: "2026-08-04T13:20:00Z", pinned: true, type: "search" },
+  { id: "h1", title: "通信设备市盈率低于30筛选", preview: "8 条结果 · 工业富联、中兴通讯…", createdAt: "2026-08-04T13:20:00Z", pinned: true, type: "search" },
   { id: "h2", title: "我的组合相对市场表现如何？", preview: "相对沪深300 +0.39% · 归因已就绪", createdAt: "2026-08-04T11:05:00Z", pinned: false, type: "analysis" },
   { id: "h3", title: "引导我 · 好股票", preview: "已澄清成长目标 · 后续问题", createdAt: "2026-08-03T16:40:00Z", pinned: false, type: "conversation" },
   { id: "h4", title: "每日快照", preview: "持仓上涨 1.78% · 2 个异动", createdAt: "2026-08-03T09:10:00Z", pinned: false, type: "conversation" },

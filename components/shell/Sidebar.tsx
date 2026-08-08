@@ -30,7 +30,7 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="flex h-full w-14 flex-col items-center border-r border-outline-variant/60 bg-surface-container-lowest py-3">
+    <aside className="hidden h-full w-14 shrink-0 flex-col items-center border-r border-outline-variant/60 bg-surface-container-lowest py-3 md:flex">
       <Link
         href="/dashboard"
         className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-on-primary"
@@ -72,6 +72,15 @@ export function Sidebar() {
           title="个人资料"
         >
           XM
+        </div>
+        <div
+          title="仅供研究参考，数据可能延迟或不完整，不构成投资建议"
+          className="cursor-default select-none px-1 text-center text-[9px] leading-tight text-outline opacity-70"
+          style={{ writingMode: "horizontal-tb" }}
+        >
+          研究参考
+          <br />
+          非投资建议
         </div>
       </div>
     </aside>

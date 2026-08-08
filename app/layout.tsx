@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Montserrat } from "next/font/google";
 import { AlertBootstrap } from "@/components/shell/AlertBootstrap";
+import { MobileBottomNav } from "@/components/shell/MobileBottomNav";
 import { Sidebar } from "@/components/shell/Sidebar";
 import "./globals.css";
 
@@ -31,7 +32,8 @@ export default function RootLayout({
         <AlertBootstrap />
         <div className="flex h-full">
           <Sidebar />
-          <main className="relative min-w-0 flex-1 overflow-hidden">{children}</main>
+          <main className="relative min-w-0 flex-1 overflow-hidden pb-14 md:pb-0">{children}</main>
+          <MobileBottomNav />
         </div>
       </body>
     </html>

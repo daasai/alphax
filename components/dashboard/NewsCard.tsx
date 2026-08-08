@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type NewsItem = {
   id: string;
@@ -14,16 +14,26 @@ type NewsItem = {
 export function NewsCard() {
   const [items, setItems] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
-  useEffect(() => {
+  const loadNews = useCallback(() => {
+    setLoading(true);
+    setError(false);
     void fetch("/api/market/news")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error("fetch failed");
+        return r.json();
+      })
       .then((data: { items: NewsItem[] }) => {
         setItems(data.items ?? []);
-        setLoading(false);
       })
-      .catch(() => setLoading(false));
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    loadNews();
+  }, [loadNews]);
 
   const formatDate = (d: string) => {
     if (!d || d.length !== 8) return d;
@@ -36,7 +46,22 @@ export function NewsCard() {
         披露与动态
       </div>
       {loading ? (
-        <p className="mt-3 text-xs text-on-surface-variant">加载中…</p>
+        <ul className="mt-3 space-y-3">
+          {[0, 1, 2].map((i) => (
+            <li key={i} className="space-y-2">
+              <div className="h-4 w-3/4 animate-pulse rounded bg-surface-container-low" />
+              <div className="h-3 w-1/2 animate-pulse rounded bg-surface-container-low" />
+            </li>
+          ))}
+        </ul>
+      ) : error ? (
+        <button
+          type="button"
+          onClick={loadNews}
+          className="mt-3 text-xs text-on-surface-variant hover:text-primary"
+        >
+          数据暂时不可用 · 重试
+        </button>
       ) : items.length === 0 ? (
         <p className="mt-3 text-xs text-on-surface-variant">暂无近期披露</p>
       ) : (

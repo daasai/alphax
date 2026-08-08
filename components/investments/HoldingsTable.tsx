@@ -91,8 +91,8 @@ export function HoldingsTable({
         <span className="text-xs text-on-surface-variant">{filtered.length} 条</span>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest">
-        <table className="w-full text-left text-sm">
+      <div className="overflow-x-auto rounded-xl border border-outline-variant bg-surface-container-lowest">
+        <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="border-b border-outline-variant/60 text-[11px] uppercase tracking-wide text-on-surface-variant">
               {(

@@ -29,6 +29,34 @@ export function ScreeningResultTable({
   onRerun?: () => void;
 }) {
   const saveSearchFromResult = useAppStore((s) => s.saveSearchFromResult);
+  const savedSearches = useAppStore((s) => s.savedSearches);
+
+  // Delta comparison: when rerunning a saved search, compute what changed
+  const snapshotCodes = useMemo(() => {
+    if (!savedSearchId || isSnapshot) return null;
+    const saved = savedSearches.find((s) => s.id === savedSearchId);
+    if (!saved) return null;
+    const snapshotBlock = saved.result.blocks.find((b) => b.type === "result_table") as
+      | TableBlock
+      | undefined;
+    if (!snapshotBlock) return null;
+    return new Set(
+      snapshotBlock.rows.map((r) => String(r.tsCode ?? r.ts_code ?? "")),
+    );
+  }, [savedSearchId, isSnapshot, savedSearches]);
+
+  const currentCodes = useMemo(
+    () => new Set(block.rows.map((r) => String(r.tsCode ?? r.ts_code ?? ""))),
+    [block.rows],
+  );
+
+  const newEntries = snapshotCodes
+    ? block.rows.filter((r) => !snapshotCodes.has(String(r.tsCode ?? r.ts_code ?? "")))
+    : [];
+  const removedCount = snapshotCodes
+    ? [...snapshotCodes].filter((code) => !currentCodes.has(code)).length
+    : 0;
+
   const [compare, setCompare] = useState<string[]>([]);
   const [page, setPage] = useState(0);
   const [filter, setFilter] = useState("");
@@ -228,8 +256,9 @@ export function ScreeningResultTable({
                 const tsCode = String(row.tsCode ?? row.ts_code ?? "");
                 const checked = compare.includes(tsCode);
                 const sourceLabel = result.sources[0]?.provider ?? providerMode;
+                const isNew = snapshotCodes != null && !snapshotCodes.has(tsCode);
                 return (
-                  <tr key={ri} className="border-t border-outline-variant/40">
+                  <tr key={ri} className={`border-t border-outline-variant/40 ${isNew ? "bg-primary-fixed/20" : ""}`}>
                     <td className="px-3 py-2">
                       <input
                         type="checkbox"
@@ -243,6 +272,11 @@ export function ScreeningResultTable({
                     </td>
                     {visibleColumns.map((c) => (
                       <td key={c.key} className="px-3 py-2">
+                        {c.key === visibleColumns[0]?.key && isNew ? (
+                          <span className="mr-1 rounded bg-primary-fixed px-1 py-0.5 text-[9px] font-semibold text-primary">
+                            新入榜
+                          </span>
+                        ) : null}
                         {row[c.key] ?? "—"}
                       </td>
                     ))}
@@ -329,6 +363,18 @@ export function ScreeningResultTable({
         <p className="text-xs text-on-surface-variant">
           当前为保存时的快照。点「重跑」将用最新 fixture 数据生成新结果。
         </p>
+      )}
+
+      {snapshotCodes && (newEntries.length > 0 || removedCount > 0) && (
+        <div className="rounded-lg border border-outline-variant bg-surface-container-low px-3 py-2 text-xs text-on-surface-variant">
+          <span className="font-semibold">与快照对比：</span>
+          {newEntries.length > 0 && (
+            <span className="ml-1 text-primary">+{newEntries.length} 新入榜</span>
+          )}
+          {removedCount > 0 && (
+            <span className="ml-1 text-error">-{removedCount} 已离榜</span>
+          )}
+        </div>
       )}
     </div>
   );

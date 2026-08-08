@@ -62,7 +62,7 @@ test.describe("A-share golden paths", () => {
 
   test("clarify path for underspecified ask", async ({ page }) => {
     await ask(page, "毛利率怎么样");
-    await expect(page.getByText("需要澄清")).toBeVisible();
+    await expect(page.getByText("需要澄清").first()).toBeVisible();
   });
 
   test("guide me from search asks clarification with research follow-ups", async ({ page }) => {
@@ -152,7 +152,9 @@ test.describe("disclosure research surface", () => {
 
   test("disclosure ask from conversations", async ({ page }) => {
     await ask(page, "新易盛最近公告");
-    await expect(page.getByText("新易盛 披露").or(page.getByText("半年度报告"))).toBeVisible({
+    await expect(
+      page.getByText("新易盛 披露").or(page.getByText("半年度报告")).first(),
+    ).toBeVisible({
       timeout: 60_000,
     });
   });

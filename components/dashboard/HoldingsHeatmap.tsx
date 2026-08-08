@@ -33,7 +33,7 @@ export function HoldingsHeatmap() {
             key={t}
             type="button"
             onClick={() => setTab(t)}
-            className={`pb-2 text-xs font-semibold uppercase tracking-wide ${
+            className={`min-h-11 pb-2 text-xs font-semibold uppercase tracking-wide ${
               tab === t
                 ? "border-b-2 border-primary text-primary"
                 : "text-on-surface-variant"
@@ -67,7 +67,7 @@ export function HoldingsHeatmap() {
                   <div
                     key={h.ticker}
                     title={`${h.name} · 权重 ${h.weight}% · ${up ? "涨" : "跌"} ${Math.abs(h.changePct).toFixed(2)}%`}
-                    className={`flex flex-col items-center justify-center rounded-lg px-1 text-center ${span} ${
+                    className={`flex min-h-11 min-w-11 flex-col items-center justify-center rounded-lg px-1 text-center ${span} ${
                       up ? "bg-primary-fixed text-primary" : "bg-error-container text-on-error-container"
                     }`}
                   >

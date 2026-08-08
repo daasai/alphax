@@ -109,7 +109,7 @@ export default function InvestmentsPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="custom-scrollbar flex-1 overflow-y-auto px-6 py-6 pb-36 lg:px-10">
+      <div className="custom-scrollbar flex-1 overflow-y-auto px-4 py-6 pb-36 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-5xl">
           <h1 className="font-display text-2xl font-bold">投资</h1>
           <p className="mt-1 text-sm text-on-surface-variant">

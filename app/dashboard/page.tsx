@@ -11,7 +11,7 @@ import { USER_NAME } from "@/lib/mockData";
 export default function DashboardPage() {
   return (
     <div className="flex h-full flex-col">
-      <div className="custom-scrollbar flex-1 overflow-y-auto px-6 py-6 pb-36 lg:px-10">
+      <div className="custom-scrollbar flex-1 overflow-y-auto px-4 py-6 pb-36 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-5xl">
           <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-on-surface-variant">
             2026 年 8 月 4 日星期二
@@ -29,13 +29,13 @@ export default function DashboardPage() {
             <MarketTicker />
           </div>
 
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
             <PortfolioValueCard />
             <PortfolioVsMarketCard />
             <AlertsCard />
           </div>
 
-          <div className="mt-4 grid gap-3 lg:grid-cols-5">
+          <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-5">
             <div className="lg:col-span-3">
               <HoldingsHeatmap />
             </div>

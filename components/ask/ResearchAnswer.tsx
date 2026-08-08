@@ -62,6 +62,16 @@ function SourceDrawerPanel({
                 {s.provider} · {s.dataset}
                 {s.asOf ? ` · ${formatYmdDisplay(s.asOf)}` : ""}
               </div>
+              {s.url && (
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 block truncate text-[11px] text-primary hover:underline"
+                >
+                  {s.url}
+                </a>
+              )}
               {s.licenseNote ? (
                 <div className="mt-1 text-xs text-on-surface-variant">{s.licenseNote}</div>
               ) : null}

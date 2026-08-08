@@ -60,8 +60,8 @@ export function WatchlistTable({
         aria-label="搜索自选"
         className="rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-1.5 text-sm outline-none focus:border-primary"
       />
-      <div className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest">
-        <table className="w-full text-left text-sm">
+      <div className="overflow-x-auto rounded-xl border border-outline-variant bg-surface-container-lowest">
+        <table className="w-full min-w-[480px] text-left text-sm">
           <thead>
             <tr className="border-b border-outline-variant/60 text-[11px] uppercase text-on-surface-variant">
               {(
