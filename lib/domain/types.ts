@@ -265,6 +265,8 @@ export interface ResearchContext {
   portfolioId?: string;
   holdings?: PortfolioHoldingSnapshot[];
   asOf?: string;
+  /** Mutable accumulator for per-stage latency (ms) inside engine execution */
+  stageTimings?: { fetching: number; calculating: number };
 }
 
 export interface SnapshotQuery {

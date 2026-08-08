@@ -5,6 +5,7 @@ export const SEED_ALERTS: Omit<Alert, "read">[] = [
   {
     id: "alert-pe-spike",
     kind: "fact_change",
+    category: "price",
     title: "市盈率变动超过阈值",
     condition: "PE_TTM 日变动 ≥ 15%",
     affectedObject: "新易盛 (300502.SZ)",
@@ -17,6 +18,7 @@ export const SEED_ALERTS: Omit<Alert, "read">[] = [
   {
     id: "alert-disclosure",
     kind: "monitor_match",
+    category: "disclosure",
     title: "公告披露匹配关注条件",
     condition: "对象=中际旭创 · 来源=业绩预告",
     affectedObject: "中际旭创 (300308.SZ)",

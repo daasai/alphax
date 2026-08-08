@@ -1,9 +1,8 @@
 "use client";
 
 import { Lock } from "lucide-react";
-import { useAskSubmit } from "@/lib/useAskSubmit";
-import { useAppStore } from "@/lib/store";
 import { getDisclosureFeedCards, type DisclosureFeedCard } from "@/lib/research/disclosureFeed";
+import { useAskFollowUp } from "@/lib/useAskFollowUp";
 
 function DisclosureCard({ card, onOpen }: { card: DisclosureFeedCard; onOpen: (c: DisclosureFeedCard) => void }) {
   return (
@@ -35,18 +34,15 @@ function DisclosureCard({ card, onOpen }: { card: DisclosureFeedCard; onOpen: (c
 
 export function DisclosureResearchCards() {
   const cards = getDisclosureFeedCards();
-  const addContextChip = useAppStore((s) => s.addContextChip);
-  const { submit, isAsking } = useAskSubmit();
+  const { submit, isAsking } = useAskFollowUp();
 
   const open = async (card: DisclosureFeedCard) => {
     if (card.locked || isAsking) return;
-    addContextChip({
-      id: `ctx-${card.id}`,
-      kind: "holding",
-      label: card.securityName,
-      tsCode: card.tsCode,
-    });
-    await submit(`${card.securityName}最近公告有哪些？`);
+    await submit(
+      card.suggestedQuestion,
+      undefined,
+      `[document: ${card.title} ${card.tsCode} ${card.date}]`,
+    );
   };
 
   return (

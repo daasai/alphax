@@ -2,9 +2,12 @@ export type AlertReviewStatus = "pending_review" | "waiting_for_data" | "handled
 
 export type AlertKind = "fact_change" | "monitor_match" | "pending_review";
 
+export type AlertCategory = "price" | "disclosure" | "metric" | "system";
+
 export interface Alert {
   id: string;
   kind: AlertKind;
+  category?: AlertCategory;
   title: string;
   condition: string;
   affectedObject: string;

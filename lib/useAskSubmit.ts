@@ -26,14 +26,20 @@ export function useAskSubmit() {
   const submit = useCallback(
     async (
       raw: string,
-      opts?: { conversationId?: string; navigate?: boolean; appendUser?: boolean },
+      opts?: {
+        conversationId?: string;
+        navigate?: boolean;
+        appendUser?: boolean;
+        context?: string;
+      },
     ): Promise<{ conversationId: string; payload: AiPayload } | null> => {
       const text = raw.trim();
       if (!text || isAsking) return null;
 
       const researchContext = buildResearchContext();
       const contextSuffix = serializeContextForQuery(draftContextChips, researchContext);
-      const full = text + contextSuffix;
+      const docContext = opts?.context ? `\n\n${opts.context}` : "";
+      const full = text + docContext + contextSuffix;
       const intent = classifyIntent(text);
 
       let convId = opts?.conversationId;

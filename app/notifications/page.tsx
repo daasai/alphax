@@ -15,11 +15,27 @@ const REVIEW_LABEL: Record<string, string> = {
   handled: "已处理",
 };
 
+const ALERT_CATEGORIES = [
+  { id: "price", label: "价格变动" },
+  { id: "disclosure", label: "公告披露" },
+  { id: "metric", label: "指标预警" },
+  { id: "system", label: "系统通知" },
+] as const;
+
+const DEFAULT_ENABLED_CATEGORIES = new Set(ALERT_CATEGORIES.map((c) => c.id));
+
+function alertCategory(a: { category?: string }) {
+  return a.category ?? "system";
+}
+
 export default function NotificationsPage() {
   const [tab, setTab] = useState<"alerts" | "settings">("alerts");
   const [draft, setDraft] = useState<MonitorConditionDraft>({ ...DEFAULT_MONITOR_DRAFT });
   const [showPreview, setShowPreview] = useState(false);
   const [checking, setChecking] = useState(false);
+  const [enabledCategories, setEnabledCategories] = useState<Set<string>>(
+    () => new Set(DEFAULT_ENABLED_CATEGORIES),
+  );
 
   const alerts = useAppStore((s) => s.alerts) ?? [];
   const monitorConditions = useAppStore((s) => s.monitorConditions);
@@ -31,6 +47,19 @@ export default function NotificationsPage() {
   const { submit: followUp } = useAskFollowUp();
 
   const unreadCount = alerts.filter((a) => !a.read).length;
+  const filteredAlerts = alerts.filter((a) => enabledCategories.has(alertCategory(a)));
+
+  const toggleCategory = (id: string) => {
+    setEnabledCategories((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        next.add(id);
+      }
+      return next;
+    });
+  };
 
   const refresh = async () => {
     setChecking(true);
@@ -87,23 +116,29 @@ export default function NotificationsPage() {
           </div>
 
           {tab === "alerts" ? (
-            alerts.length === 0 ? (
+            filteredAlerts.length === 0 ? (
               <div className="mt-10 text-center">
-                <div className="font-display text-xl font-semibold">暂无提醒</div>
+                <div className="font-display text-xl font-semibold">
+                  {alerts.length === 0 ? "暂无提醒" : "当前类别下暂无提醒"}
+                </div>
                 <p className="mt-2 text-sm text-on-surface-variant">
-                  点击「手动刷新检查」以扫描 fixture 事实变化，或提出一个研究问题：
+                  {alerts.length === 0
+                    ? "点击「手动刷新检查」以扫描 fixture 事实变化，或提出一个研究问题："
+                    : "可在「设置」中调整通知类别筛选。"}
                 </p>
-                <button
-                  type="button"
-                  onClick={() => void followUp("通信设备里市盈率低于40的股票")}
-                  className="mt-5 rounded-full border border-outline-variant bg-surface-container-lowest px-4 py-2 text-sm font-medium text-on-surface-variant hover:border-primary/40 hover:text-primary"
-                >
-                  通信设备里市盈率低于40的股票
-                </button>
+                {alerts.length === 0 && (
+                  <button
+                    type="button"
+                    onClick={() => void followUp("通信设备里市盈率低于40的股票")}
+                    className="mt-5 rounded-full border border-outline-variant bg-surface-container-lowest px-4 py-2 text-sm font-medium text-on-surface-variant hover:border-primary/40 hover:text-primary"
+                  >
+                    通信设备里市盈率低于40的股票
+                  </button>
+                )}
               </div>
             ) : (
               <div className="mt-4 space-y-3">
-                {alerts.map((a) => (
+                {filteredAlerts.map((a) => (
                   <div
                     key={a.id}
                     className={`rounded-xl border px-4 py-3 ${
@@ -171,6 +206,34 @@ export default function NotificationsPage() {
             )
           ) : (
             <div className="mt-6 space-y-4">
+              <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+                <div className="text-sm font-semibold">通知类别与频率</div>
+                <p className="mt-1 text-xs text-on-surface-variant">
+                  选择在「提醒」标签页中显示的类别。
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {ALERT_CATEGORIES.map((c) => (
+                    <label
+                      key={c.id}
+                      className="inline-flex cursor-pointer items-center gap-2 text-sm"
+                    >
+                      <input
+                        type="checkbox"
+                        checked={enabledCategories.has(c.id)}
+                        onChange={() => toggleCategory(c.id)}
+                        className="h-4 w-4 rounded border-outline-variant accent-primary"
+                      />
+                      {c.label}
+                    </label>
+                  ))}
+                </div>
+                <div className="mt-3">
+                  <span className="inline-flex rounded-full bg-surface-container-low px-2.5 py-0.5 text-xs font-semibold text-on-surface-variant">
+                    检查频率：仅启动或手动刷新
+                  </span>
+                </div>
+              </div>
+
               <div>
                 <div className="text-sm font-semibold">已激活的关注条件</div>
                 <div className="mt-2 space-y-2">

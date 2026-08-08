@@ -4,6 +4,7 @@ import type { ResearchEngine } from "@/lib/domain/contracts";
 import type {
   DataWarning,
   Fact,
+  MarketData,
   QueryPlan,
   ResearchContext,
   ResearchResult,
@@ -18,6 +19,28 @@ function fid(prefix: string, value: unknown): string {
   return `${prefix}_${sha256(stableStringify(value)).slice(0, 10)}`;
 }
 
+function wrapMarketForTiming(market: MarketData, stageTimings: { fetching: number; calculating: number }) {
+  const timed = async <T>(fn: () => Promise<T>): Promise<T> => {
+    const s = Date.now();
+    const out = await fn();
+    stageTimings.fetching += Date.now() - s;
+    return out;
+  };
+  return {
+    searchSecurities: (query: string) => timed(() => market.searchSecurities(query)),
+    getSnapshot: (query: Parameters<MarketData["getSnapshot"]>[0]) =>
+      timed(() => market.getSnapshot(query)),
+    getSeries: (query: Parameters<MarketData["getSeries"]>[0]) =>
+      timed(() => market.getSeries(query)),
+    getDisclosures: (query: Parameters<MarketData["getDisclosures"]>[0]) =>
+      timed(() => market.getDisclosures(query)),
+    getIndexDaily: (
+      tsCode: string,
+      period: Parameters<MarketData["getIndexDaily"]>[1],
+    ) => timed(() => market.getIndexDaily(tsCode, period)),
+  } satisfies MarketData;
+}
+
 export function createResearchEngine(): ResearchEngine {
   const market = getMarketData();
 
@@ -28,8 +51,10 @@ export function createResearchEngine(): ResearchEngine {
       const sources: SourceRef[] = [];
       const blocks: ResultBlock[] = [];
       const warnings: DataWarning[] = [];
+      const stageTimings = context.stageTimings ?? { fetching: 0, calculating: 0 };
+      const engineStarted = Date.now();
 
-      if (plan.kind === "clarify") {
+      const market = wrapMarketForTiming(getMarketData(), stageTimings);
         return {
           runId,
           asOf: new Date().toISOString(),

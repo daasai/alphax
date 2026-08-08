@@ -48,6 +48,7 @@ export interface RunStore {
       tokensIn?: number;
       tokensOut?: number;
       latencyMs?: number;
+      stageLatencies?: Record<string, number>;
       errorClass?: string;
       errorMessage?: string;
       timelineEvent?: { at: string; status: RunStatus; note?: string };

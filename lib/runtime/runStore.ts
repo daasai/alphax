@@ -14,6 +14,7 @@ type Row = {
   tokensIn?: number;
   tokensOut?: number;
   latencyMs?: number;
+  stageLatencies?: Record<string, number>;
   errorClass?: string;
   errorMessage?: string;
   timelineJson: Array<{ at: string; status: RunStatus; note?: string }>;
@@ -52,6 +53,7 @@ export function createMemoryRunStore(): RunStore {
       if (patch.tokensIn !== undefined) row.tokensIn = patch.tokensIn;
       if (patch.tokensOut !== undefined) row.tokensOut = patch.tokensOut;
       if (patch.latencyMs !== undefined) row.latencyMs = patch.latencyMs;
+      if (patch.stageLatencies !== undefined) row.stageLatencies = patch.stageLatencies;
       if (patch.errorClass !== undefined) row.errorClass = patch.errorClass;
       if (patch.errorMessage !== undefined) row.errorMessage = patch.errorMessage;
       if (patch.timelineEvent) row.timelineJson.push(patch.timelineEvent);

@@ -3,7 +3,7 @@ import type { NextRequest } from "next/server";
 
 const PUBLIC_PREFIXES = ["/_next", "/favicon", "/api/market/indices"];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const code = process.env.BETA_ACCESS_CODE;
   if (!code) return NextResponse.next();
 
