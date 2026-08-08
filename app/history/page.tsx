@@ -21,16 +21,18 @@ export default function HistoryPage() {
   const startConversation = useAppStore((s) => s.startConversation);
   const appendMessage = useAppStore((s) => s.appendMessage);
   const [sort, setSort] = useState<"newest" | "oldest">("newest");
+  const [typeFilter, setTypeFilter] = useState<"all" | "conversation" | "search" | "analysis">("all");
   const [menuId, setMenuId] = useState<string | null>(null);
 
   const items = useMemo(() => {
-    const sorted = [...history].sort((a, b) => {
+    let list = typeFilter === "all" ? history : history.filter((h) => h.type === typeFilter);
+    const sorted = [...list].sort((a, b) => {
       const da = new Date(a.createdAt).getTime();
       const db = new Date(b.createdAt).getTime();
       return sort === "newest" ? db - da : da - db;
     });
     return sorted.sort((a, b) => Number(b.pinned) - Number(a.pinned));
-  }, [history, sort]);
+  }, [history, sort, typeFilter]);
 
   const openItem = (h: (typeof items)[number]) => {
     if (h.conversationId) {
@@ -74,17 +76,32 @@ export default function HistoryPage() {
                 跨对话、搜索与分析的活动记录——与交易页的资金流水不同。
               </p>
             </div>
-            <label className="text-xs text-on-surface-variant">
-              排序：{" "}
-              <select
-                value={sort}
-                onChange={(e) => setSort(e.target.value as "newest" | "oldest")}
-                className="ml-1 rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1.5 text-sm text-on-surface outline-none"
-              >
-                <option value="newest">最新</option>
-                <option value="oldest">最早</option>
-              </select>
-            </label>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="text-xs text-on-surface-variant">
+                类型：{" "}
+                <select
+                  value={typeFilter}
+                  onChange={(e) => setTypeFilter(e.target.value as typeof typeFilter)}
+                  className="ml-1 rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1.5 text-sm text-on-surface outline-none"
+                >
+                  <option value="all">全部</option>
+                  <option value="conversation">对话</option>
+                  <option value="search">搜索</option>
+                  <option value="analysis">分析</option>
+                </select>
+              </label>
+              <label className="text-xs text-on-surface-variant">
+                排序：{" "}
+                <select
+                  value={sort}
+                  onChange={(e) => setSort(e.target.value as "newest" | "oldest")}
+                  className="ml-1 rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1.5 text-sm text-on-surface outline-none"
+                >
+                  <option value="newest">最新</option>
+                  <option value="oldest">最早</option>
+                </select>
+              </label>
+            </div>
           </div>
 
           <div className="mt-5 space-y-2">
