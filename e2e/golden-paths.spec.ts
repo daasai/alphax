@@ -1,0 +1,169 @@
+import { expect, test, type Page } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem("__alphax_e2e_boot") === "1") return;
+    localStorage.clear();
+    sessionStorage.clear();
+    sessionStorage.setItem("__alphax_e2e_boot", "1");
+  });
+});
+
+async function waitForPersist(page: Page) {
+  await page.waitForFunction(() => {
+    const raw = localStorage.getItem("alphax-reference-magnifi");
+    return raw != null && raw.includes("savedSearches");
+  });
+}
+
+async function ask(page: Page, query: string) {
+  await page.goto("/dashboard");
+  const form = page.locator('form:has(textarea[name="query"])').last();
+  await form.locator('textarea[name="query"]').fill(query);
+  await form.getByRole("button", { name: "发送" }).click();
+  await expect(page).toHaveURL(/\/conversations/, { timeout: 15_000 });
+  await expect(
+    page.getByText("需要澄清").or(page.getByText("筛选结果")).or(page.getByText("来源与口径")).first(),
+  ).toBeVisible({ timeout: 60_000 });
+}
+
+test.describe("A-share golden paths", () => {
+  test("screen query returns A-share table", async ({ page }) => {
+    await ask(page, "通信设备里市盈率低于40的股票");
+    await expect(page.getByText("筛选结果")).toBeVisible();
+    await expect(page.getByText("编译条件")).toBeVisible();
+    await expect(page.getByRole("cell", { name: "中际旭创", exact: true }).first()).toBeVisible();
+    await expect(page.getByText("fixture 模式")).toBeVisible();
+  });
+
+  test("table columns are sortable", async ({ page }) => {
+    await ask(page, "通信设备里市盈率低于40的股票");
+    await page.getByRole("button", { name: /PE_TTM/ }).click();
+    await expect(page.getByRole("button", { name: /PE_TTM.*↑|PE_TTM.*↓/ })).toBeVisible();
+  });
+
+  test("citations open source drawer", async ({ page }) => {
+    await ask(page, "通信设备里市盈率低于40的股票");
+    await page.getByRole("button", { name: "[1]" }).first().click();
+    await expect(page.getByText("来源与口径").first()).toBeVisible();
+  });
+
+  test("metric trend query renders chart", async ({ page }) => {
+    await ask(page, "新易盛过去两年市盈率走势");
+    await expect(page.getByText(/新易盛|pe_ttm|市盈率/i).first()).toBeVisible();
+    await expect(page.locator("svg").first()).toBeVisible();
+  });
+
+  test("stock page loads from fixture API", async ({ page }) => {
+    await page.goto("/stock/300502.SZ");
+    await expect(page.getByRole("heading", { name: /新易盛/ })).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByText("不能推出：买卖时点、目标价或综合评分")).toBeVisible();
+  });
+
+  test("clarify path for underspecified ask", async ({ page }) => {
+    await ask(page, "毛利率怎么样");
+    await expect(page.getByText("需要澄清")).toBeVisible();
+  });
+
+  test("guide me from search asks clarification with research follow-ups", async ({ page }) => {
+    await page.goto("/search");
+    await page.getByRole("button", { name: "引导我" }).click();
+    await expect(page).toHaveURL(/\/conversations/, { timeout: 10_000 });
+    await expect(page.getByText("需要澄清")).toBeVisible({ timeout: 25_000 });
+    const followUp = page.getByRole("button", { name: "通信设备里市盈率低于40的股票" }).first();
+    await expect(followUp).toBeVisible();
+    await followUp.click();
+    await expect(page.getByText("筛选结果")).toBeVisible({ timeout: 25_000 });
+  });
+
+  test("trade page shows compliance boundary without order controls", async ({ page }) => {
+    await page.goto("/trade");
+    await expect(page.getByRole("heading", { name: /能力边界/ })).toBeVisible();
+    await expect(page.getByText("订单录入")).toBeVisible();
+    await expect(page.getByRole("button", { name: /提交|买入|卖出|新建交易/ })).toHaveCount(0);
+  });
+
+  test("notifications support read vs review and manual refresh", async ({ page }) => {
+    await page.goto("/notifications");
+    await page.getByRole("button", { name: "手动刷新检查" }).click();
+    await expect(page.getByText(/市盈率变动|公告披露/).first()).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: "标为已读" }).first().click();
+    await page.getByRole("button", { name: "标记复核完成" }).first().click();
+    await expect(page.getByText("已处理").first()).toBeVisible();
+    await page.getByRole("button", { name: "设置" }).click();
+    await expect(page.getByText("新建关注条件")).toBeVisible();
+  });
+
+  test("dashboard shows A-share indices and simulation labels", async ({ page }) => {
+    await page.goto("/dashboard");
+    await expect(page.getByText("上证指数")).toBeVisible();
+    await expect(page.getByText("沪深300", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("模拟研究组合市值")).toBeVisible();
+    await expect(page.getByText(/非券商账户/)).toBeVisible();
+    await expect(page.getByText("通信设备里市盈率低于40的股票")).toBeVisible();
+  });
+});
+
+test.describe("saved search and persistence", () => {
+  test("save, reopen snapshot, and rerun", async ({ page }) => {
+    await ask(page, "通信设备里市盈率低于40的股票");
+    await page.getByRole("button", { name: "保存" }).click();
+    await expect(page.getByRole("button", { name: "已保存" })).toBeVisible();
+    await waitForPersist(page);
+
+    await page.goto("/search");
+    await page.getByRole("button", { name: "已保存搜索" }).click();
+    await page.getByRole("button", { name: "打开快照" }).click();
+    await expect(page.getByText("编译条件")).toBeVisible();
+    await expect(page.getByText("快照视图")).toBeVisible();
+
+    await page.getByRole("button", { name: "重跑" }).first().click();
+    await expect(page).toHaveURL(/\/conversations/, { timeout: 10_000 });
+    await expect(page.getByText("[重跑]")).toBeVisible({ timeout: 15_000 });
+  });
+
+  test("history reopens conversation snapshot", async ({ page }) => {
+    await ask(page, "通信设备里市盈率低于40的股票");
+    await waitForPersist(page);
+    await page.goto("/history");
+    await page.getByText("通信设备里市盈率低于40的股票").first().click();
+    await expect(page).toHaveURL(/\/conversations/, { timeout: 10_000 });
+    await expect(page.getByText("筛选结果")).toBeVisible();
+  });
+
+  test("compare selected securities", async ({ page }) => {
+    await ask(page, "通信设备里市盈率低于40的股票");
+    const checkboxes = page.locator('tbody input[type="checkbox"]');
+    await checkboxes.nth(0).check();
+    await checkboxes.nth(1).check();
+    await expect(page.getByText("并排比较")).toBeVisible();
+  });
+});
+
+test.describe("disclosure research surface", () => {
+  test("research card opens scoped disclosure conversation", async ({ page }) => {
+    await page.goto("/research");
+    await page.getByRole("button", { name: /新易盛2025年半年度报告/ }).click();
+    await expect(page).toHaveURL(/\/conversations/, { timeout: 15_000 });
+    await expect(page.getByText("新易盛 披露").or(page.getByText("披露条数"))).toBeVisible({
+      timeout: 60_000,
+    });
+  });
+
+  test("disclosure ask from conversations", async ({ page }) => {
+    await ask(page, "新易盛最近公告");
+    await expect(page.getByText("新易盛 披露").or(page.getByText("半年度报告"))).toBeVisible({
+      timeout: 60_000,
+    });
+  });
+});
+
+test.describe("search page ask flow", () => {
+  test("search page uses api ask", async ({ page }) => {
+    await page.goto("/search");
+    await page.getByPlaceholder("搜索 A 股代码/名称，或描述筛选条件…").fill("通信设备里市盈率低于40的股票");
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/\/conversations/, { timeout: 10_000 });
+    await expect(page.getByText("筛选结果")).toBeVisible({ timeout: 25_000 });
+  });
+});

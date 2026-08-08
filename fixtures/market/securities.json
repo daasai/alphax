@@ -1,0 +1,82 @@
+[
+  {
+    "ts_code": "300502.SZ",
+    "symbol": "300502",
+    "name": "新易盛",
+    "area": "四川",
+    "industry": "通信设备",
+    "market": "创业板",
+    "list_date": "20160303",
+    "list_status": "L"
+  },
+  {
+    "ts_code": "300308.SZ",
+    "symbol": "300308",
+    "name": "中际旭创",
+    "area": "山东",
+    "industry": "通信设备",
+    "market": "创业板",
+    "list_date": "20161021",
+    "list_status": "L"
+  },
+  {
+    "ts_code": "688256.SH",
+    "symbol": "688256",
+    "name": "寒武纪",
+    "area": "北京",
+    "industry": "半导体",
+    "market": "科创板",
+    "list_date": "20200720",
+    "list_status": "L"
+  },
+  {
+    "ts_code": "600519.SH",
+    "symbol": "600519",
+    "name": "贵州茅台",
+    "area": "贵州",
+    "industry": "白酒",
+    "market": "主板",
+    "list_date": "20010827",
+    "list_status": "L"
+  },
+  {
+    "ts_code": "000001.SZ",
+    "symbol": "000001",
+    "name": "平安银行",
+    "area": "深圳",
+    "industry": "银行",
+    "market": "主板",
+    "list_date": "19910403",
+    "list_status": "L"
+  },
+  {
+    "ts_code": "601318.SH",
+    "symbol": "601318",
+    "name": "中国平安",
+    "area": "深圳",
+    "industry": "保险",
+    "market": "主板",
+    "list_date": "20070301",
+    "list_status": "L"
+  },
+  {
+    "ts_code": "600030.SH",
+    "symbol": "600030",
+    "name": "中信证券",
+    "area": "北京",
+    "industry": "证券",
+    "market": "主板",
+    "list_date": "20030106",
+    "list_status": "L"
+  },
+  {
+    "ts_code": "002415.SZ",
+    "symbol": "002415",
+    "name": "海康威视",
+    "area": "浙江",
+    "industry": "安防设备",
+    "market": "主板",
+    "list_date": "20100528",
+    "list_status": "L"
+  }
+]

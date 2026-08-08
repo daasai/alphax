@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* Kevin 2.0 Claude Design 2B 浅色 — from /Users/shawn/Data/Kevin/app/src/kevin-styles.css */
+@theme {
+  /* Typography */
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-body: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
+
+  /* Page / Claude Design tokens */
+  --color-cd-page: #f7f6f3;
+  --color-cd-surface: #ffffff;
+  --color-cd-canvas: #f0f0f2;
+  --color-cd-border: #e8e6e1;
+  --color-cd-muted: #6b6863;
+  --color-cd-send: #d9725c;
+
+  /* Brand (deep green — primary actions / emphasis) */
+  --color-j-brand: #3a5426;
+  --color-j-accent: #7aab5a;
+  --color-j-cream: #faf9f6;
+  --color-j-ink: #111111;
+  --color-j-muted: #6b6863;
+
+  /* Semantic */
+  --color-j-danger: #9b2335;
+  --color-j-danger-bg: #fdecef;
+  --color-j-warn: #8a5a00;
+  --color-j-warn-bg: #fff6e5;
+
+  /* Compat aliases used by prototype components (mapped to Kevin 2.0) */
+  --color-surface: var(--color-cd-page);
+  --color-surface-container-lowest: var(--color-cd-surface);
+  --color-surface-container-low: var(--color-cd-page);
+  --color-surface-container: var(--color-cd-canvas);
+  --color-surface-container-high: var(--color-cd-border);
+  --color-surface-container-highest: #e3e1db;
+  --color-surface-variant: var(--color-cd-canvas);
+  --color-on-surface: var(--color-j-ink);
+  --color-on-surface-variant: var(--color-cd-muted);
+  --color-outline: var(--color-cd-muted);
+  --color-outline-variant: var(--color-cd-border);
+  --color-primary: var(--color-j-brand);
+  --color-on-primary: var(--color-j-cream);
+  --color-primary-container: #2c401c;
+  --color-on-primary-container: var(--color-j-accent);
+  --color-primary-fixed: #e8f0df;
+  --color-primary-fixed-dim: #cfe0bc;
+  --color-inverse-primary: var(--color-j-accent);
+  --color-surface-tint: var(--color-j-brand);
+  --color-secondary: var(--color-cd-muted);
+  --color-on-secondary: var(--color-j-cream);
+  --color-secondary-container: var(--color-cd-canvas);
+  --color-on-secondary-container: var(--color-j-ink);
+  /* Premium / upgrade accents → coral send + warm warn (not indigo/gold) */
+  --color-tertiary: #8a3d2e;
+  --color-on-tertiary: #fff8f5;
+  --color-tertiary-container: #c45a45;
+  --color-on-tertiary-container: #fff1ec;
+  --color-error: var(--color-j-danger);
+  --color-on-error: #ffffff;
+  --color-error-container: var(--color-j-danger-bg);
+  --color-on-error-container: var(--color-j-danger);
+  --color-background: var(--color-cd-page);
+  --color-on-background: var(--color-j-ink);
+  --color-inverse-surface: #1a1a1a;
+  --color-inverse-on-surface: #f0ede8;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cd-page);
+  color: var(--color-j-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-cd-border);
+  border-radius: 10px;
+}
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-cd-muted) 45%, transparent);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
