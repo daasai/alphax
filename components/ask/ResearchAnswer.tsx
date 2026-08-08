@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type { ResearchResult, SecurityRef, SourceRef } from "@/lib/domain/types";
 import { formatYmdDisplay } from "@/lib/utils/dates";
 import { ScreeningResultTable } from "./ScreeningResultTable";
@@ -27,16 +27,36 @@ function Sparkline({ points }: { points: Array<{ date: string; value: number }> 
 }
 
 function SourceDrawerPanel({
+  open,
   sources,
   highlightId,
   onClose,
+  drawerRef,
 }: {
+  open: boolean;
   sources: SourceRef[];
   highlightId?: string | null;
   onClose: () => void;
+  drawerRef: RefObject<HTMLDivElement | null>;
 }) {
+  useEffect(() => {
+    if (!open) return;
+    const el = drawerRef.current?.querySelector<HTMLElement>(
+      "button, [href], input, [tabindex=\"0\"]",
+    );
+    el?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open, onClose, drawerRef]);
+
   return (
-    <div className="rounded-xl border border-primary/30 bg-surface-container-lowest p-4">
+    <div
+      ref={drawerRef}
+      className="rounded-xl border border-primary/30 bg-surface-container-lowest p-4"
+    >
       <div className="flex items-center justify-between">
         <div className="text-sm font-medium">来源与口径</div>
         <button type="button" onClick={onClose} className="text-xs text-primary">
@@ -158,6 +178,14 @@ export function ResearchAnswer({
   onFollowUp?: (text: string) => void;
 }) {
   const [openSource, setOpenSource] = useState<number | null>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+
+  const closeSourceDrawer = () => {
+    setOpenSource(null);
+    triggerRef.current?.focus();
+    triggerRef.current = null;
+  };
 
   const sourceByIndex = useMemo(() => {
     const map = new Map<number, string>();
@@ -187,6 +215,7 @@ export function ResearchAnswer({
           text={c.text}
           sourceCount={result.sources.length}
           onCitationClick={(n) => {
+            triggerRef.current = document.activeElement as HTMLElement;
             setOpenSource(n);
             document.getElementById(`source-${n}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
           }}
@@ -204,9 +233,11 @@ export function ResearchAnswer({
 
       {openSource != null && (
         <SourceDrawerPanel
+          open
           sources={result.sources}
           highlightId={highlightSourceId}
-          onClose={() => setOpenSource(null)}
+          onClose={closeSourceDrawer}
+          drawerRef={drawerRef}
         />
       )}
 

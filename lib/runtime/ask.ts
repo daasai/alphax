@@ -30,6 +30,7 @@ export async function askResearch(
   const runs = createMemoryRunStore();
   const stages: string[] = [];
   const started = Date.now();
+  const stageTimings = { fetching: 0, calculating: 0 };
 
   const { runId } = await runs.create({
     userInput: input,
@@ -45,9 +46,11 @@ export async function askResearch(
   });
 
   const plan = await planner.plan(input, context);
+  const planningMs = Date.now() - started;
   await runs.update(runId, {
     planJson: plan,
     status: plan.kind === "clarify" ? "needs_clarification" : "executing",
+    stageLatencies: { planning: planningMs },
     timelineEvent: {
       at: new Date().toISOString(),
       status: plan.kind === "clarify" ? "needs_clarification" : "executing",
@@ -63,11 +66,18 @@ export async function askResearch(
     timelineEvent: { at: new Date().toISOString(), status: "composing" },
   });
 
-  const result = await engine.execute(plan, context);
+  const result = await engine.execute(plan, { ...context, stageTimings });
+  const totalMs = Date.now() - started;
   await runs.update(runId, {
     status: "completed",
     resultHash: sha256(JSON.stringify(result.facts)),
-    latencyMs: Date.now() - started,
+    latencyMs: totalMs,
+    stageLatencies: {
+      planning: planningMs,
+      fetching: stageTimings.fetching,
+      calculating: stageTimings.calculating,
+      total: totalMs,
+    },
     timelineEvent: { at: new Date().toISOString(), status: "completed" },
   });
 

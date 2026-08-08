@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Columns3, GitCompare, RefreshCw, Save, Search } from "lucide-react";
+import { Columns3, Download, GitCompare, RefreshCw, Save, Search } from "lucide-react";
 import { formatYmdDisplay } from "@/lib/utils/dates";
 import type { ResearchResult } from "@/lib/domain/types";
 import { useAppStore } from "@/lib/store";
@@ -68,6 +68,34 @@ export function ScreeningResultTable({
   const pageSize = 8;
 
   const visibleColumns = block.columns.filter((c) => cols.includes(c.key));
+  const canExportCsv =
+    process.env.NEXT_PUBLIC_MARKET_DATA_PROVIDER === "fixture" || providerMode === "fixture";
+
+  const handleExportCsv = () => {
+    if (!canExportCsv) return;
+    const header = visibleColumns.map((c) => c.label).join(",");
+    const body = block.rows
+      .map((row) =>
+        visibleColumns
+          .map((c) => {
+            const v = row[c.key];
+            const s = v == null ? "" : String(v);
+            return s.includes(",") || s.includes('"') || s.includes("\n")
+              ? `"${s.replace(/"/g, '""')}"`
+              : s;
+          })
+          .join(","),
+      )
+      .join("\n");
+    const csv = `${header}\n${body}`;
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `alphax-screening-${Date.now()}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   const filteredRows = useMemo(() => {
     const q = filter.trim().toLowerCase();
@@ -222,6 +250,16 @@ export function ScreeningResultTable({
                 </div>
               )}
             </div>
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              disabled={!canExportCsv}
+              title={canExportCsv ? "导出 CSV" : "仅 fixture 模式可导出"}
+              className="inline-flex items-center gap-1 rounded-lg border border-outline-variant px-2.5 py-1.5 text-xs font-medium hover:bg-surface-container-low disabled:opacity-50"
+            >
+              <Download className="h-3.5 w-3.5" />
+              导出 CSV
+            </button>
             <span className="inline-flex items-center gap-1 rounded-lg bg-secondary-container px-2.5 py-1.5 text-xs font-medium text-on-secondary-container">
               <GitCompare className="h-3.5 w-3.5" />
               比较 {compare.length}

@@ -1,10 +1,9 @@
 import { replayCurrentWeights } from "@/lib/analytics/portfolioReplay";
 import { percentileRank } from "@/lib/analytics/returns";
-import type { ResearchEngine } from "@/lib/domain/contracts";
+import type { ResearchEngine, MarketData } from "@/lib/domain/contracts";
 import type {
   DataWarning,
   Fact,
-  MarketData,
   QueryPlan,
   ResearchContext,
   ResearchResult,
@@ -42,8 +41,6 @@ function wrapMarketForTiming(market: MarketData, stageTimings: { fetching: numbe
 }
 
 export function createResearchEngine(): ResearchEngine {
-  const market = getMarketData();
-
   return {
     async execute(plan: QueryPlan, context: ResearchContext = {}): Promise<ResearchResult> {
       const runId = fid("run", { plan, at: Date.now() });
@@ -55,7 +52,14 @@ export function createResearchEngine(): ResearchEngine {
       const engineStarted = Date.now();
 
       const market = wrapMarketForTiming(getMarketData(), stageTimings);
-        return {
+
+      const finish = <T>(draft: T): T => {
+        stageTimings.calculating += Date.now() - engineStarted - stageTimings.fetching;
+        return draft;
+      };
+
+      if (plan.kind === "clarify") {
+        return finish({
           runId,
           asOf: new Date().toISOString(),
           blocks: [
@@ -71,7 +75,7 @@ export function createResearchEngine(): ResearchEngine {
           sources: [],
           warnings: [],
           claims: [],
-        };
+        });
       }
 
       if (plan.kind === "screen") {
@@ -150,7 +154,7 @@ export function createResearchEngine(): ResearchEngine {
         };
         const claims = composeTemplateClaims(draft);
         const verified = verifyClaims(claims, facts);
-        return { ...draft, claims: verified.ok ? verified.claims : [] };
+        return finish({ ...draft, claims: verified.ok ? verified.claims : [] });
       }
 
       if (plan.kind === "metric") {
@@ -225,7 +229,7 @@ export function createResearchEngine(): ResearchEngine {
         };
         const claims = composeTemplateClaims(draft);
         const verified = verifyClaims(claims, facts);
-        return { ...draft, claims: verified.ok ? verified.claims : [] };
+        return finish({ ...draft, claims: verified.ok ? verified.claims : [] });
       }
 
       if (plan.kind === "disclosure") {
@@ -281,7 +285,7 @@ export function createResearchEngine(): ResearchEngine {
         };
         const claims = composeTemplateClaims(draft);
         const verified = verifyClaims(claims, facts);
-        return { ...draft, claims: verified.ok ? verified.claims : [] };
+        return finish({ ...draft, claims: verified.ok ? verified.claims : [] });
       }
 
       // portfolioReplay
@@ -400,7 +404,7 @@ export function createResearchEngine(): ResearchEngine {
       };
       const claims = composeTemplateClaims(draft);
       const verified = verifyClaims(claims, facts);
-      return { ...draft, claims: verified.ok ? verified.claims : [] };
+      return finish({ ...draft, claims: verified.ok ? verified.claims : [] });
     },
   };
 }
