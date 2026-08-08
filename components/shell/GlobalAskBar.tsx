@@ -7,6 +7,7 @@ import { InvestmentsPicker } from "./InvestmentsPicker";
 import { MyAsksPicker } from "./MyAsksPicker";
 import { serializeContextForQuery, chipKindLabel } from "@/lib/askContext";
 import { buildAiPayload, classifyIntent, getStagesForIntent, titleFromQuery } from "@/lib/askEngine";
+import { submitAsk } from "@/lib/askClient";
 import { useAppStore } from "@/lib/store";
 import type { AiResearchPayload } from "@/lib/types";
 
@@ -82,19 +83,9 @@ export function GlobalAskBar({
       router.push("/conversations");
 
       try {
-        const res = await fetch("/api/ask", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query: full, context: researchContext }),
+        const data = await submitAsk(full, researchContext, (stage) => {
+          setPendingStages([stage]);
         });
-        if (!res.ok) throw new Error(`ask failed ${res.status}`);
-        const data = (await res.json()) as {
-          runId: string;
-          result: AiResearchPayload["result"];
-          stages: string[];
-          compiledCriteria?: string[];
-          providerMode?: string;
-        };
         const payload: AiResearchPayload = {
           kind: "research",
           result: { ...data.result, runId: data.runId },

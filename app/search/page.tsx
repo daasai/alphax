@@ -225,6 +225,7 @@ export default function SearchPage() {
                     </div>
                   </div>
                   <AiMessage
+                    runId={viewSaved.result.runId ?? viewSaved.id}
                     payload={{
                       kind: "research",
                       result: viewSaved.result,

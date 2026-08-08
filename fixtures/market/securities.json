@@ -78,5 +78,35 @@
     "market": "主板",
     "list_date": "20100528",
     "list_status": "L"
+  },
+  {
+    "ts_code": "510050.SH",
+    "symbol": "510050",
+    "name": "华夏上证50ETF",
+    "area": "上海",
+    "industry": "ETF",
+    "market": "主板",
+    "list_date": "20050223",
+    "list_status": "L"
+  },
+  {
+    "ts_code": "430047.BJ",
+    "symbol": "430047",
+    "name": "诺思格",
+    "area": "北京",
+    "industry": "化学制药",
+    "market": "北交所",
+    "list_date": "20230601",
+    "list_status": "L"
+  },
+  {
+    "ts_code": "002049.SZ",
+    "symbol": "002049",
+    "name": "紫光股份",
+    "area": "北京",
+    "industry": "通信设备",
+    "market": "主板",
+    "list_date": "20020729",
+    "list_status": "D"
   }
 ]

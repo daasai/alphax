@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
 import { GuideMe } from "./GuideMe";
 import { PortfolioAnswer } from "./PortfolioAnswer";
@@ -64,15 +64,20 @@ function renderSearchText(text: string, tickers: string[]) {
 }
 
 export function AiMessage({
+  runId,
   payload,
   onFollowUp,
   onRerun,
 }: {
+  runId: string;
   payload: AiPayload;
   onFollowUp?: (text: string) => void;
   onRerun?: () => void;
 }) {
   const toggleWatchlist = useAppStore((s) => s.toggleWatchlist);
+  const feedback = useAppStore((s) => s.feedback[runId]);
+  const addFeedback = useAppStore((s) => s.addFeedback);
+  const [showReportTip, setShowReportTip] = useState(false);
 
   return (
     <div className="flex gap-3">
@@ -120,12 +125,45 @@ export function AiMessage({
         )}
 
         <div className="mt-2 flex items-center gap-2 text-on-surface-variant">
-          <button type="button" className="rounded-lg p-1.5 hover:bg-surface-container-low" title="有帮助">
+          <button
+            type="button"
+            onClick={() => addFeedback(runId, "up")}
+            className={`rounded-lg p-1.5 hover:bg-surface-container-low ${
+              feedback === "up" ? "bg-primary-fixed text-primary" : ""
+            }`}
+            title="有帮助"
+          >
             <ThumbsUp className="h-3.5 w-3.5" />
           </button>
-          <button type="button" className="rounded-lg p-1.5 hover:bg-surface-container-low" title="没帮助">
+          <button
+            type="button"
+            onClick={() => addFeedback(runId, "down")}
+            className={`rounded-lg p-1.5 hover:bg-surface-container-low ${
+              feedback === "down" ? "bg-primary-fixed text-primary" : ""
+            }`}
+            title="没帮助"
+          >
             <ThumbsDown className="h-3.5 w-3.5" />
           </button>
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                addFeedback(runId, "report");
+                setShowReportTip((v) => !v);
+              }}
+              className={`rounded-lg px-2 py-1 text-[11px] hover:bg-surface-container-low ${
+                feedback === "report" ? "bg-primary-fixed text-primary" : ""
+              }`}
+            >
+              报告问题
+            </button>
+            {showReportTip && (
+              <div className="absolute bottom-full left-0 mb-1 rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1 text-[10px] text-on-surface-variant shadow-sm">
+                实体错误 · 计算错误 · 来源错误
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

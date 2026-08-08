@@ -40,6 +40,7 @@ interface AppState {
   activePortfolioId: string;
   isAsking: boolean;
   pendingStages: string[] | null;
+  feedback: Record<string, "up" | "down" | "report">;
 
   setActiveConversation: (id: string | null) => void;
   startConversation: (title: string, userText: string, opts?: { context?: InvestmentContextChip[] }) => string;
@@ -49,6 +50,9 @@ interface AppState {
   setPendingStages: (stages: string[] | null) => void;
   saveSearchFromResult: (input: Omit<SavedSearch, "id" | "savedAt">) => string;
   reopenConversation: (conversationId: string) => void;
+  renameConversation: (id: string, title: string) => void;
+  pinConversation: (id: string) => void;
+  archiveConversation: (id: string) => void;
   checkAlerts: () => Promise<void>;
   markAlertRead: (id: string) => void;
   setAlertReviewStatus: (id: string, status: Alert["reviewStatus"]) => void;
@@ -79,6 +83,7 @@ interface AppState {
   removePortfolioHolding: (portfolioId: string, tsCode: string) => void;
   getActivePortfolio: () => ResearchPortfolio | undefined;
   getWeightValidation: (portfolioId?: string) => ReturnType<typeof validateWeights>;
+  addFeedback: (runId: string, kind: "up" | "down" | "report", note?: string) => void;
 }
 
 function uid(prefix: string) {
@@ -104,6 +109,7 @@ export const useAppStore = create<AppState>()(
       activePortfolioId: DEFAULT_RESEARCH_PORTFOLIOS[0].id,
       isAsking: false,
       pendingStages: null,
+      feedback: {},
 
       setActiveConversation: (id) => {
         set({ activeConversationId: id });
@@ -207,6 +213,30 @@ export const useAppStore = create<AppState>()(
           get().loadConversationContext(conversationId);
         }
       },
+
+      renameConversation: (id, title) =>
+        set((s) => ({
+          conversations: s.conversations.map((c) =>
+            c.id === id ? { ...c, title } : c,
+          ),
+          history: s.history.map((h) =>
+            h.conversationId === id ? { ...h, title } : h,
+          ),
+        })),
+
+      pinConversation: (id) =>
+        set((s) => ({
+          conversations: s.conversations.map((c) =>
+            c.id === id ? { ...c, pinned: !c.pinned } : c,
+          ),
+        })),
+
+      archiveConversation: (id) =>
+        set((s) => ({
+          conversations: s.conversations.map((c) =>
+            c.id === id ? { ...c, archived: !c.archived } : c,
+          ),
+        })),
 
       checkAlerts: async () => {
         const existing = get().alerts ?? [];
@@ -433,6 +463,16 @@ export const useAppStore = create<AppState>()(
           : get().getActivePortfolio();
         return validateWeights(p?.holdings ?? []);
       },
+
+      addFeedback: (runId, kind, note) =>
+        set((s) => {
+          void note;
+          if (s.feedback[runId] === kind) {
+            const { [runId]: _, ...rest } = s.feedback;
+            return { feedback: rest };
+          }
+          return { feedback: { ...s.feedback, [runId]: kind } };
+        }),
     }),
     {
       name: "alphax-reference-magnifi",

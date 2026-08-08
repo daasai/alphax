@@ -19,6 +19,7 @@ type Sec = {
   area?: string;
   industry?: string;
   market?: string;
+  list_status?: "L" | "D" | "P";
 };
 
 function loadJson<T>(name: string): T {
@@ -126,7 +127,9 @@ export function createFixtureMarketData(): MarketData {
         basic.filter((d) => d.trade_date === tradeDate).map((d) => [d.ts_code, d]),
       );
 
-      let rows = securities.map((s) => {
+      // Exclude suspended/delisted securities from screening snapshot
+      const activeSecurities = securities.filter((s) => (s.list_status ?? "L") === "L");
+      let rows = activeSecurities.map((s) => {
         const d = dailyBy.get(s.ts_code);
         const b = basicBy.get(s.ts_code);
         return {

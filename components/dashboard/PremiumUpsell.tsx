@@ -1,4 +1,4 @@
-import { PORTFOLIO_SCORE } from "@/lib/mockData";
+const PORTFOLIO_SCORE = 62;
 
 export function PremiumUpsell() {
   return (

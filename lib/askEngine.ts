@@ -1,11 +1,9 @@
 import {
-  GOLD_ETF_ROWS,
-  GOLD_SOURCES,
   HOLDINGS,
   PORTFOLIO_DAY_PCT,
   PORTFOLIO_VS_MARKET,
   SEARCH_STAGES,
-  SPY_PCT,
+  BENCHMARK_PCT,
 } from "./mockData";
 import type { AiPayload, AskIntent } from "./types";
 
@@ -32,8 +30,6 @@ export function classifyIntent(text: string): AskIntent {
     q.includes("给我看") ||
     q.includes("expense") ||
     q.includes("费率") ||
-    q.includes("gold") ||
-    q.includes("黄金") ||
     q.includes("stocks under") ||
     q.includes("low-fee") ||
     q.includes("低费率") ||
@@ -80,19 +76,13 @@ export function getStagesForIntent(intent: AskIntent): string[] | null {
   return null;
 }
 
+/** Offline fallback payload — only used when /api/ask is unreachable */
 export function buildAiPayload(text: string, intent: AskIntent): AiPayload {
   void text;
   if (intent === "search") {
     return {
-      kind: "search",
-      text: `以下是披露费率且可核对来源的黄金相关 ETF。较低成本的实物黄金选项包括 GLDM[1]、IAUM[2] 与 SGOL[4]。流动性更高的基准包括 GLD[1] 与 IAU[2]。若你想要矿业暴露而非金条，GDX[3] 与 GDXJ[3] 是最常用的工具。`,
-      tickers: ["GLDM", "IAUM", "SGOL", "GLD", "IAU", "GDX"],
-      citations: [1, 2, 3, 4],
-      disclaimer:
-        "以上内容仅供参考，不构成投资建议。过往表现不代表未来结果。费率与管理规模可能变化，投资前请向发行方核实。",
-      sources: GOLD_SOURCES,
-      rows: GOLD_ETF_ROWS,
-      stages: SEARCH_STAGES,
+      kind: "generic",
+      text: "⚠ 服务暂时不可用。请稍后重试。历史记录包含之前的筛选结果，可在搜索页「已保存搜索」中找到。",
     };
   }
 
@@ -110,7 +100,7 @@ export function buildAiPayload(text: string, intent: AskIntent): AiPayload {
         "今天你的组合略跑赢市场。涨幅集中在少数大贡献持仓；集中度与 Beta 仍是主要风险语境。",
       period: "今日",
       portfolioReturn: PORTFOLIO_DAY_PCT,
-      benchmarkReturn: SPY_PCT,
+      benchmarkReturn: BENCHMARK_PCT,
       benchmark: "沪深300",
       attribution,
       beta: 1.18,

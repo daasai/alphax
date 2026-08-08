@@ -1,11 +1,153 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AiMessage } from "@/components/ask/AiMessage";
 import { SearchProgress } from "@/components/ask/SearchProgress";
 import { GlobalAskBar } from "@/components/shell/GlobalAskBar";
+import { getFollowUps } from "@/lib/followUps";
 import { useAskFollowUp } from "@/lib/useAskFollowUp";
 import { useAppStore } from "@/lib/store";
+import type { Conversation } from "@/lib/types";
+
+function sortConversations(items: Conversation[]) {
+  return [...items].sort((a, b) => {
+    const aPinned = a.pinned ?? false;
+    const bPinned = b.pinned ?? false;
+    if (aPinned !== bPinned) return bPinned ? 1 : -1;
+    return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+  });
+}
+
+function ConversationItem({
+  conv,
+  isActive,
+  onSelect,
+}: {
+  conv: Conversation;
+  isActive: boolean;
+  onSelect: () => void;
+}) {
+  const renameConversation = useAppStore((s) => s.renameConversation);
+  const pinConversation = useAppStore((s) => s.pinConversation);
+  const archiveConversation = useAppStore((s) => s.archiveConversation);
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [renaming, setRenaming] = useState(false);
+  const [renameValue, setRenameValue] = useState(conv.title);
+  const renameInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (renaming) renameInputRef.current?.focus();
+  }, [renaming]);
+
+  const commitRename = () => {
+    const trimmed = renameValue.trim();
+    if (trimmed && trimmed !== conv.title) renameConversation(conv.id, trimmed);
+    setRenaming(false);
+    setMenuOpen(false);
+  };
+
+  return (
+    <div
+      className={`group relative mb-1 rounded-lg ${
+        isActive ? "bg-primary-fixed text-primary" : "hover:bg-surface-container-low"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={onSelect}
+        className="w-full rounded-lg px-3 py-2.5 pr-8 text-left text-sm"
+      >
+        {renaming ? (
+          <input
+            ref={renameInputRef}
+            type="text"
+            value={renameValue}
+            onChange={(e) => setRenameValue(e.target.value)}
+            onBlur={commitRename}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") commitRename();
+              if (e.key === "Escape") {
+                setRenameValue(conv.title);
+                setRenaming(false);
+              }
+            }}
+            className="w-full rounded border border-outline-variant bg-surface px-1 py-0.5 text-sm font-medium text-on-surface"
+          />
+        ) : (
+          <>
+            <div className="line-clamp-2 font-medium">
+              {conv.pinned && <span className="mr-1">📌</span>}
+              {conv.title}
+            </div>
+            <div
+              className={`mt-0.5 text-[11px] ${
+                isActive ? "text-primary/70" : "text-on-surface-variant"
+              }`}
+            >
+              {new Date(conv.updatedAt).toLocaleString("zh-CN")}
+            </div>
+          </>
+        )}
+      </button>
+
+      {!renaming && (
+        <div className="absolute right-1 top-1.5">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setMenuOpen((v) => !v);
+            }}
+            className={`rounded p-1 text-xs opacity-0 transition-opacity hover:bg-surface-container group-hover:opacity-100 ${
+              menuOpen ? "opacity-100" : ""
+            } ${isActive ? "text-primary" : "text-on-surface-variant"}`}
+            aria-label="对话操作"
+          >
+            ⋯
+          </button>
+          {menuOpen && (
+            <div
+              className="absolute right-0 z-10 mt-0.5 min-w-[7rem] rounded-lg border border-outline-variant/60 bg-surface-container-lowest py-1 shadow-md"
+            >
+              <button
+                type="button"
+                className="block w-full px-3 py-1.5 text-left text-xs hover:bg-surface-container-low"
+                onClick={() => {
+                  setRenameValue(conv.title);
+                  setRenaming(true);
+                  setMenuOpen(false);
+                }}
+              >
+                重命名
+              </button>
+              <button
+                type="button"
+                className="block w-full px-3 py-1.5 text-left text-xs hover:bg-surface-container-low"
+                onClick={() => {
+                  pinConversation(conv.id);
+                  setMenuOpen(false);
+                }}
+              >
+                {conv.pinned ? "取消固定" : "固定"}
+              </button>
+              <button
+                type="button"
+                className="block w-full px-3 py-1.5 text-left text-xs hover:bg-surface-container-low"
+                onClick={() => {
+                  archiveConversation(conv.id);
+                  setMenuOpen(false);
+                }}
+              >
+                {conv.archived ? "取消归档" : "归档"}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function ConversationsPage() {
   const conversations = useAppStore((s) => s.conversations);
@@ -14,8 +156,25 @@ export default function ConversationsPage() {
   const pendingStages = useAppStore((s) => s.pendingStages);
   const isAsking = useAppStore((s) => s.isAsking);
 
-  const active = conversations.find((c) => c.id === activeId) ?? conversations[0];
+  const [showArchived, setShowArchived] = useState(false);
+
+  const activeList = sortConversations(conversations.filter((c) => !c.archived));
+  const archivedList = sortConversations(conversations.filter((c) => c.archived));
+
+  const active =
+    conversations.find((c) => c.id === activeId) ??
+    activeList[0] ??
+    archivedList[0];
   const { submit, rerun } = useAskFollowUp();
+
+  const lastAiMessage = active?.messages.filter((m) => m.role === "ai").at(-1);
+  const followUpChips = useMemo(
+    () =>
+      getFollowUps(
+        lastAiMessage?.payload?.kind === "research" ? lastAiMessage.payload.plan : undefined,
+      ),
+    [lastAiMessage],
+  );
 
   const handleRerun = useCallback(
     (utterance: string, savedSearchId?: string) => {
@@ -31,29 +190,49 @@ export default function ConversationsPage() {
         <div className="border-b border-outline-variant/60 px-4 py-3 font-display text-sm font-semibold">
           对话
         </div>
+        {archivedList.length > 0 && (
+          <div className="border-b border-outline-variant/60 px-3 py-2">
+            <button
+              type="button"
+              onClick={() => setShowArchived((v) => !v)}
+              className="text-xs text-on-surface-variant hover:text-primary"
+            >
+              已归档 ({archivedList.length})
+              <span className="ml-1">{showArchived ? "▾" : "▸"}</span>
+            </button>
+          </div>
+        )}
         <div className="custom-scrollbar flex-1 overflow-y-auto p-2">
           {conversations.length === 0 ? (
             <p className="px-2 py-6 text-center text-xs text-on-surface-variant">
               在下方提问栏开始一条新对话。
             </p>
           ) : (
-            conversations.map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                onClick={() => setActive(c.id)}
-                className={`mb-1 w-full rounded-lg px-3 py-2.5 text-left text-sm ${
-                  active?.id === c.id
-                    ? "bg-primary-fixed text-primary"
-                    : "hover:bg-surface-container-low"
-                }`}
-              >
-                <div className="line-clamp-2 font-medium">{c.title}</div>
-                <div className="mt-0.5 text-[11px] text-on-surface-variant">
-                  {new Date(c.updatedAt).toLocaleString("zh-CN")}
+            <>
+              {activeList.map((c) => (
+                <ConversationItem
+                  key={c.id}
+                  conv={c}
+                  isActive={active?.id === c.id}
+                  onSelect={() => setActive(c.id)}
+                />
+              ))}
+              {archivedList.length > 0 && showArchived && (
+                <div className="mt-2 border-t border-outline-variant/40 pt-2">
+                  <div className="mb-1 px-2 text-[11px] font-medium text-on-surface-variant">
+                    已归档 ({archivedList.length})
+                  </div>
+                  {archivedList.map((c) => (
+                    <ConversationItem
+                      key={c.id}
+                      conv={c}
+                      isActive={active?.id === c.id}
+                      onSelect={() => setActive(c.id)}
+                    />
+                  ))}
                 </div>
-              </button>
-            ))
+              )}
+            </>
           )}
         </div>
       </aside>
@@ -88,6 +267,9 @@ export default function ConversationsPage() {
                 return (
                   <AiMessage
                     key={m.id}
+                    runId={
+                      m.payload.kind === "research" ? m.payload.result.runId : m.id
+                    }
                     payload={m.payload}
                     onFollowUp={(t) => void submit(t, active.id)}
                     onRerun={
@@ -103,11 +285,7 @@ export default function ConversationsPage() {
 
             {active && !isAsking && (
               <div className="flex flex-wrap gap-2 pt-2">
-                {[
-                  "通信设备里市盈率低于40的股票",
-                  "新易盛最近公告",
-                  "引导我 · 好股票",
-                ].map((q) => (
+                {followUpChips.map((q) => (
                   <button
                     key={q}
                     type="button"

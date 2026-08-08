@@ -8,13 +8,13 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   webServer: {
-    command: "MARKET_DATA_PROVIDER=fixture npm run dev -- -p 3020",
-    url: "http://127.0.0.1:3020",
-    reuseExistingServer: !process.env.CI,
+    command: "MARKET_DATA_PROVIDER=fixture npm run dev -- -p 3021",
+    url: "http://127.0.0.1:3021",
+    reuseExistingServer: false,
     timeout: 120_000,
   },
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3020",
+    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3021",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },

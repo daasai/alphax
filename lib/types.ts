@@ -200,6 +200,7 @@ export interface AiGenericPayload {
 export interface AiResearchPayload {
   kind: "research";
   result: import("./domain/types").ResearchResult;
+  plan?: import("./domain/types").QueryPlan;
   stages?: string[];
   utterance?: string;
   compiledCriteria?: string[];
@@ -229,6 +230,8 @@ export interface Conversation {
   messages: ChatMessage[];
   updatedAt: string;
   context?: InvestmentContextChip[];
+  pinned?: boolean;
+  archived?: boolean;
 }
 
 export interface IntentCard {
