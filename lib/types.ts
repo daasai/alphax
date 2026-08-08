@@ -182,6 +182,10 @@ export interface AiPortfolioPayload {
   attribution: { ticker: string; contribution: number }[];
   beta: number;
   sharpe: number;
+  volatility?: number;
+  maxDrawdown?: number;
+  sampleWindow?: string;
+  formulas?: string;
   riskNote: string;
   boundary: string;
 }

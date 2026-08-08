@@ -8,7 +8,7 @@ export function PortfolioAnswer({ payload }: { payload: AiPortfolioPayload }) {
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Metric label="期间" value={payload.period} />
           <Metric
-            label="组合"
+            label="组合收益"
             value={`${payload.portfolioReturn >= 0 ? "+" : ""}${payload.portfolioReturn.toFixed(2)}%`}
             tone={payload.portfolioReturn >= 0 ? "up" : "down"}
           />
@@ -19,11 +19,37 @@ export function PortfolioAnswer({ payload }: { payload: AiPortfolioPayload }) {
           />
           <Metric label="Beta" value={payload.beta.toFixed(2)} />
         </div>
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Metric label="Sharpe" value={payload.sharpe.toFixed(2)} />
-          <Metric label="风险说明" value={payload.riskNote} small />
+          {payload.volatility != null && (
+            <Metric label="年化波动率" value={`${payload.volatility.toFixed(2)}%`} />
+          )}
+          {payload.maxDrawdown != null && (
+            <Metric
+              label="最大回撤"
+              value={`${payload.maxDrawdown.toFixed(2)}%`}
+              tone="down"
+            />
+          )}
+          {!payload.volatility && <Metric label="风险说明" value={payload.riskNote} small />}
         </div>
+        {payload.sampleWindow && (
+          <p className="mt-2 text-[11px] text-on-surface-variant">
+            样本窗口：{payload.sampleWindow}
+          </p>
+        )}
       </div>
+
+      {payload.formulas && (
+        <details className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+          <summary className="cursor-pointer text-xs font-semibold text-on-surface-variant hover:text-on-surface">
+            计算口径与公式 ▾
+          </summary>
+          <p className="mt-2 text-xs leading-relaxed text-on-surface-variant">
+            {payload.formulas}
+          </p>
+        </details>
+      )}
 
       <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
         <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-on-surface-variant">
