@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { getCompanyProfile, resolveRelations } from "@/lib/company";
 import { visibleTabs, type CompanyTabId, type CompanyTabMeta } from "@/lib/company/types";
 import { useAppStore } from "@/lib/store";
+import { useActiveHoldings } from "@/lib/hooks/useActiveHoldings";
 import { CompanyEmptyState } from "./CompanyEmptyState";
 import { CompanyHeader } from "./CompanyHeader";
 import { CompanyPager } from "./CompanyPager";
@@ -42,7 +43,7 @@ export function CompanyOverlay() {
   const setCompanyTab = useAppStore((s) => s.setCompanyTab);
   const closeCompany = useAppStore((s) => s.closeCompany);
   const watchlist = useAppStore((s) => s.watchlist);
-  const portfolioHoldings = useAppStore((s) => s.getActivePortfolio()?.holdings ?? []);
+  const portfolioHoldings = useActiveHoldings();
   const toggleWatchlist = useAppStore((s) => s.toggleWatchlist);
 
   const [profile, setProfile] = useState<CompanyProfile | undefined>();

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { stockNarrativeAsk } from "@/lib/stockNarrative";
+import { EMPTY_HOLDINGS } from "@/lib/constants/empty";
 import { useAppStore } from "@/lib/store";
 import { useAskSubmit } from "@/lib/useAskSubmit";
 
@@ -20,7 +21,7 @@ interface QuoteRow {
 export function HoldingsTicker() {
   const { submit, isAsking } = useAskSubmit();
   const portfolio = useAppStore((s) => s.getActivePortfolio());
-  const holdings = portfolio?.holdings ?? [];
+  const holdings = portfolio?.holdings ?? EMPTY_HOLDINGS;
   const [quotes, setQuotes] = useState<QuoteRow[]>([]);
   const [loading, setLoading] = useState(false);
 

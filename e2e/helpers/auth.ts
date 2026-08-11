@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import { expect, type Page } from "@playwright/test";
 
 const E2E_USER = "E2E Test User";
 
@@ -13,6 +13,7 @@ export async function loginAsTestUser(page: Page, name = E2E_USER) {
   // Warm session on the app origin so route guards see the cookie.
   await page.goto("/dashboard");
   await page.waitForURL(/\/dashboard/, { timeout: 15_000 });
+  await expect(page.getByTitle("Alpha")).toBeVisible({ timeout: 15_000 });
 }
 
 /** Seed demo portfolio + watchlist for investments e2e when DB is empty. */

@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { SidebarHistory } from "./SidebarHistory";
 import { formatCny, simulatedPortfolioValue } from "@/lib/simulatedValue";
+import { EMPTY_HOLDINGS } from "@/lib/constants/empty";
 import { useAppStore } from "@/lib/store";
 
 const NAV = [
@@ -42,7 +43,7 @@ export function Sidebar() {
   const { data: session } = useSession();
   const setActiveConversation = useAppStore((s) => s.setActiveConversation);
   const portfolio = useAppStore((s) => s.getActivePortfolio());
-  const holdings = portfolio?.holdings ?? [];
+  const holdings = portfolio?.holdings ?? EMPTY_HOLDINGS;
   // Defer portfolio value to client-only to avoid hydration mismatch
   const [portfolioValue, setPortfolioValue] = useState<number | null>(null);
   useEffect(() => {

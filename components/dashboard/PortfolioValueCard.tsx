@@ -4,11 +4,12 @@ import Link from "next/link";
 import { Compass } from "lucide-react";
 import { RESEARCH_SIMULATION_LABEL } from "@/lib/uiConstants";
 import { formatCny, simulatedPortfolioValue } from "@/lib/simulatedValue";
+import { useActiveHoldings } from "@/lib/hooks/useActiveHoldings";
 import { useAppStore } from "@/lib/store";
 
 export function PortfolioValueCard() {
   const portfolio = useAppStore((s) => s.getActivePortfolio());
-  const holdings = portfolio?.holdings ?? [];
+  const holdings = useActiveHoldings();
   const value = simulatedPortfolioValue(holdings);
 
   if (value === null) {

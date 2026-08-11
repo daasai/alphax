@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useAppStore } from "@/lib/store";
+import { useActiveHoldings } from "@/lib/hooks/useActiveHoldings";
 import { useLiveQuotes } from "@/lib/hooks/useLiveQuotes";
 
 export function PortfolioVsMarketCard() {
-  const portfolio = useAppStore((s) => s.getActivePortfolio());
-  const portfolioHoldings = portfolio?.holdings ?? [];
+  const portfolioHoldings = useActiveHoldings();
   const tsCodes = portfolioHoldings.map((h) => h.tsCode);
   const { quotes, loading: quotesLoading } = useLiveQuotes(tsCodes);
 

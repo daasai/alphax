@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Compass } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useAppStore } from "@/lib/store";
+import { EMPTY_HOLDINGS } from "@/lib/constants/empty";
 
 export function HoldingsHeatmap() {
   const [tab, setTab] = useState<"holdings" | "watchlist">("holdings");
@@ -11,7 +12,7 @@ export function HoldingsHeatmap() {
   const watchlist = useAppStore((s) => s.watchlist);
   const holdings = useMemo(
     () =>
-      (portfolio?.holdings ?? []).map((h) => ({
+      (portfolio?.holdings ?? EMPTY_HOLDINGS).map((h) => ({
         ticker: h.tsCode,
         name: h.name,
         weight: h.weight ?? 0,
