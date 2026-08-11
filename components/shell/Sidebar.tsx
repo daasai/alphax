@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
+import { useSession, signOut } from "next-auth/react";
 import {
   ArrowLeftRight,
   Bell,
@@ -10,10 +12,17 @@ import {
   LineChart,
   LogOut,
   MessageSquare,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Plus,
   Search,
+  Settings,
   Sparkles,
   FileText,
 } from "lucide-react";
+import { SidebarHistory } from "./SidebarHistory";
+import { formatCny, simulatedPortfolioValue } from "@/lib/simulatedValue";
+import { useAppStore } from "@/lib/store";
 
 const NAV = [
   { href: "/conversations", label: "对话", icon: MessageSquare },
@@ -28,18 +37,75 @@ const NAV = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [expanded, setExpanded] = useState(true);
+  const { data: session } = useSession();
+  const setActiveConversation = useAppStore((s) => s.setActiveConversation);
+  const portfolio = useAppStore((s) => s.getActivePortfolio());
+  const holdings = portfolio?.holdings ?? [];
+  // Defer portfolio value to client-only to avoid hydration mismatch
+  const [portfolioValue, setPortfolioValue] = useState<number | null>(null);
+  useEffect(() => {
+    setPortfolioValue(simulatedPortfolioValue(holdings));
+  }, [holdings]);
+
+  const userName = session?.user?.name ?? "用户";
+  const userImage = session?.user?.image;
+  const userInitials = userName.slice(0, 2).toUpperCase();
+
+  function startNewConversation() {
+    setActiveConversation(null);
+    router.push("/conversations");
+  }
 
   return (
-    <aside className="hidden h-full w-14 shrink-0 flex-col items-center border-r border-outline-variant/60 bg-surface-container-lowest py-3 md:flex">
-      <Link
-        href="/dashboard"
-        className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-on-primary"
-        title="Alpha"
-      >
-        <Sparkles className="h-4 w-4" />
-      </Link>
+    <aside
+      className={`hidden h-full shrink-0 flex-col border-r border-outline-variant/60 bg-surface-container-lowest py-3 md:flex ${
+        expanded ? "w-56 px-2" : "w-14 items-center"
+      }`}
+    >
+      <div className={`mb-3 flex items-center gap-2 ${expanded ? "px-1" : "flex-col"}`}>
+        <Link
+          href="/dashboard"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary"
+          title="Alpha"
+        >
+          <Sparkles className="h-4 w-4" />
+        </Link>
+        {expanded ? (
+          <span className="min-w-0 flex-1 truncate font-display text-sm font-semibold text-on-surface">
+            AlphaX
+          </span>
+        ) : null}
+        <button
+          type="button"
+          onClick={() => setExpanded((v) => !v)}
+          aria-expanded={expanded}
+          aria-label={expanded ? "收起侧栏" : "展开侧栏"}
+          title={expanded ? "收起侧栏" : "展开侧栏"}
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low"
+        >
+          {expanded ? (
+            <PanelLeftClose className="h-4 w-4" strokeWidth={1.75} />
+          ) : (
+            <PanelLeftOpen className="h-4 w-4" strokeWidth={1.75} />
+          )}
+        </button>
+      </div>
 
-      <nav className="flex flex-1 flex-col items-center gap-1">
+      <button
+        type="button"
+        onClick={startNewConversation}
+        title="新对话"
+        className={`mb-3 flex shrink-0 items-center rounded-lg bg-primary text-on-primary transition-opacity hover:opacity-90 ${
+          expanded ? "w-full gap-2 px-3 py-2 text-sm font-semibold" : "h-10 w-10 justify-center"
+        }`}
+      >
+        <Plus className="h-4 w-4 shrink-0" strokeWidth={2} />
+        {expanded ? <span>新对话</span> : null}
+      </button>
+
+      <nav className={`flex shrink-0 flex-col gap-1 ${expanded ? "" : "items-center"}`}>
         {NAV.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
@@ -47,41 +113,85 @@ export function Sidebar() {
               key={href}
               href={href}
               title={label}
-              className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors ${
+              className={`flex items-center rounded-lg transition-colors ${
+                expanded ? "h-9 gap-2.5 px-2.5 text-sm" : "h-10 w-10 justify-center"
+              } ${
                 active
-                  ? "bg-primary-fixed text-primary"
+                  ? "bg-primary-fixed font-semibold text-primary"
                   : "text-on-surface-variant hover:bg-surface-container-low"
               }`}
             >
-              <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+              <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.75} />
+              {expanded ? <span className="truncate">{label}</span> : null}
             </Link>
           );
         })}
       </nav>
 
-      <div className="mt-auto flex flex-col items-center gap-2">
+      {expanded ? <SidebarHistory /> : null}
+
+      <div
+        className={`mt-auto flex shrink-0 pt-3 ${
+          expanded ? "items-center gap-2 border-t border-outline-variant/60 px-1" : "flex-col items-center gap-2"
+        }`}
+      >
+        {userImage ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={userImage}
+            alt={userName}
+            className="h-8 w-8 shrink-0 rounded-full object-cover"
+            title={userName}
+          />
+        ) : (
+          <div
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-container text-xs font-semibold text-on-primary-container"
+            title={userName}
+          >
+            {userInitials}
+          </div>
+        )}
+        {expanded ? (
+          <div className="min-w-0 flex-1 leading-tight">
+            <div className="truncate text-xs font-semibold text-on-surface">{userName}</div>
+            <div className="truncate text-[10px] tabular-nums text-on-surface-variant">
+              {portfolioValue === null ? "—" : formatCny(portfolioValue)}
+              {portfolioValue !== null && <span className="text-outline"> · 估算</span>}
+            </div>
+          </div>
+        ) : (
+          <div className="cursor-default select-none px-1 text-center text-[9px] leading-tight tabular-nums text-on-surface-variant opacity-80">
+            {portfolioValue === null ? "—" : formatCny(portfolioValue)}
+          </div>
+        )}
+        {expanded ? (
+          <Link
+            href="/settings"
+            title="设置"
+            aria-label="设置"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low"
+          >
+            <Settings className="h-[18px] w-[18px]" strokeWidth={1.75} />
+          </Link>
+        ) : (
+          <Link
+            href="/settings"
+            title="设置"
+            aria-label="设置"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low"
+          >
+            <Settings className="h-[18px] w-[18px]" strokeWidth={1.75} />
+          </Link>
+        )}
         <button
           type="button"
-          title="退出"
-          className="flex h-10 w-10 items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low"
+          title="退出登录"
+          aria-label="退出登录"
+          onClick={() => signOut({ callbackUrl: "/auth/login" })}
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container-low"
         >
           <LogOut className="h-[18px] w-[18px]" strokeWidth={1.75} />
         </button>
-        <div
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-container text-xs font-semibold text-on-primary-container"
-          title="个人资料"
-        >
-          XM
-        </div>
-        <div
-          title="仅供研究参考，数据可能延迟或不完整，不构成投资建议"
-          className="cursor-default select-none px-1 text-center text-[9px] leading-tight text-outline opacity-70"
-          style={{ writingMode: "horizontal-tb" }}
-        >
-          研究参考
-          <br />
-          非投资建议
-        </div>
       </div>
     </aside>
   );

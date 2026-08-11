@@ -6,7 +6,7 @@ import { LineChart, Send, Sparkles, X } from "lucide-react";
 import { InvestmentsPicker } from "./InvestmentsPicker";
 import { MyAsksPicker } from "./MyAsksPicker";
 import { serializeContextForQuery, chipKindLabel } from "@/lib/askContext";
-import { buildAiPayload, classifyIntent, getStagesForIntent, titleFromQuery } from "@/lib/askEngine";
+import { classifyIntent, getStagesForIntent, titleFromQuery } from "@/lib/askEngine";
 import { submitAsk } from "@/lib/askClient";
 import { useAppStore } from "@/lib/store";
 import type { AiResearchPayload } from "@/lib/types";
@@ -100,12 +100,15 @@ export function GlobalAskBar({
           payload,
           createdAt: new Date().toISOString(),
         });
-      } catch {
-        const payload = buildAiPayload(text, intent);
+      } catch (err) {
+        const errorPayload: import("@/lib/types").AiGenericPayload = {
+          kind: "generic",
+          text: `研究服务暂时不可用，请稍后重试。${err instanceof Error && err.message ? `（${err.message}）` : ""}`,
+        };
         appendMessage(convId, {
           id: uid("msg"),
           role: "ai",
-          payload,
+          payload: errorPayload,
           createdAt: new Date().toISOString(),
         });
       } finally {
@@ -150,10 +153,10 @@ export function GlobalAskBar({
       {showInvest && <InvestmentsPicker onClose={() => setShowInvest(false)} />}
       {showAsks && (
         <MyAsksPicker
+          // 转录 02：My Asks 卡片是 `Send prompt:`，点击即发送，不落回输入框
           onSelect={(t) => {
-            setValue(t);
             setShowAsks(false);
-            textareaRef.current?.focus();
+            void submit(t);
           }}
           onClose={() => setShowAsks(false)}
         />

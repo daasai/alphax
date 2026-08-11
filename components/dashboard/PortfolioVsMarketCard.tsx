@@ -2,14 +2,18 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useAppStore } from "@/lib/store";
+import { useLiveQuotes } from "@/lib/hooks/useLiveQuotes";
 
 export function PortfolioVsMarketCard() {
   const portfolio = useAppStore((s) => s.getActivePortfolio());
+  const portfolioHoldings = portfolio?.holdings ?? [];
+  const tsCodes = portfolioHoldings.map((h) => h.tsCode);
+  const { quotes, loading: quotesLoading } = useLiveQuotes(tsCodes);
+
   const [benchmarkPct, setBenchmarkPct] = useState<number | null>(null);
   const [benchmarkValue, setBenchmarkValue] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const portfolioHoldings = portfolio?.holdings ?? [];
 
   const loadBenchmark = useCallback(() => {
     setLoading(true);
@@ -34,13 +38,32 @@ export function PortfolioVsMarketCard() {
     loadBenchmark();
   }, [loadBenchmark]);
 
-  const portfolioDayPct =
-    portfolioHoldings.length > 0 ? 0 : null;
+  const portfolioDayPct = (() => {
+    if (portfolioHoldings.length === 0) return null;
+    const weightHoldings = portfolioHoldings.filter(
+      (h) => h.mode === "weight" && h.weight != null && h.weight > 0,
+    );
+    if (weightHoldings.length === 0) return null;
+
+    let totalWeight = 0;
+    let weightedChange = 0;
+    for (const h of weightHoldings) {
+      const q = quotes.find((x) => x.tsCode === h.tsCode);
+      if (!q) continue;
+      const w = h.weight ?? 0;
+      totalWeight += w;
+      weightedChange += w * q.changePct;
+    }
+    if (totalWeight === 0) return null;
+    return weightedChange / totalWeight;
+  })();
+
+  const isLoading = loading || quotesLoading;
 
   return (
     <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
       <div className="text-xs font-medium text-on-surface-variant">相对表现 · 近1日</div>
-      {loading ? (
+      {isLoading ? (
         <div className="mt-1 h-8 w-32 animate-pulse rounded bg-surface-container-low" />
       ) : portfolioDayPct === null ? (
         <div className="font-display mt-1 text-lg font-semibold text-on-surface-variant">—</div>
@@ -49,7 +72,7 @@ export function PortfolioVsMarketCard() {
           {portfolioDayPct >= 0 ? "+" : ""}{portfolioDayPct.toFixed(2)}% · 跟踪中
         </div>
       )}
-      {loading ? (
+      {isLoading ? (
         <div className="mt-1 h-4 w-48 animate-pulse rounded bg-surface-container-low" />
       ) : error ? (
         <div className="mt-1 text-sm text-on-surface-variant">
@@ -62,7 +85,7 @@ export function PortfolioVsMarketCard() {
       ) : (
         <div className="mt-1 text-sm text-on-surface-variant">—</div>
       )}
-      <p className="mt-2 text-[11px] text-on-surface-variant">模拟研究组合，非真实账户</p>
+      <p className="mt-2 text-[11px] text-on-surface-variant">基于你的研究组合权重与市场行情</p>
     </div>
   );
 }

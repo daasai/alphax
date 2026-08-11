@@ -1,12 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
+import { loginAsTestUser, resetClientStore } from "./helpers/auth";
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
-    if (sessionStorage.getItem("__alphax_e2e_boot") === "1") return;
-    localStorage.clear();
-    sessionStorage.clear();
-    sessionStorage.setItem("__alphax_e2e_boot", "1");
-  });
+  await loginAsTestUser(page);
+  await resetClientStore(page);
 });
 
 async function waitForPersist(page: Page) {
@@ -38,13 +35,13 @@ test.describe("A-share golden paths", () => {
 
   test("table columns are sortable", async ({ page }) => {
     await ask(page, "通信设备里市盈率低于40的股票");
-    await page.getByRole("button", { name: /PE_TTM/ }).click();
-    await expect(page.getByRole("button", { name: /PE_TTM.*↑|PE_TTM.*↓/ })).toBeVisible();
+    await page.getByRole("button", { name: /市盈率TTM|PE_TTM/ }).click();
+    await expect(page.getByRole("button", { name: /市盈率TTM|PE_TTM/ })).toContainText(/↑|↓/);
   });
 
   test("citations open source drawer", async ({ page }) => {
     await ask(page, "通信设备里市盈率低于40的股票");
-    await page.getByRole("button", { name: "[1]" }).first().click();
+    await page.getByRole("button", { name: /预览来源 1/ }).first().click();
     await expect(page.getByText("来源与口径").first()).toBeVisible();
   });
 
@@ -67,7 +64,7 @@ test.describe("A-share golden paths", () => {
 
   test("guide me from search asks clarification with research follow-ups", async ({ page }) => {
     await page.goto("/search");
-    await page.getByRole("button", { name: "引导我" }).click();
+    await page.getByRole("button", { name: "引导式筛选" }).click();
     await expect(page).toHaveURL(/\/conversations/, { timeout: 10_000 });
     await expect(page.getByText("需要澄清")).toBeVisible({ timeout: 25_000 });
     const followUp = page.getByRole("button", { name: "通信设备里市盈率低于40的股票" }).first();
@@ -78,8 +75,8 @@ test.describe("A-share golden paths", () => {
 
   test("trade page shows compliance boundary without order controls", async ({ page }) => {
     await page.goto("/trade");
-    await expect(page.getByRole("heading", { name: /能力边界/ })).toBeVisible();
-    await expect(page.getByText("订单录入")).toBeVisible();
+    await expect(page.getByRole("heading", { name: /本产品不提供交易执行/ })).toBeVisible();
+    await expect(page.getByText(/不接入券商交易通道/)).toBeVisible();
     await expect(page.getByRole("button", { name: /提交|买入|卖出|新建交易/ })).toHaveCount(0);
   });
 
@@ -99,21 +96,24 @@ test.describe("A-share golden paths", () => {
     await expect(page.getByText("上证指数")).toBeVisible();
     await expect(page.getByText("沪深300", { exact: true }).first()).toBeVisible();
     await expect(page.getByText("模拟研究组合市值")).toBeVisible();
-    await expect(page.getByText(/非券商账户/)).toBeVisible();
-    await expect(page.getByText("通信设备里市盈率低于40的股票")).toBeVisible();
+    await expect(
+      page.getByText(/非券商账户余额|非真实账户|权重与成本为手工录入/).first(),
+    ).toBeVisible();
+    // 有持仓时建议 chip 走 grounded 文案；「引导我 · 好股票」是稳定兜底
+    await expect(page.getByText("引导我 · 好股票")).toBeVisible();
   });
 });
 
 test.describe("saved search and persistence", () => {
   test("save, reopen snapshot, and rerun", async ({ page }) => {
     await ask(page, "通信设备里市盈率低于40的股票");
-    await page.getByRole("button", { name: "保存" }).click();
+    await page.getByRole("button", { name: "保存筛选" }).click();
     await expect(page.getByRole("button", { name: "已保存" })).toBeVisible();
     await waitForPersist(page);
 
     await page.goto("/search");
-    await page.getByRole("button", { name: "已保存搜索" }).click();
-    await page.getByRole("button", { name: "打开快照" }).click();
+    await page.getByRole("button", { name: "已保存筛选" }).click();
+    await page.getByRole("button", { name: "打开快照" }).first().click();
     await expect(page.getByText("编译条件")).toBeVisible();
     await expect(page.getByText("快照视图")).toBeVisible();
 
@@ -163,7 +163,7 @@ test.describe("disclosure research surface", () => {
 test.describe("search page ask flow", () => {
   test("search page uses api ask", async ({ page }) => {
     await page.goto("/search");
-    await page.getByPlaceholder("搜索 A 股代码/名称，或描述筛选条件…").fill("通信设备里市盈率低于40的股票");
+    await page.getByLabel("搜索投资标的").fill("通信设备里市盈率低于40的股票");
     await page.keyboard.press("Enter");
     await expect(page).toHaveURL(/\/conversations/, { timeout: 10_000 });
     await expect(page.getByText("筛选结果")).toBeVisible({ timeout: 25_000 });

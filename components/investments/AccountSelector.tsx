@@ -1,26 +1,31 @@
 "use client";
 
-const ACCOUNTS = [
-  { id: "rp-ai-optics", name: "AI 光模块研究组合" },
-  { id: "rp-defensive", name: "防御型研究组合" },
-];
-
+/**
+ * 组合范围筛选 —— 转录 §4 / §7 的 `All Accounts` 下拉本地化。
+ * 本产品没有券商账户，范围切换的是手工维护的研究组合。
+ */
 export function AccountSelector({
+  options,
   value,
   onChange,
+  label = "组合范围",
 }: {
+  options: { id: string; name: string }[];
   value: string;
   onChange: (id: string) => void;
+  label?: string;
 }) {
   return (
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-2 text-sm outline-none focus:border-primary"
+      aria-label={label}
+      className="rounded-lg border border-outline-variant bg-surface-container-lowest px-3 py-1.5 text-sm outline-none focus:border-primary"
     >
-      {ACCOUNTS.map((a: { id: string; name: string }) => (
-        <option key={a.id} value={a.id}>
-          {a.name}
+      <option value="all">全部组合</option>
+      {options.map((o) => (
+        <option key={o.id} value={o.id}>
+          {o.name}
         </option>
       ))}
     </select>

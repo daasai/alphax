@@ -1,58 +1,79 @@
 # AlphaX（Magnifi 壳 · A 股 Founder Alpha）
 
-唯一产品应用。保留 Magnifi 八个工作面、全局输入层与 Kevin 视觉语言；后端为确定性 A 股研究与 fixture/Tushare 数据适配。
+唯一产品应用。保留 Magnifi 八个工作面、全局输入层与 Kevin 视觉语言；后端为确定性 A 股研究与 Tushare/fixture 数据适配。
 
-## 测试用户 Beta（路径 B · Tushare 实时）
+## 快速开始（种子用户）
 
 1. 复制环境变量：
 
 ```bash
 cp .env.example .env.local
-# 填入 TUSHARE_TOKEN（账号 TOKEN 页获取，勿提交 git）
+# 必填：DATABASE_URL、NEXTAUTH_SECRET、NEXTAUTH_URL、TUSHARE_TOKEN、DEEPSEEK_API_KEY
 ```
 
-2. 探针验证积分权限：
+2. 初始化数据库：
+
+```bash
+npx prisma migrate dev
+```
+
+3. 启动开发服务器：
+
+```bash
+npm run dev
+```
+
+4. **测试登录**：未配置 `WECHAT_APP_ID` 或 `AUTH_TEST_MODE=true` 时，访问 `/auth/login` 可使用虚拟用户一键登录（无需微信开放平台）。
+
+5. **Tushare 探针**（可选，验证积分权限）：
 
 ```bash
 MARKET_DATA_PROVIDER=tushare TUSHARE_TOKEN=xxx npm run probe:tushare
 ```
 
-3. 启动：
+## 开发（fixture 模式）
+
+CI 与本地无 token 时使用 fixture 样本数据：
 
 ```bash
-MARKET_DATA_PROVIDER=tushare npm run dev -- -p 3020
-```
-
-4. 可选内测门禁：`BETA_ACCESS_CODE=邀请码`（middleware 拦截，URL 带 `?code=邀请码` 即可进入）
-
-5. 部署（Vercel/Railway）：在平台设置 `MARKET_DATA_PROVIDER=tushare`、`TUSHARE_TOKEN`（服务端环境变量），**切勿**使用 `NEXT_PUBLIC_` 暴露 token。
-
-> ADR 0001：5000+ 积分适用于个人/机构数据权限；**对外测试用户**仍建议在取得 Tushare 书面商用确认后正式对外。token 仅放服务端。
-
-## 开发（fixture 默认）
-
-```bash
-npm install
-cp .env.example .env.local   # 可选；默认 fixture
-npm run dev
+MARKET_DATA_PROVIDER=fixture npm run dev
 ```
 
 ## 测试
 
 ```bash
-MARKET_DATA_PROVIDER=fixture npm run test
-MARKET_DATA_PROVIDER=fixture npm run test:e2e
-npm run check:copy
+npm test                    # 单元测试 + check:copy
+npm run build               # 生产构建
+npm run test:e2e            # Playwright（端口 3021，见 playwright.config.ts）
 ```
 
-E2E 使用端口 `3020`（见 `playwright.config.ts`）。
+E2E 若本地已有 dev server 占用端口，可设置 `PW_REUSE_SERVER=1`。
 
 ## 环境变量
 
 | 变量 | 说明 |
 |------|------|
-| `MARKET_DATA_PROVIDER` | `fixture`（默认）或 `tushare`（仅本机非商业验证） |
-| `TUSHARE_TOKEN` | Tushare token（tushare 模式） |
-| `USE_LLM_PLANNER` | `true` 启用 DeepSeek 规划（可选） |
+| `DATABASE_URL` | SQLite 路径，如 `file:./alphax.db`（**必填**） |
+| `NEXTAUTH_SECRET` | Session 加密密钥（**必填**） |
+| `NEXTAUTH_URL` | 应用根 URL（**必填**） |
+| `WECHAT_APP_ID` / `WECHAT_APP_SECRET` | 微信 OAuth（生产必填；未配置则启用测试登录） |
+| `AUTH_TEST_MODE` | `true` 强制开启虚拟用户登录（开发专用） |
+| `MARKET_DATA_PROVIDER` | `fixture`（CI 默认）或 `tushare`（**必填** 于生产） |
+| `TUSHARE_TOKEN` | Tushare Pro token（**必填** 于生产，仅服务端） |
+| `DEEPSEEK_API_KEY` | LLM 规划器（**必填**，存在时默认启用） |
+| `RESEND_API_KEY` / `EMAIL_FROM` | 邮件通知（可选） |
+| `BETA_ACCESS_CODE` | 遗留内测门禁（可选，Auth 完成后可废弃） |
 
-详见仓库根目录 [ADR 0001](../docs/adr/0001-tushare-usage-boundary.md)。
+详见 `.env.example` 与 ADR：
+
+- [ADR 0001](../docs/adr/0001-tushare-usage-boundary.md) — Tushare 使用边界
+- [ADR 0003](../docs/adr/0003-tushare-commercial-compliance.md) — 商用合规已确认
+
+## 架构说明
+
+- **认证**：NextAuth v5 + Prisma adapter；微信 qrconnect 或测试模式
+- **数据持久化**：Portfolio / Holding / Watchlist / Conversation 存 SQLite
+- **行情**：`/api/market/quote` 实时快照；fixture 模式显示「样本数据」徽章
+- **路由守卫**：`proxy.ts`（Next.js 16.3，勿与 `middleware.ts` 并存）
+
+更多细节见 `docs/architecture-audit.md`。

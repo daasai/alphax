@@ -4,7 +4,8 @@ import { useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { serializeContextForQuery } from "@/lib/askContext";
 import { submitAsk, toResearchPayload } from "@/lib/askClient";
-import { buildAiPayload, classifyIntent, titleFromQuery } from "@/lib/askEngine";
+import { classifyIntent, titleFromQuery } from "@/lib/askEngine";
+import { buildStockNarrative, matchStockNarrativeIntent } from "@/lib/stockNarrative";
 import { useAppStore } from "@/lib/store";
 import type { AiPayload } from "@/lib/types";
 
@@ -22,6 +23,7 @@ export function useAskSubmit() {
   const isAsking = useAppStore((s) => s.isAsking);
   const draftContextChips = useAppStore((s) => s.draftContextChips);
   const buildResearchContext = useAppStore((s) => s.buildResearchContext);
+  const getActivePortfolio = useAppStore((s) => s.getActivePortfolio);
 
   const submit = useCallback(
     async (
@@ -52,11 +54,27 @@ export function useAskSubmit() {
       }
 
       setAsking(true);
-      setPendingStages(["解析意图与对象", "执行确定性查询", "生成可核查结果"]);
 
       if (opts?.navigate !== false) {
         router.push("/conversations");
       }
+
+      // 叙述式路径：数据全部来自本地 fixture，不经筛选引擎，也就不需要过程标签
+      const narrativeCode = matchStockNarrativeIntent(text);
+      const portfolioHoldings = getActivePortfolio()?.holdings ?? [];
+      const narrative = narrativeCode ? buildStockNarrative(narrativeCode, portfolioHoldings) : null;
+      if (narrative) {
+        appendMessage(convId, {
+          id: uid("msg"),
+          role: "ai",
+          payload: { kind: "stockNarrative", narrative },
+          createdAt: new Date().toISOString(),
+        });
+        setAsking(false);
+        return { conversationId: convId, payload: { kind: "stockNarrative", narrative } };
+      }
+
+      setPendingStages(["解析意图与对象", "执行确定性查询", "生成可核查结果"]);
 
       try {
         const data = await submitAsk(full, researchContext);
@@ -70,17 +88,20 @@ export function useAskSubmit() {
         setPendingStages(null);
         setAsking(false);
         return { conversationId: convId, payload };
-      } catch {
-        const payload = buildAiPayload(text, intent);
+      } catch (err) {
+        const errorPayload: import("./types").AiGenericPayload = {
+          kind: "generic",
+          text: `研究服务暂时不可用，请稍后重试。${err instanceof Error && err.message ? `（${err.message}）` : ""}`,
+        };
         appendMessage(convId, {
           id: uid("msg"),
           role: "ai",
-          payload,
+          payload: errorPayload,
           createdAt: new Date().toISOString(),
         });
         setPendingStages(null);
         setAsking(false);
-        return { conversationId: convId, payload };
+        return { conversationId: convId, payload: errorPayload };
       }
     },
     [

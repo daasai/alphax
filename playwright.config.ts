@@ -1,5 +1,8 @@
 import { defineConfig } from "@playwright/test";
 
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3021";
+const reuse = process.env.PW_REUSE_SERVER === "1";
+
 export default defineConfig({
   testDir: "e2e",
   timeout: 60_000,
@@ -7,14 +10,18 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   retries: 0,
-  webServer: {
-    command: "MARKET_DATA_PROVIDER=fixture npm run dev -- -p 3021",
-    url: "http://127.0.0.1:3021",
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
+  ...(reuse
+    ? {}
+    : {
+        webServer: {
+          command: `AUTH_TRUST_HOST=true NEXTAUTH_URL=${baseURL} MARKET_DATA_PROVIDER=fixture npm run start -- -p 3021`,
+          url: baseURL,
+          reuseExistingServer: false,
+          timeout: 120_000,
+        },
+      }),
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3021",
+    baseURL,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },

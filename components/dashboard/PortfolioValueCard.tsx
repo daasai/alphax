@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { Compass } from "lucide-react";
-import { RESEARCH_SIMULATION_LABEL } from "@/lib/mockData";
+import { RESEARCH_SIMULATION_LABEL } from "@/lib/uiConstants";
+import { formatCny, simulatedPortfolioValue } from "@/lib/simulatedValue";
 import { useAppStore } from "@/lib/store";
 
 export function PortfolioValueCard() {
   const portfolio = useAppStore((s) => s.getActivePortfolio());
   const holdings = portfolio?.holdings ?? [];
-  const empty = holdings.length === 0;
+  const value = simulatedPortfolioValue(holdings);
 
-  if (empty) {
+  if (value === null) {
     return (
       <div className="rounded-xl border border-dashed border-outline-variant bg-surface-container-lowest p-4">
         <div className="text-xs font-medium text-on-surface-variant">模拟研究组合市值</div>
@@ -32,15 +33,10 @@ export function PortfolioValueCard() {
     );
   }
 
-  const totalWeight = holdings.reduce((sum, h) => sum + (h.weight ?? 0), 0);
-  const simulatedValue = Math.round(100_000 * (totalWeight / 100));
-
   return (
     <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
       <div className="text-xs font-medium text-on-surface-variant">模拟研究组合市值</div>
-      <div className="font-display mt-1 text-2xl font-bold tracking-tight">
-        ¥{simulatedValue.toLocaleString("zh-CN")}
-      </div>
+      <div className="font-display mt-1 text-2xl font-bold tracking-tight">{formatCny(value)}</div>
       <div className="mt-1 text-sm font-semibold text-primary">
         {portfolio?.name ?? "研究组合"} · {holdings.length} 只标的
       </div>

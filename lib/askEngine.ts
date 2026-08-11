@@ -1,11 +1,5 @@
-import {
-  HOLDINGS,
-  PORTFOLIO_DAY_PCT,
-  PORTFOLIO_VS_MARKET,
-  SEARCH_STAGES,
-  BENCHMARK_PCT,
-} from "./mockData";
-import type { AiPayload, AskIntent } from "./types";
+import { SEARCH_STAGES } from "@/lib/uiConstants";
+import type { AskIntent } from "./types";
 
 export function classifyIntent(text: string): AskIntent {
   const q = text.toLowerCase().trim();
@@ -76,60 +70,6 @@ export function getStagesForIntent(intent: AskIntent): string[] | null {
   return null;
 }
 
-/** Offline fallback payload — only used when /api/ask is unreachable */
-export function buildAiPayload(text: string, intent: AskIntent): AiPayload {
-  void text;
-  if (intent === "search") {
-    return {
-      kind: "generic",
-      text: "⚠ 服务暂时不可用。请稍后重试。历史记录包含之前的筛选结果，可在搜索页「已保存搜索」中找到。",
-    };
-  }
-
-  if (intent === "portfolio") {
-    const attribution = [...HOLDINGS]
-      .sort((a, b) => Math.abs(b.changePct * b.weight) - Math.abs(a.changePct * a.weight))
-      .slice(0, 4)
-      .map((h) => ({
-        ticker: h.ticker,
-        contribution: Number(((h.changePct * h.weight) / 100).toFixed(2)),
-      }));
-    return {
-      kind: "portfolio",
-      summary:
-        "今天你的组合略跑赢市场。涨幅集中在少数大贡献持仓；集中度与 Beta 仍是主要风险语境。",
-      period: "今日",
-      portfolioReturn: PORTFOLIO_DAY_PCT,
-      benchmarkReturn: BENCHMARK_PCT,
-      benchmark: "沪深300",
-      attribution,
-      beta: 1.18,
-      sharpe: 0.92,
-      riskNote: `相对市场表现：+${PORTFOLIO_VS_MARKET}%（跟踪中）。根据持仓结构推断风险偏好偏成长。`,
-      boundary:
-        "数据边界：本视图不含交易历史、费用与税费。数值为原型演示用的示意数据。",
-    };
-  }
-
-  if (intent === "guide") {
-    return {
-      kind: "guide",
-      clarification:
-        "你的研究目标还不够具体。你更关注行业筛选、单公司指标、公告披露，还是组合回放？",
-      followUps: [
-        "通信设备里市盈率低于40的股票",
-        "新易盛过去两年市盈率走势",
-        "我的组合当前权重历史回放",
-        "中际旭创最近公告",
-      ],
-    };
-  }
-
-  return {
-    kind: "generic",
-    text: `我可以帮你做 A 股筛选、指标趋势、公告披露或组合回放。试试「通信设备里市盈率低于40的股票」，或在搜索页点「引导我」。`,
-  };
-}
 
 export function titleFromQuery(text: string): string {
   const t = text.trim();

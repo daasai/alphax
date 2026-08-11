@@ -2,9 +2,7 @@
 
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { HISTORY_ITEMS, WATCHLIST } from "./mockData";
 import {
-  DEFAULT_RESEARCH_PORTFOLIOS,
   uid as portfolioUid,
   validateWeights,
 } from "./portfolios";
@@ -20,8 +18,23 @@ import type {
   WatchlistItem,
 } from "./types";
 import type { Alert, MonitorCondition, MonitorConditionDraft } from "./alerts/types";
-import { EXAMPLE_ACTIVE_CONDITIONS, SEED_ALERTS } from "./alerts/fixtures";
 import type { ResearchContext } from "./domain/types";
+import {
+  DEFAULT_NOTIFY_SETTINGS,
+  type NotifyChannel,
+  type NotifySettings,
+} from "./notifications/settings";
+import {
+  syncAddHoldings,
+  syncAddWatchlist,
+  syncCreatePortfolio,
+  syncDeletePortfolio,
+  syncPatchPortfolio,
+  syncRemoveHolding,
+  syncRemoveWatchlist,
+} from "./store/persist";
+
+export type HistorySort = "newest" | "pinned" | "oldest";
 
 interface AppState {
   conversations: Conversation[];
@@ -41,7 +54,15 @@ interface AppState {
   isAsking: boolean;
   pendingStages: string[] | null;
   feedback: Record<string, "up" | "down" | "report">;
+  /** 个股页是 overlay，不改 URL —— 用全局状态承载当前打开的标的 */
+  companyOverlay: string | null;
+  companyTab: string;
+  notifySettings: NotifySettings;
+  historySort: HistorySort;
 
+  setPortfolios: (portfolios: ResearchPortfolio[]) => void;
+  setWatchlist: (watchlist: WatchlistItem[]) => void;
+  setConversations: (conversations: Conversation[]) => void;
   setActiveConversation: (id: string | null) => void;
   startConversation: (title: string, userText: string, opts?: { context?: InvestmentContextChip[] }) => string;
   appendMessage: (conversationId: string, message: ChatMessage) => void;
@@ -49,6 +70,8 @@ interface AppState {
   setAsking: (v: boolean) => void;
   setPendingStages: (stages: string[] | null) => void;
   saveSearchFromResult: (input: Omit<SavedSearch, "id" | "savedAt">) => string;
+  renameSavedSearch: (id: string, title: string) => void;
+  deleteSavedSearch: (id: string) => void;
   reopenConversation: (conversationId: string) => void;
   renameConversation: (id: string, title: string) => void;
   pinConversation: (id: string) => void;
@@ -84,10 +107,66 @@ interface AppState {
   getActivePortfolio: () => ResearchPortfolio | undefined;
   getWeightValidation: (portfolioId?: string) => ReturnType<typeof validateWeights>;
   addFeedback: (runId: string, kind: "up" | "down" | "report", note?: string) => void;
+  openCompany: (tsCode: string, tab?: string) => void;
+  setCompanyTab: (tab: string) => void;
+  closeCompany: () => void;
+  setNotifyChannel: (id: string, channel: NotifyChannel, value: boolean) => void;
+  setHistorySort: (sort: HistorySort) => void;
 }
 
 function uid(prefix: string) {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+async function syncConversationCreate(title: string, message?: string) {
+  const res = await fetch("/api/conversations", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, message }),
+  });
+  if (!res.ok) throw new Error("conversation create failed");
+  return (await res.json()) as Conversation;
+}
+
+async function syncConversationPatch(
+  id: string,
+  patch: { title?: string; pinned?: boolean; archived?: boolean },
+) {
+  const res = await fetch(`/api/conversations/${id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(patch),
+  });
+  if (!res.ok) throw new Error("conversation patch failed");
+}
+
+async function syncMessage(conversationId: string, message: ChatMessage) {
+  const res = await fetch(`/api/conversations/${conversationId}/messages`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(message),
+  });
+  if (!res.ok) throw new Error("message create failed");
+  return (await res.json()) as ChatMessage;
+}
+
+function replaceConversationId(state: AppState, localId: string, remote: Conversation): Partial<AppState> {
+  return {
+    conversations: state.conversations.map((c) =>
+      c.id === localId
+        ? {
+            ...remote,
+            context: c.context,
+            messages: remote.messages.length ? remote.messages : c.messages,
+          }
+        : c,
+    ),
+    activeConversationId:
+      state.activeConversationId === localId ? remote.id : state.activeConversationId,
+    history: state.history.map((h) =>
+      h.conversationId === localId ? { ...h, conversationId: remote.id } : h,
+    ),
+  };
 }
 
 export const useAppStore = create<AppState>()(
@@ -96,20 +175,42 @@ export const useAppStore = create<AppState>()(
       conversations: [],
       activeConversationId: null,
       savedSearches: [],
-      watchlist: [...WATCHLIST],
+      watchlist: [],
       customAsks: [],
-      history: [...HISTORY_ITEMS],
+      history: [],
       notificationsRead: false,
       alerts: [],
-      monitorConditions: [...EXAMPLE_ACTIVE_CONDITIONS],
+      monitorConditions: [],
       lastAlertCheckAt: null,
       alertsCheckedOnStartup: false,
       draftContextChips: [],
-      portfolios: [...DEFAULT_RESEARCH_PORTFOLIOS],
-      activePortfolioId: DEFAULT_RESEARCH_PORTFOLIOS[0].id,
+      portfolios: [],
+      activePortfolioId: "",
       isAsking: false,
       pendingStages: null,
       feedback: {},
+      companyOverlay: null,
+      companyTab: "bottomLine",
+      notifySettings: { ...DEFAULT_NOTIFY_SETTINGS },
+      historySort: "newest",
+
+      setPortfolios: (portfolios) => {
+        const activePortfolioId = portfolios.find((p) => p.isActive)?.id ?? portfolios[0]?.id ?? "";
+        set({ portfolios, activePortfolioId });
+      },
+
+      setWatchlist: (watchlist) => set({ watchlist }),
+
+      setConversations: (conversations) => {
+        const activeConversationId = get().activeConversationId;
+        const stillActive =
+          activeConversationId &&
+          conversations.some((c) => c.id === activeConversationId);
+        set({
+          conversations,
+          activeConversationId: stillActive ? activeConversationId : null,
+        });
+      },
 
       setActiveConversation: (id) => {
         set({ activeConversationId: id });
@@ -151,29 +252,60 @@ export const useAppStore = create<AppState>()(
             ...s.history,
           ],
         }));
+
+        void syncConversationCreate(title, userText)
+          .then((remote) => {
+            set((s) => replaceConversationId(s, id, remote));
+          })
+          .catch(() => {
+            /* keep optimistic local conversation */
+          });
+
         return id;
       },
 
-      appendMessage: (conversationId, message) =>
+      appendMessage: (conversationId, message) => {
         set((s) => ({
           conversations: s.conversations.map((c) =>
             c.id === conversationId
               ? { ...c, messages: [...c.messages, message], updatedAt: message.createdAt }
               : c,
           ),
-        })),
+        }));
+        void syncMessage(conversationId, message)
+          .then((saved) => {
+            set((s) => ({
+              conversations: s.conversations.map((c) =>
+                c.id === conversationId
+                  ? {
+                      ...c,
+                      messages: c.messages.map((m) =>
+                        m.id === message.id ? { ...saved, id: saved.id } : m,
+                      ),
+                    }
+                  : c,
+              ),
+            }));
+          })
+          .catch(() => {
+            /* keep optimistic message */
+          });
+      },
 
       appendUserMessage: (conversationId, text, context) => {
         const now = new Date().toISOString();
+        const message: ChatMessage = {
+          id: uid("msg"),
+          role: "user",
+          text,
+          createdAt: now,
+        };
         set((s) => ({
           conversations: s.conversations.map((c) =>
             c.id === conversationId
               ? {
                   ...c,
-                  messages: [
-                    ...c.messages,
-                    { id: uid("msg"), role: "user" as const, text, createdAt: now },
-                  ],
+                  messages: [...c.messages, message],
                   updatedAt: now,
                   context: context?.length ? [...context] : c.context,
                 }
@@ -181,6 +313,9 @@ export const useAppStore = create<AppState>()(
           ),
           draftContextChips: context?.length ? [...context] : s.draftContextChips,
         }));
+        void syncMessage(conversationId, message).catch(() => {
+          /* keep optimistic message */
+        });
       },
 
       setAsking: (v) => set({ isAsking: v }),
@@ -207,6 +342,19 @@ export const useAppStore = create<AppState>()(
         return id;
       },
 
+      renameSavedSearch: (id, title) =>
+        set((s) => ({
+          savedSearches: s.savedSearches.map((x) => (x.id === id ? { ...x, title } : x)),
+          history: s.history.map((h) => (h.savedSearchId === id ? { ...h, title } : h)),
+        })),
+
+      /** 同时清掉指向它的历史条目，避免留下打不开的死链 */
+      deleteSavedSearch: (id) =>
+        set((s) => ({
+          savedSearches: s.savedSearches.filter((x) => x.id !== id),
+          history: s.history.filter((h) => h.savedSearchId !== id),
+        })),
+
       reopenConversation: (conversationId) => {
         if (get().conversations.some((c) => c.id === conversationId)) {
           set({ activeConversationId: conversationId });
@@ -214,7 +362,7 @@ export const useAppStore = create<AppState>()(
         }
       },
 
-      renameConversation: (id, title) =>
+      renameConversation: (id, title) => {
         set((s) => ({
           conversations: s.conversations.map((c) =>
             c.id === id ? { ...c, title } : c,
@@ -222,43 +370,57 @@ export const useAppStore = create<AppState>()(
           history: s.history.map((h) =>
             h.conversationId === id ? { ...h, title } : h,
           ),
-        })),
+        }));
+        void syncConversationPatch(id, { title }).catch(() => undefined);
+      },
 
-      pinConversation: (id) =>
+      pinConversation: (id) => {
+        const conv = get().conversations.find((c) => c.id === id);
+        const pinned = !conv?.pinned;
         set((s) => ({
           conversations: s.conversations.map((c) =>
-            c.id === id ? { ...c, pinned: !c.pinned } : c,
+            c.id === id ? { ...c, pinned } : c,
           ),
-        })),
+        }));
+        void syncConversationPatch(id, { pinned }).catch(() => undefined);
+      },
 
-      archiveConversation: (id) =>
+      archiveConversation: (id) => {
+        const conv = get().conversations.find((c) => c.id === id);
+        const archived = !conv?.archived;
         set((s) => ({
           conversations: s.conversations.map((c) =>
-            c.id === id ? { ...c, archived: !c.archived } : c,
+            c.id === id ? { ...c, archived } : c,
           ),
-        })),
+        }));
+        void syncConversationPatch(id, { archived }).catch(() => undefined);
+      },
 
       checkAlerts: async () => {
         const existing = get().alerts ?? [];
         const knownAlertIds = existing.map((a) => a.id);
+        const notifySettings = get().notifySettings;
+        const sendEmail = notifySettings.daily?.email === true;
         const res = await fetch("/api/alerts/check", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ knownAlertIds, conditions: get().monitorConditions ?? [] }),
+          body: JSON.stringify({
+            knownAlertIds,
+            conditions: get().monitorConditions ?? [],
+            sendEmail,
+          }),
         });
         if (!res.ok) throw new Error("alert check failed");
         const data = (await res.json()) as { checkedAt: string; newAlerts: Alert[] };
         const merged =
           data.newAlerts.length > 0
             ? [...data.newAlerts, ...existing.filter((a) => !data.newAlerts.some((n) => n.id === a.id))]
-            : existing.length > 0
-              ? existing
-              : SEED_ALERTS.map((a) => ({ ...a, read: false }));
+            : existing;
         set({
           alerts: merged,
           lastAlertCheckAt: data.checkedAt,
           alertsCheckedOnStartup: true,
-          notificationsRead: merged.every((a) => a.read),
+          notificationsRead: merged.length === 0 || merged.every((a) => a.read),
         });
       },
 
@@ -286,12 +448,17 @@ export const useAppStore = create<AppState>()(
         })),
 
       toggleWatchlist: (item) => {
-        const exists = get().watchlist.some((w) => w.ticker === item.ticker);
+        const tsCode = item.tsCode ?? item.ticker;
+        const exists = get().watchlist.some(
+          (w) => (w.tsCode ?? w.ticker) === tsCode,
+        );
         set((s) => ({
           watchlist: exists
-            ? s.watchlist.filter((w) => w.ticker !== item.ticker)
-            : [...s.watchlist, item],
+            ? s.watchlist.filter((w) => (w.tsCode ?? w.ticker) !== tsCode)
+            : [...s.watchlist, { ...item, tsCode, ticker: tsCode }],
         }));
+        if (exists) void syncRemoveWatchlist(tsCode);
+        else void syncAddWatchlist(tsCode, item.name);
       },
 
       addCustomAsk: (text, category = "Popular") =>
@@ -378,26 +545,46 @@ export const useAppStore = create<AppState>()(
       },
 
       createPortfolio: (name) => {
-        const id = portfolioUid("rp");
+        const tempId = portfolioUid("rp");
         const now = new Date().toISOString();
         set((s) => ({
           portfolios: [
             ...s.portfolios,
-            { id, name, holdings: [], createdAt: now, updatedAt: now },
+            {
+              id: tempId,
+              name,
+              holdings: [],
+              isActive: s.portfolios.length === 0,
+              isConfirmed: false,
+              createdAt: now,
+              updatedAt: now,
+            },
           ],
-          activePortfolioId: id,
+          activePortfolioId: tempId,
         }));
-        return id;
+        void syncCreatePortfolio(name).then((created) => {
+          if (!created) return;
+          set((s) => ({
+            portfolios: s.portfolios.map((p) =>
+              p.id === tempId ? { ...p, id: created.id } : p,
+            ),
+            activePortfolioId:
+              s.activePortfolioId === tempId ? created.id : s.activePortfolioId,
+          }));
+        });
+        return tempId;
       },
 
-      renamePortfolio: (id, name) =>
+      renamePortfolio: (id, name) => {
         set((s) => ({
           portfolios: s.portfolios.map((p) =>
             p.id === id ? { ...p, name, updatedAt: new Date().toISOString() } : p,
           ),
-        })),
+        }));
+        void syncPatchPortfolio(id, { name });
+      },
 
-      deletePortfolio: (id) =>
+      deletePortfolio: (id) => {
         set((s) => {
           const next = s.portfolios.filter((p) => p.id !== id);
           return {
@@ -405,11 +592,16 @@ export const useAppStore = create<AppState>()(
             activePortfolioId:
               s.activePortfolioId === id ? (next[0]?.id ?? "") : s.activePortfolioId,
           };
-        }),
+        });
+        void syncDeletePortfolio(id);
+      },
 
-      setActivePortfolio: (id) => set({ activePortfolioId: id }),
+      setActivePortfolio: (id) => {
+        set({ activePortfolioId: id });
+        void syncPatchPortfolio(id, { isActive: true });
+      },
 
-      addPortfolioHolding: (portfolioId, holding) =>
+      addPortfolioHolding: (portfolioId, holding) => {
         set((s) => ({
           portfolios: s.portfolios.map((p) =>
             p.id === portfolioId
@@ -422,9 +614,19 @@ export const useAppStore = create<AppState>()(
                 }
               : p,
           ),
-        })),
+        }));
+        void syncAddHoldings(portfolioId, [
+          {
+            tsCode: holding.tsCode,
+            name: holding.name,
+            weight: holding.weight,
+            quantity: holding.quantity,
+            referenceCost: holding.referenceCost,
+          },
+        ]);
+      },
 
-      updatePortfolioHolding: (portfolioId, tsCode, patch) =>
+      updatePortfolioHolding: (portfolioId, tsCode, patch) => {
         set((s) => ({
           portfolios: s.portfolios.map((p) =>
             p.id === portfolioId
@@ -437,9 +639,24 @@ export const useAppStore = create<AppState>()(
                 }
               : p,
           ),
-        })),
+        }));
+        const holding = get()
+          .portfolios.find((p) => p.id === portfolioId)
+          ?.holdings.find((h) => h.tsCode === tsCode);
+        if (holding) {
+          void syncAddHoldings(portfolioId, [
+            {
+              tsCode: holding.tsCode,
+              name: holding.name,
+              weight: holding.weight,
+              quantity: holding.quantity,
+              referenceCost: holding.referenceCost,
+            },
+          ]);
+        }
+      },
 
-      removePortfolioHolding: (portfolioId, tsCode) =>
+      removePortfolioHolding: (portfolioId, tsCode) => {
         set((s) => ({
           portfolios: s.portfolios.map((p) =>
             p.id === portfolioId
@@ -450,7 +667,9 @@ export const useAppStore = create<AppState>()(
                 }
               : p,
           ),
-        })),
+        }));
+        void syncRemoveHolding(portfolioId, tsCode);
+      },
 
       getActivePortfolio: () => {
         const { portfolios, activePortfolioId } = get();
@@ -473,6 +692,23 @@ export const useAppStore = create<AppState>()(
           }
           return { feedback: { ...s.feedback, [runId]: kind } };
         }),
+
+      openCompany: (tsCode, tab = "bottomLine") =>
+        set({ companyOverlay: tsCode, companyTab: tab }),
+
+      setCompanyTab: (tab) => set({ companyTab: tab }),
+
+      closeCompany: () => set({ companyOverlay: null, companyTab: "bottomLine" }),
+
+      setNotifyChannel: (id, channel, value) =>
+        set((s) => ({
+          notifySettings: {
+            ...s.notifySettings,
+            [id]: { ...s.notifySettings[id], [channel]: value },
+          },
+        })),
+
+      setHistorySort: (sort) => set({ historySort: sort }),
     }),
     {
       name: "alphax-reference-magnifi",
@@ -490,6 +726,8 @@ export const useAppStore = create<AppState>()(
         monitorConditions: state.monitorConditions,
         lastAlertCheckAt: state.lastAlertCheckAt,
         alertsCheckedOnStartup: state.alertsCheckedOnStartup,
+        notifySettings: state.notifySettings,
+        historySort: state.historySort,
       }),
     },
   ),

@@ -43,6 +43,8 @@ export interface ResearchPortfolio {
   id: string;
   name: string;
   holdings: PortfolioHolding[];
+  isActive?: boolean;
+  isConfirmed?: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -58,10 +60,13 @@ export interface InvestmentContextChip {
 }
 
 export interface WatchlistItem {
+  /** tsCode format e.g. "300502.SZ" — canonical identifier (from DB) */
+  tsCode?: string;
+  /** legacy ticker alias — same value as tsCode, kept for backward compat */
   ticker: string;
   name: string;
-  changePct: number;
-  price: number;
+  changePct?: number;
+  price?: number;
 }
 
 export interface MarketCard {
@@ -114,6 +119,10 @@ export interface AskTemplate {
   id: string;
   category: MyAsksCategory;
   text: string;
+  /** lucide 图标名，用于 My Asks 卡片 */
+  icon?: string;
+  /** 需要 Premium 订阅，卡片显示皇冠标记 */
+  premium?: boolean;
 }
 
 export interface HistoryItem {
@@ -201,6 +210,12 @@ export interface AiGenericPayload {
   text: string;
 }
 
+/** 个股叙述五段 —— 行情条/持仓行进入的叙述式回答 */
+export interface AiStockNarrativePayload {
+  kind: "stockNarrative";
+  narrative: import("./stockNarrative").StockNarrative;
+}
+
 export interface AiResearchPayload {
   kind: "research";
   result: import("./domain/types").ResearchResult;
@@ -218,6 +233,7 @@ export type AiPayload =
   | AiPortfolioPayload
   | AiGuidePayload
   | AiGenericPayload
+  | AiStockNarrativePayload
   | AiResearchPayload;
 
 export interface ChatMessage {

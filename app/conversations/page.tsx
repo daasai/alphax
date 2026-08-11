@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { List } from "lucide-react";
 import { AiMessage } from "@/components/ask/AiMessage";
 import { SearchProgress } from "@/components/ask/SearchProgress";
 import { GlobalAskBar } from "@/components/shell/GlobalAskBar";
-import { getFollowUps } from "@/lib/followUps";
 import { useAskFollowUp } from "@/lib/useAskFollowUp";
 import { useAppStore } from "@/lib/store";
 import type { Conversation } from "@/lib/types";
@@ -169,22 +169,11 @@ export default function ConversationsPage() {
     archivedList[0];
   const { submit, rerun } = useAskFollowUp();
 
-  const lastAiMessage = active?.messages.filter((m) => m.role === "ai").at(-1);
-  const followUpChips = useMemo(
-    () =>
-      getFollowUps(
-        lastAiMessage?.payload?.kind === "research" ? lastAiMessage.payload.plan : undefined,
-      ),
-    [lastAiMessage],
-  );
-
-  const handleRerun = useCallback(
-    (utterance: string, savedSearchId?: string) => {
-      if (!active?.id || isAsking) return;
-      void rerun(utterance, active.id, savedSearchId);
-    },
-    [active?.id, isAsking, rerun],
-  );
+  const currentId = active?.id;
+  const handleRerun = (utterance: string, savedSearchId?: string) => {
+    if (!currentId || isAsking) return;
+    void rerun(utterance, currentId, savedSearchId);
+  };
 
   const conversationSidebar = (
     <>
@@ -241,6 +230,16 @@ export default function ConversationsPage() {
             )}
           </>
         )}
+      </div>
+      {/* 移动端侧栏隐藏，这里是「历史」在小屏上唯一的入口 */}
+      <div className="border-t border-outline-variant/60 px-3 py-2">
+        <Link
+          href="/history"
+          className="text-xs text-on-surface-variant hover:text-primary"
+          onClick={() => setShowMobileList(false)}
+        >
+          查看全部历史 →
+        </Link>
       </div>
     </>
   );
@@ -323,21 +322,6 @@ export default function ConversationsPage() {
             })}
 
             {isAsking && pendingStages && <SearchProgress stages={pendingStages} />}
-
-            {active && !isAsking && (
-              <div className="flex flex-wrap gap-2 pt-2">
-                {followUpChips.map((q) => (
-                  <button
-                    key={q}
-                    type="button"
-                    onClick={() => void submit(q, active.id)}
-                    className="rounded-full border border-outline-variant bg-surface-container-lowest px-3 py-1.5 text-xs text-on-surface-variant hover:border-primary/40 hover:text-primary"
-                  >
-                    {q}
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
         </div>
 

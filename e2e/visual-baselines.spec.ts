@@ -7,6 +7,7 @@
  * at 1280×800 desktop viewport in fixture mode.
  */
 import { test, expect } from "@playwright/test";
+import { loginAsTestUser } from "./helpers/auth";
 
 const ROUTES = [
   { path: "/dashboard", label: "Dashboard" },
@@ -24,6 +25,7 @@ test.describe("Visual baselines — 8 primary work surfaces", () => {
 
   for (const { path, label } of ROUTES) {
     test(`${label} layout baseline`, async ({ page }) => {
+      await loginAsTestUser(page);
       await page.goto(path);
       // Wait for content to stabilize (skeleton → content or nav landmarks)
       await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {});

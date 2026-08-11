@@ -20,12 +20,46 @@ export interface AskResearchResult {
   providerMode: string;
 }
 
+const LLM_PLANNER_TIMEOUT_MS = 10_000;
+
+function shouldUseLlmPlanner(): boolean {
+  if (process.env.USE_LLM_PLANNER === "false") return false;
+  if (process.env.USE_LLM_PLANNER === "true") return true;
+  return Boolean(process.env.DEEPSEEK_API_KEY);
+}
+
+async function planWithFallback(
+  input: string,
+  context: ResearchContext,
+): Promise<{ plan: QueryPlan; plannerMode: "llm" | "deterministic" }> {
+  const deterministic = createDeterministicPlanner();
+  if (!shouldUseLlmPlanner()) {
+    return { plan: await deterministic.plan(input, context), plannerMode: "deterministic" };
+  }
+
+  const llm = createLlmPlanner();
+  try {
+    const plan = await Promise.race([
+      llm.plan(input, context),
+      new Promise<never>((_, reject) => {
+        setTimeout(() => reject(new Error("LLM planner timeout")), LLM_PLANNER_TIMEOUT_MS);
+      }),
+    ]);
+    return { plan, plannerMode: "llm" };
+  } catch (e) {
+    console.warn(
+      "[ask] LLM planner failed, falling back to deterministic:",
+      e instanceof Error ? e.message : e,
+    );
+    return { plan: await deterministic.plan(input, context), plannerMode: "deterministic" };
+  }
+}
+
 export async function askResearch(
   input: string,
   context: ResearchContext = {},
 ): Promise<AskResearchResult> {
-  const useLlm = process.env.USE_LLM_PLANNER === "true";
-  const planner = useLlm ? createLlmPlanner() : createDeterministicPlanner();
+  const useLlm = shouldUseLlmPlanner();
   const engine = createResearchEngine();
   const runs = createMemoryRunStore();
   const stages: string[] = [];
@@ -45,7 +79,7 @@ export async function askResearch(
     timelineEvent: { at: new Date().toISOString(), status: "planning" },
   });
 
-  const plan = await planner.plan(input, context);
+  const { plan, plannerMode } = await planWithFallback(input, context);
   const planningMs = Date.now() - started;
   await runs.update(runId, {
     planJson: plan,
@@ -81,7 +115,8 @@ export async function askResearch(
     timelineEvent: { at: new Date().toISOString(), status: "completed" },
   });
 
-  const providerMode = process.env.MARKET_DATA_PROVIDER ?? "fixture";
+  const marketProvider = process.env.MARKET_DATA_PROVIDER ?? "fixture";
+  const providerMode = plannerMode === "llm" ? "llm" : marketProvider;
 
   return {
     runId,

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ArrowLeftRight,
+  Bell,
   FileText,
   LayoutGrid,
   LineChart,
@@ -10,12 +12,19 @@ import {
   Search,
 } from "lucide-react";
 
+/**
+ * 转录 01 §3.4 的 6 项主导航（Home / Notifications / Investments / Research / Search / Trade）
+ * 保持原顺序，前置「对话」。转录没有移动端底栏——侧栏在此断点隐藏，
+ * 所以底栏必须自己承担对话入口，否则手机上只能靠提问后自动跳转才到得了。
+ */
 const MOBILE_NAV = [
   { href: "/conversations", label: "对话", icon: MessageSquare },
   { href: "/dashboard", label: "仪表盘", icon: LayoutGrid },
-  { href: "/search", label: "搜索", icon: Search },
+  { href: "/notifications", label: "通知", icon: Bell },
   { href: "/investments", label: "投资", icon: LineChart },
   { href: "/research", label: "研究", icon: FileText },
+  { href: "/search", label: "搜索", icon: Search },
+  { href: "/trade", label: "交易", icon: ArrowLeftRight },
 ];
 
 export function MobileBottomNav() {

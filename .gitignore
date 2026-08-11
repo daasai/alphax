@@ -41,3 +41,11 @@ next-env.d.ts
 # probe reports may contain sensitive samples
 /tmp/
 /scripts/out/
+
+# SQLite database files
+alphax.db
+alphax.db-shm
+alphax.db-wal
+
+# Local auth token
+scripts/.magnifi-auth.json

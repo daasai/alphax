@@ -2,12 +2,76 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Columns3, Download, GitCompare, RefreshCw, Save, Search } from "lucide-react";
+import {
+  Columns3,
+  Download,
+  GitCompare,
+  LayoutGrid,
+  MoreVertical,
+  RefreshCw,
+  Save,
+  Search,
+  Table2,
+} from "lucide-react";
 import { formatYmdDisplay } from "@/lib/utils/dates";
 import type { ResearchResult } from "@/lib/domain/types";
 import { useAppStore } from "@/lib/store";
 
 type TableBlock = Extract<ResearchResult["blocks"][number], { type: "result_table" }>;
+type CellValue = string | number | null;
+
+const PAGE_SIZE = 5;
+
+/** 数值列的小数位；未列出的 key 按整数千分位显示。 */
+const DECIMALS: Record<string, number> = {
+  close: 2,
+  pct_chg: 2,
+  pe_ttm: 2,
+  pb: 2,
+  dv_ttm: 2,
+  turnover_rate: 2,
+};
+
+function rowKey(row: Record<string, CellValue>): string {
+  return String(row.tsCode ?? row.ts_code ?? "");
+}
+
+function formatCell(key: string, value: CellValue | undefined): string {
+  if (value == null || value === "") return "-";
+  if (key === "source") {
+    return String(value).replace(/\d{8}$/, (ymd) => formatYmdDisplay(ymd));
+  }
+  if (typeof value === "number") {
+    if (!Number.isFinite(value)) return "-";
+    const digits = DECIMALS[key];
+    const text =
+      digits == null
+        ? value.toLocaleString("zh-CN", { maximumFractionDigits: 0 })
+        : value.toFixed(digits);
+    return key === "pct_chg" && value > 0 ? `+${text}` : text;
+  }
+  return String(value);
+}
+
+function cellClassName(key: string, value: CellValue | undefined): string {
+  if (key === "tsCode") return "font-mono text-xs font-semibold text-primary";
+  if (key === "pct_chg" && typeof value === "number" && Number.isFinite(value)) {
+    return value >= 0 ? "font-mono text-xs text-primary" : "font-mono text-xs text-error";
+  }
+  if (key === "source") return "text-xs text-on-surface-variant";
+  if (DECIMALS[key] != null || key === "total_mv") return "font-mono text-xs";
+  return "";
+}
+
+/** 股息率带一条占比条（对齐转录里 expense ratio 的进度条语义）。 */
+function DividendBar({ value, max }: { value: number; max: number }) {
+  const pct = max > 0 ? Math.min(100, Math.max(2, (value / max) * 100)) : 0;
+  return (
+    <span className="mt-1 block h-1 w-16 overflow-hidden rounded-full bg-surface-container-high">
+      <span className="block h-full rounded-full bg-j-warn" style={{ width: `${pct}%` }} />
+    </span>
+  );
+}
 
 export function ScreeningResultTable({
   block,
@@ -40,36 +104,44 @@ export function ScreeningResultTable({
       | TableBlock
       | undefined;
     if (!snapshotBlock) return null;
-    return new Set(
-      snapshotBlock.rows.map((r) => String(r.tsCode ?? r.ts_code ?? "")),
-    );
+    return new Set(snapshotBlock.rows.map((r) => rowKey(r)));
   }, [savedSearchId, isSnapshot, savedSearches]);
 
   const currentCodes = useMemo(
-    () => new Set(block.rows.map((r) => String(r.tsCode ?? r.ts_code ?? ""))),
+    () => new Set(block.rows.map((r) => rowKey(r))),
     [block.rows],
   );
 
   const newEntries = snapshotCodes
-    ? block.rows.filter((r) => !snapshotCodes.has(String(r.tsCode ?? r.ts_code ?? "")))
+    ? block.rows.filter((r) => !snapshotCodes.has(rowKey(r)))
     : [];
   const removedCount = snapshotCodes
     ? [...snapshotCodes].filter((code) => !currentCodes.has(code)).length
     : 0;
 
   const [compare, setCompare] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState<boolean | null>(null);
+  const [view, setView] = useState<"table" | "card">("table");
   const [page, setPage] = useState(0);
   const [filter, setFilter] = useState("");
   const [showCols, setShowCols] = useState(false);
+  const [rowMenu, setRowMenu] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
+  // 默认展示全部列
   const [cols, setCols] = useState(() => block.columns.map((c) => c.key));
-  const pageSize = 8;
 
   const visibleColumns = block.columns.filter((c) => cols.includes(c.key));
   const canExportCsv =
     process.env.NEXT_PUBLIC_MARKET_DATA_PROVIDER === "fixture" || providerMode === "fixture";
+
+  const dividendMax = useMemo(() => {
+    const values = block.rows
+      .map((r) => r.dv_ttm)
+      .filter((v): v is number => typeof v === "number" && Number.isFinite(v));
+    return values.length ? Math.max(...values) : 0;
+  }, [block.rows]);
 
   const handleExportCsv = () => {
     if (!canExportCsv) return;
@@ -122,15 +194,16 @@ export function ScreeningResultTable({
     return rows;
   }, [block.rows, filter, sortKey, sortDir]);
 
+  const pageCount = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
+  const safePage = Math.min(page, pageCount - 1);
   const pageRows = useMemo(() => {
-    const start = page * pageSize;
-    return filteredRows.slice(start, start + pageSize);
-  }, [filteredRows, page]);
+    const start = safePage * PAGE_SIZE;
+    return filteredRows.slice(start, start + PAGE_SIZE);
+  }, [filteredRows, safePage]);
 
-  const pageCount = Math.max(1, Math.ceil(filteredRows.length / pageSize));
-  const compareRows = block.rows.filter((r) =>
-    compare.includes(String(r.tsCode ?? r.ts_code ?? "")),
-  );
+  const compareRows = block.rows.filter((r) => compare.includes(rowKey(r)));
+  const canCompare = compare.length >= 2;
+  const showCompare = canCompare && (compareOpen ?? true);
 
   const toggleSort = (key: string) => {
     if (sortKey === key) {
@@ -139,6 +212,11 @@ export function ScreeningResultTable({
       setSortKey(key);
       setSortDir("asc");
     }
+    setPage(0);
+  };
+
+  const toggleCompare = (code: string) => {
+    setCompare((prev) => (prev.includes(code) ? prev.filter((t) => t !== code) : [...prev, code]));
   };
 
   const handleSave = () => {
@@ -156,6 +234,22 @@ export function ScreeningResultTable({
       result: { ...result },
     });
     setSaved(true);
+  };
+
+  const toolbarButton =
+    "inline-flex items-center gap-1 rounded-lg border border-outline-variant px-2.5 py-1.5 text-xs font-medium hover:bg-surface-container-low disabled:cursor-not-allowed disabled:opacity-50";
+
+  const renderCell = (key: string, row: Record<string, CellValue>) => {
+    const value = row[key];
+    if (key === "dv_ttm" && typeof value === "number" && Number.isFinite(value)) {
+      return (
+        <>
+          <span className="font-mono text-xs">{formatCell(key, value)}</span>
+          <DividendBar value={value} max={dividendMax} />
+        </>
+      );
+    }
+    return formatCell(key, value);
   };
 
   return (
@@ -183,7 +277,7 @@ export function ScreeningResultTable({
           <div>
             <div className="text-sm font-medium">{block.title}</div>
             <div className="text-xs text-on-surface-variant">
-              {block.sortReason ?? "排序规则已标注，不构成买卖建议"}
+              {filteredRows.length} 条结果 · {block.sortReason ?? "排序规则已标注，不构成买卖建议"}
               {isSnapshot ? " · 快照视图" : ""}
             </div>
           </div>
@@ -201,36 +295,68 @@ export function ScreeningResultTable({
               />
             </div>
             {!isSnapshot && utterance && (
-              <button
-                type="button"
-                onClick={handleSave}
-                className="inline-flex items-center gap-1 rounded-lg border border-outline-variant px-2.5 py-1.5 text-xs font-medium hover:bg-surface-container-low"
-              >
+              <button type="button" onClick={handleSave} className={toolbarButton}>
                 <Save className="h-3.5 w-3.5" />
-                {saved ? "已保存" : "保存"}
+                {saved ? "已保存" : "保存筛选"}
               </button>
             )}
-            {onRerun && (
-              <button
-                type="button"
-                onClick={onRerun}
-                className="inline-flex items-center gap-1 rounded-lg border border-outline-variant px-2.5 py-1.5 text-xs font-medium hover:bg-surface-container-low"
-              >
-                <RefreshCw className="h-3.5 w-3.5" />
-                重跑
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              disabled={!canExportCsv}
+              title={canExportCsv ? "导出 CSV" : "仅 fixture 模式可导出"}
+              className={toolbarButton}
+            >
+              <Download className="h-3.5 w-3.5" />
+              导出
+            </button>
+            <button
+              type="button"
+              onClick={() => setView((v) => (v === "table" ? "card" : "table"))}
+              aria-label={`视图切换，当前${view === "table" ? "表格" : "卡片"}`}
+              className={toolbarButton}
+            >
+              {view === "table" ? (
+                <LayoutGrid className="h-3.5 w-3.5" />
+              ) : (
+                <Table2 className="h-3.5 w-3.5" />
+              )}
+              视图 · {view === "table" ? "表格" : "卡片"}
+            </button>
+            <button
+              type="button"
+              disabled={!canCompare}
+              onClick={() => setCompareOpen((v) => !(v ?? true))}
+              title={canCompare ? "查看并排比较" : "勾选至少两行后可对比"}
+              className={toolbarButton}
+            >
+              <GitCompare className="h-3.5 w-3.5" />
+              对比 {compare.length > 0 ? compare.length : ""}
+            </button>
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setShowCols((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-lg border border-outline-variant px-2.5 py-1.5 text-xs font-medium hover:bg-surface-container-low"
+                aria-expanded={showCols}
+                className={toolbarButton}
               >
                 <Columns3 className="h-3.5 w-3.5" />
-                列
+                编辑列
               </button>
               {showCols && (
-                <div className="absolute right-0 z-10 mt-1 w-44 rounded-lg border border-outline-variant bg-surface-container-lowest p-2 shadow-[0_10px_15px_-3px_rgba(0,0,0,0.05)]">
+                <div className="absolute right-0 z-10 mt-1 w-48 rounded-lg border border-outline-variant bg-surface-container-lowest p-2 shadow-[0_10px_15px_-3px_rgba(0,0,0,0.05)]">
+                  <div className="mb-1 flex items-center justify-between px-1">
+                    <span className="text-[11px] font-semibold text-on-surface-variant">
+                      显示列 {cols.length}/{block.columns.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setCols(block.columns.map((c) => c.key))}
+                      className="text-[11px] text-primary hover:underline"
+                    >
+                      全选
+                    </button>
+                  </div>
                   {block.columns.map((c) => (
                     <label key={c.key} className="flex items-center gap-2 px-1 py-1 text-xs">
                       <input
@@ -250,112 +376,189 @@ export function ScreeningResultTable({
                 </div>
               )}
             </div>
-            <button
-              type="button"
-              onClick={handleExportCsv}
-              disabled={!canExportCsv}
-              title={canExportCsv ? "导出 CSV" : "仅 fixture 模式可导出"}
-              className="inline-flex items-center gap-1 rounded-lg border border-outline-variant px-2.5 py-1.5 text-xs font-medium hover:bg-surface-container-low disabled:opacity-50"
-            >
-              <Download className="h-3.5 w-3.5" />
-              导出 CSV
-            </button>
-            <span className="inline-flex items-center gap-1 rounded-lg bg-secondary-container px-2.5 py-1.5 text-xs font-medium text-on-secondary-container">
-              <GitCompare className="h-3.5 w-3.5" />
-              比较 {compare.length}
-            </span>
+            {onRerun && (
+              <button type="button" onClick={onRerun} className={toolbarButton}>
+                <RefreshCw className="h-3.5 w-3.5" />
+                重跑
+              </button>
+            )}
           </div>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="min-w-full text-left text-sm">
-            <thead className="bg-surface-container-low text-xs text-on-surface-variant">
-              <tr>
-                <th className="px-3 py-2 font-medium"> </th>
-                {visibleColumns.map((c) => (
-                  <th key={c.key} className="px-3 py-2 font-medium">
-                    <button
-                      type="button"
-                      onClick={() => toggleSort(c.key)}
-                      className="inline-flex items-center gap-1 hover:text-primary"
-                    >
-                      {c.label}
-                      {c.unit ? ` (${c.unit})` : ""}
-                      {sortKey === c.key ? (sortDir === "asc" ? " ↑" : " ↓") : ""}
-                    </button>
-                  </th>
-                ))}
-                <th className="px-3 py-2">来源</th>
-                <th className="px-3 py-2">操作</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pageRows.map((row, ri) => {
-                const tsCode = String(row.tsCode ?? row.ts_code ?? "");
-                const checked = compare.includes(tsCode);
-                const sourceLabel = result.sources[0]?.provider ?? providerMode;
-                const isNew = snapshotCodes != null && !snapshotCodes.has(tsCode);
-                return (
-                  <tr key={ri} className={`border-t border-outline-variant/40 ${isNew ? "bg-primary-fixed/20" : ""}`}>
-                    <td className="px-3 py-2">
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={() =>
-                          setCompare((prev) =>
-                            checked ? prev.filter((t) => t !== tsCode) : [...prev, tsCode],
-                          )
-                        }
-                      />
-                    </td>
-                    {visibleColumns.map((c) => (
-                      <td key={c.key} className="px-3 py-2">
-                        {c.key === visibleColumns[0]?.key && isNew ? (
-                          <span className="mr-1 rounded bg-primary-fixed px-1 py-0.5 text-[9px] font-semibold text-primary">
-                            新入榜
-                          </span>
-                        ) : null}
-                        {row[c.key] ?? "—"}
-                      </td>
-                    ))}
-                    <td className="px-3 py-2 text-xs text-on-surface-variant">
-                      {sourceLabel}
-                      {result.asOf ? ` · ${formatYmdDisplay(result.asOf)}` : ""}
-                    </td>
-                    <td className="px-3 py-2">
-                      {tsCode ? (
-                        <Link
-                          href={`/stock/${encodeURIComponent(tsCode)}`}
-                          className="text-xs text-primary"
+        {view === "table" ? (
+          <div className="custom-scrollbar overflow-x-auto">
+            <table className="min-w-full text-left text-sm">
+              <thead className="bg-surface-container-low text-xs text-on-surface-variant">
+                <tr>
+                  <th className="px-3 py-2 font-medium"> </th>
+                  {visibleColumns.map((c) => {
+                    const arrow = sortKey === c.key ? (sortDir === "asc" ? " ↑" : " ↓") : "";
+                    return (
+                      <th key={c.key} className="whitespace-nowrap px-3 py-2 font-medium">
+                        <button
+                          type="button"
+                          onClick={() => toggleSort(c.key)}
+                          aria-label={`按 ${c.label}（${c.key.toUpperCase()}）排序${arrow}`}
+                          className="inline-flex items-center gap-1 hover:text-primary"
                         >
-                          详情
-                        </Link>
-                      ) : null}
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                          {c.label}
+                          {c.unit ? ` (${c.unit})` : ""}
+                          {arrow}
+                        </button>
+                      </th>
+                    );
+                  })}
+                  <th className="px-3 py-2 font-medium">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pageRows.map((row, ri) => {
+                  const tsCode = rowKey(row);
+                  const checked = compare.includes(tsCode);
+                  const isNew = snapshotCodes != null && !snapshotCodes.has(tsCode);
+                  const label = String(row.name ?? tsCode);
+                  return (
+                    <tr
+                      key={tsCode || ri}
+                      className={`border-t border-outline-variant/40 ${
+                        isNew ? "bg-primary-fixed/20" : ""
+                      }`}
+                    >
+                      <td className="px-3 py-2">
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          aria-label={`勾选 ${label} 进入对比`}
+                          onChange={() => toggleCompare(tsCode)}
+                        />
+                      </td>
+                      {visibleColumns.map((c) => (
+                        <td
+                          key={c.key}
+                          className={`whitespace-nowrap px-3 py-2 ${cellClassName(c.key, row[c.key])}`}
+                        >
+                          {c.key === visibleColumns[0]?.key && isNew ? (
+                            <span className="mr-1 rounded bg-primary-fixed px-1 py-0.5 text-[9px] font-semibold text-primary">
+                              新入榜
+                            </span>
+                          ) : null}
+                          {renderCell(c.key, row)}
+                        </td>
+                      ))}
+                      <td className="relative px-3 py-2">
+                        <button
+                          type="button"
+                          aria-label={`更多操作：${tsCode || label}`}
+                          aria-expanded={rowMenu === tsCode}
+                          onClick={() => setRowMenu((v) => (v === tsCode ? null : tsCode))}
+                          className="rounded p-1 text-on-surface-variant hover:bg-surface-container-low hover:text-primary"
+                        >
+                          <MoreVertical className="h-3.5 w-3.5" />
+                        </button>
+                        {rowMenu === tsCode && (
+                          <div className="absolute right-2 z-10 mt-1 min-w-[8rem] rounded-lg border border-outline-variant bg-surface-container-lowest py-1 text-xs shadow-[0_10px_15px_-3px_rgba(0,0,0,0.05)]">
+                            {tsCode && (
+                              <Link
+                                href={`/stock/${encodeURIComponent(tsCode)}`}
+                                className="block px-3 py-1.5 text-left hover:bg-surface-container-low"
+                              >
+                                打开个股详情
+                              </Link>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => {
+                                toggleCompare(tsCode);
+                                setRowMenu(null);
+                              }}
+                              className="block w-full px-3 py-1.5 text-left hover:bg-surface-container-low"
+                            >
+                              {checked ? "移出对比" : "加入对比"}
+                            </button>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-3">
+            {pageRows.map((row, ri) => {
+              const tsCode = rowKey(row);
+              const checked = compare.includes(tsCode);
+              return (
+                <div
+                  key={tsCode || ri}
+                  className="rounded-xl border border-outline-variant bg-surface-container-low p-3"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="text-sm font-semibold">{formatCell("name", row.name)}</div>
+                      <div className="font-mono text-[11px] text-primary">{tsCode || "-"}</div>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      aria-label={`勾选 ${String(row.name ?? tsCode)} 进入对比`}
+                      onChange={() => toggleCompare(tsCode)}
+                    />
+                  </div>
+                  <dl className="mt-2 space-y-1">
+                    {visibleColumns
+                      .filter((c) => c.key !== "name" && c.key !== "tsCode")
+                      .map((c) => (
+                        <div key={c.key} className="flex justify-between gap-2 text-xs">
+                          <dt className="text-on-surface-variant">
+                            {c.label}
+                            {c.unit ? ` (${c.unit})` : ""}
+                          </dt>
+                          <dd className={cellClassName(c.key, row[c.key])}>
+                            {formatCell(c.key, row[c.key])}
+                          </dd>
+                        </div>
+                      ))}
+                  </dl>
+                </div>
+              );
+            })}
+          </div>
+        )}
 
-        <div className="flex items-center justify-between border-t border-outline-variant/60 px-3 py-2 text-xs text-on-surface-variant">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/60 px-3 py-2 text-xs text-on-surface-variant">
           <span>
-            {filteredRows.length} 条 · 第 {page + 1} / {pageCount} 页
+            每页 {PAGE_SIZE} 条 · 第 {safePage + 1} / {pageCount} 页
           </span>
-          <div className="flex gap-1">
+          <div className="flex items-center gap-1">
             <button
               type="button"
-              disabled={page === 0}
-              onClick={() => setPage((p) => p - 1)}
+              disabled={safePage === 0}
+              onClick={() => setPage(safePage - 1)}
               className="rounded-lg border border-outline-variant px-2 py-1 disabled:opacity-40"
             >
               上一页
             </button>
+            {Array.from({ length: pageCount }).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                aria-current={i === safePage ? "page" : undefined}
+                onClick={() => setPage(i)}
+                className={`h-6 w-6 rounded-full text-[11px] ${
+                  i === safePage
+                    ? "bg-primary text-on-primary"
+                    : "border border-outline-variant hover:bg-surface-container-low"
+                }`}
+              >
+                {i + 1}
+              </button>
+            ))}
             <button
               type="button"
-              disabled={page >= pageCount - 1}
-              onClick={() => setPage((p) => p + 1)}
+              disabled={safePage >= pageCount - 1}
+              onClick={() => setPage(safePage + 1)}
               className="rounded-lg border border-outline-variant px-2 py-1 disabled:opacity-40"
             >
               下一页
@@ -364,19 +567,32 @@ export function ScreeningResultTable({
         </div>
       </div>
 
-      {compareRows.length >= 2 && (
+      {showCompare && (
         <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
-          <div className="text-sm font-medium">并排比较（{compareRows.length} 只）</div>
+          <div className="flex items-center justify-between gap-2">
+            <div className="text-sm font-medium">并排比较（{compareRows.length} 只）</div>
+            <button
+              type="button"
+              onClick={() => {
+                setCompare([]);
+                setCompareOpen(null);
+              }}
+              className="text-xs text-primary hover:underline"
+            >
+              清空对比
+            </button>
+          </div>
           <p className="mt-1 text-xs text-on-surface-variant">
             仅展示所选证券的关键字段；排序与筛选规则见上方说明，不构成投资建议。
           </p>
-          <div className="mt-3 overflow-x-auto">
+          <div className="custom-scrollbar mt-3 overflow-x-auto">
             <table className="min-w-full text-left text-sm">
               <thead className="text-xs text-on-surface-variant">
                 <tr>
                   {visibleColumns.map((c) => (
-                    <th key={c.key} className="px-2 py-1 font-medium">
+                    <th key={c.key} className="whitespace-nowrap px-2 py-1 font-medium">
                       {c.label}
+                      {c.unit ? ` (${c.unit})` : ""}
                     </th>
                   ))}
                 </tr>
@@ -385,8 +601,11 @@ export function ScreeningResultTable({
                 {compareRows.map((row, i) => (
                   <tr key={i} className="border-t border-outline-variant/40">
                     {visibleColumns.map((c) => (
-                      <td key={c.key} className="px-2 py-1.5">
-                        {row[c.key] ?? "—"}
+                      <td
+                        key={c.key}
+                        className={`whitespace-nowrap px-2 py-1.5 ${cellClassName(c.key, row[c.key])}`}
+                      >
+                        {formatCell(c.key, row[c.key])}
                       </td>
                     ))}
                   </tr>

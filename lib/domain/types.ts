@@ -341,3 +341,203 @@ export type RunStatus =
   | "failed";
 
 export const PROMPT_VERSION = "planner.v1";
+
+/* ------------------------------------------------------------------ */
+/* Spec §8.2 domain objects — engineering schema starting point       */
+/* ------------------------------------------------------------------ */
+
+export type JudgmentStatus = "active" | "monitoring" | "paused" | "closed";
+
+export interface Judgment {
+  id: string;
+  userId: string;
+  subjectTicker: string;
+  subjectName: string;
+  status: JudgmentStatus;
+  latestVersionId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PremiseSnapshot {
+  id: string;
+  text: string;
+  status: "active" | "invalidated" | "confirmed";
+  evidenceIds: string[];
+}
+
+export interface JudgmentDiff {
+  summary: string;
+  premiseChanges: Array<{ premiseId: string; before: string; after: string }>;
+}
+
+export interface JudgmentVersion {
+  id: string;
+  judgmentId: string;
+  version: number;
+  thesisStatement: string;
+  premises: PremiseSnapshot[];
+  disposition: ReviewDisposition | null;
+  agentModelVersion?: string;
+  createdAt: string;
+  diff: JudgmentDiff | null;
+}
+
+export type EvidenceMaterialRole = "supporting" | "contra" | "reference" | "neutral";
+export type EvidenceImpact = "supports" | "weakens" | "conflicts" | "undetermined";
+export type EvidenceVerification = "verified" | "pending" | "expired" | "conflict" | "unavailable";
+export type EvidenceMateriality = "high" | "medium" | "low";
+
+export interface EvidenceSource {
+  type:
+    | "filing"
+    | "earnings_call"
+    | "news"
+    | "data"
+    | "management_statement"
+    | "research_report"
+    | "user_note";
+  url: string | null;
+  title: string | null;
+  publishedAt: string | null;
+  author: string | null;
+  dataProvider: string | null;
+}
+
+export interface PremiseEvidence {
+  id: string;
+  premiseId: string;
+  judgmentId: string;
+  text: string;
+  source: EvidenceSource;
+  materialRole: EvidenceMaterialRole;
+  impactOnPremise: EvidenceImpact;
+  verificationStatus: EvidenceVerification;
+  materiality: EvidenceMateriality;
+  addedByAI: boolean;
+  reviewItemId: string | null;
+  observedAt: string;
+  createdAt: string;
+  expiresAt: string | null;
+}
+
+export type MonitorConditionStatus = "active" | "paused" | "triggered" | "expired";
+
+export interface MonitorCondition {
+  id: string;
+  judgmentId: string;
+  naturalLanguage: string;
+  status: MonitorConditionStatus;
+  latestRuleVersionId: string;
+  createdAt: string;
+}
+
+export interface RuleConditionNode {
+  type: "leaf" | "and" | "or";
+  metric?: string;
+  operator?: ">" | "<" | ">=" | "<=" | "==" | "crosses_below" | "crosses_above";
+  threshold?: number;
+  children?: RuleConditionNode[];
+}
+
+export interface DataRequirement {
+  provider: string;
+  dataset: string;
+  fields: string[];
+}
+
+export interface MonitorRuleVersion {
+  id: string;
+  conditionId: string;
+  version: number;
+  compiledAt: string;
+  conditions: RuleConditionNode;
+  dataRequirements: DataRequirement[];
+  evaluationFrequency: "real_time" | "daily" | "weekly" | "earnings" | "calendar_driven";
+  compiledByModel: string;
+}
+
+export type ReviewTriggerSource =
+  | "monitor_condition"
+  | "user_request"
+  | "scheduled"
+  | "earnings_event";
+
+export type ReviewItemStatus = "pending" | "in_review" | "snoozed" | "completed" | "skipped";
+
+export interface ReviewItem {
+  id: string;
+  judgmentId: string;
+  triggeredBy: ReviewTriggerSource;
+  triggerRuleVersionId?: string;
+  triggerReason: string;
+  status: ReviewItemStatus;
+  priority: "urgent" | "normal" | "low";
+  createdAt: string;
+  snoozedUntil?: string;
+  completedAt?: string;
+  dispositionId?: string;
+}
+
+export interface PremiseUpdate {
+  premiseId: string;
+  text: string;
+  status: PremiseSnapshot["status"];
+}
+
+export interface ReviewDisposition {
+  id: string;
+  reviewItemId: string;
+  action: "keep" | "adjust" | "deep_research" | "wait" | "close";
+  rationale: string;
+  premiseUpdates: PremiseUpdate[];
+  evidenceAssessment: {
+    supportingEvidence: string[];
+    contradictingEvidence: string[];
+    overallVerdict: "confirmed" | "weakened" | "invalidated" | "unchanged";
+    aiDebateTranscript?: string;
+  };
+  resultingJudgmentVersionId?: string;
+  postmortem?: {
+    outcomeVerdict: "thesis_confirmed" | "thesis_failed" | "incomplete" | "external_factor";
+    lessonsLearned: string;
+    premisesValidated: string[];
+    premisesInvalidated: string[];
+  };
+  createdAt: string;
+  aiAssisted: boolean;
+  aiModelVersion?: string;
+}
+
+export interface InvestmentSubject {
+  id: string;
+  userId: string;
+  ticker: string;
+  name: string;
+  currency: string;
+  exchange?: string;
+  country?: string;
+  assetClass: "equity" | "etf" | "fixed_income" | "commodity" | "crypto" | "other";
+  dataSource: "tushare" | "cninfo" | "akshare" | "manual";
+  activeJudgmentId?: string;
+  tags: string[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CalculationSnapshot {
+  id: string;
+  formula: string;
+  inputFactIds: string[];
+  benchmark?: string;
+  serviceVersion: string;
+  state: BlockState;
+  computedAt: string;
+}
+
+export interface ComponentRecipe {
+  id: string;
+  questionType: string;
+  blockTypes: ResultBlock["type"][];
+  presentationState: BlockState;
+}

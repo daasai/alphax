@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { GlobalAskBar } from "@/components/shell/GlobalAskBar";
-import { SUGGESTION_CHIPS } from "@/lib/mockData";
+import { SUGGESTION_CHIPS } from "@/lib/uiConstants";
 import { useAppStore } from "@/lib/store";
 
 const GENERIC_FALLBACK = [

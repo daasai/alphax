@@ -1,16 +1,23 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { Sparkles, ThumbsDown, ThumbsUp } from "lucide-react";
+import { type ReactNode } from "react";
+import { Sparkles } from "lucide-react";
+import { AnswerFeedback } from "./AnswerFeedback";
+import { StockNarrativeAnswer } from "./StockNarrativeAnswer";
 import { GuideMe } from "./GuideMe";
 import { PortfolioAnswer } from "./PortfolioAnswer";
 import { ResearchAnswer } from "./ResearchAnswer";
 import { ResultTable } from "./ResultTable";
-import { SourcesChips } from "./SourcesChips";
-import type { AiPayload } from "@/lib/types";
+import { ScrollToBottomFab } from "./ScrollToBottomFab";
+import { InlineCitation, SourcesChips } from "./SourcesChips";
+import { StagedReveal, TableSkeleton, useStagedReveal } from "./StagedReveal";
+import { getFollowUps } from "@/lib/followUps";
+import type { AiPayload, SourceRef } from "@/lib/types";
 import { useAppStore } from "@/lib/store";
 
-function renderSearchText(text: string, tickers: string[]) {
+const TABLE_REVEAL_MS = 700;
+
+function renderSearchText(text: string, tickers: string[], sources: SourceRef[]) {
   const parts: ReactNode[] = [];
   let remaining = text;
   let key = 0;
@@ -36,10 +43,14 @@ function renderSearchText(text: string, tickers: string[]) {
 
     if (citeIdx >= 0 && (earliest < 0 || citeIdx < earliest)) {
       if (citeIdx > 0) parts.push(<span key={key++}>{remaining.slice(0, citeIdx)}</span>);
+      const index = Number(citeMatch![1]);
+      const source = sources.find((s) => s.id === index);
       parts.push(
-        <sup key={key++} className="ml-0.5 font-semibold text-primary">
-          [{citeMatch![1]}]
-        </sup>,
+        <InlineCitation
+          key={key++}
+          index={index}
+          source={{ domain: source?.domain ?? "未标注来源", url: source?.url }}
+        />,
       );
       remaining = remaining.slice(citeIdx + citeMatch![0].length);
       continue;
@@ -63,6 +74,30 @@ function renderSearchText(text: string, tickers: string[]) {
   return parts;
 }
 
+function SearchAnswer({ payload }: { payload: Extract<AiPayload, { kind: "search" }> }) {
+  // 正文先落地，结果表随后带过渡出现（表格未就绪时占位骨架）。
+  const tableRevealed = useStagedReveal(TABLE_REVEAL_MS);
+
+  return (
+    <>
+      <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4 text-sm leading-relaxed text-on-surface">
+        {renderSearchText(payload.text, payload.tickers, payload.sources)}
+        <p className="mt-3 text-xs italic text-on-surface-variant">{payload.disclaimer}</p>
+        <SourcesChips sources={payload.sources} />
+      </div>
+      <div className="mt-4">
+        {tableRevealed ? (
+          <StagedReveal>
+            <ResultTable title="候选清单" rows={payload.rows} utterance={payload.text} />
+          </StagedReveal>
+        ) : (
+          <TableSkeleton rows={5} />
+        )}
+      </div>
+    </>
+  );
+}
+
 export function AiMessage({
   runId,
   payload,
@@ -75,9 +110,27 @@ export function AiMessage({
   onRerun?: () => void;
 }) {
   const toggleWatchlist = useAppStore((s) => s.toggleWatchlist);
-  const feedback = useAppStore((s) => s.feedback[runId]);
-  const addFeedback = useAppStore((s) => s.addFeedback);
-  const [showReportTip, setShowReportTip] = useState(false);
+
+  // 澄清态（Guide me / clarify block）自己已经给出下一步问题，避免重复一排 chip。
+  const ownsFollowUps =
+    payload.kind === "guide" ||
+    (payload.kind === "research" &&
+      payload.result.blocks.some(
+        (b) => b.type === "clarify" && (b.followUps?.length ?? 0) > 0,
+      ));
+  const followUps = ownsFollowUps
+    ? []
+    : payload.kind === "stockNarrative"
+      ? [
+          `${payload.narrative.name}的估值现在处于什么分位`,
+          `${payload.narrative.name}最近的公告披露有哪些`,
+          `${payload.narrative.name}对我组合的风险贡献有多大`,
+        ]
+      : getFollowUps(payload.kind === "research" ? payload.plan : undefined);
+
+  // 反馈与追问属于「回答完成」态：和结果表同一阶段落地，快照回看时直出。
+  const isSnapshot = payload.kind === "research" && payload.isSnapshot === true;
+  const completed = useStagedReveal(TABLE_REVEAL_MS, !isSnapshot);
 
   return (
     <div className="flex gap-3">
@@ -85,16 +138,7 @@ export function AiMessage({
         <Sparkles className="h-3.5 w-3.5" />
       </div>
       <div className="min-w-0 flex-1">
-        {payload.kind === "search" && (
-          <>
-            <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4 text-sm leading-relaxed text-on-surface">
-              {renderSearchText(payload.text, payload.tickers)}
-              <p className="mt-3 text-xs italic text-on-surface-variant">{payload.disclaimer}</p>
-              <SourcesChips sources={payload.sources} />
-            </div>
-            <ResultTable title="黄金 ETF 候选" rows={payload.rows} />
-          </>
-        )}
+        {payload.kind === "search" && <SearchAnswer payload={payload} />}
 
         {payload.kind === "portfolio" && <PortfolioAnswer payload={payload} />}
         {payload.kind === "guide" && <GuideMe payload={payload} onFollowUp={onFollowUp} />}
@@ -102,6 +146,9 @@ export function AiMessage({
           <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4 text-sm leading-relaxed">
             {payload.text}
           </div>
+        )}
+        {payload.kind === "stockNarrative" && (
+          <StockNarrativeAnswer narrative={payload.narrative} />
         )}
         {payload.kind === "research" && (
           <ResearchAnswer
@@ -124,48 +171,14 @@ export function AiMessage({
           />
         )}
 
-        <div className="mt-2 flex items-center gap-2 text-on-surface-variant">
-          <button
-            type="button"
-            onClick={() => addFeedback(runId, "up")}
-            className={`rounded-lg p-1.5 hover:bg-surface-container-low ${
-              feedback === "up" ? "bg-primary-fixed text-primary" : ""
-            }`}
-            title="有帮助"
-          >
-            <ThumbsUp className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => addFeedback(runId, "down")}
-            className={`rounded-lg p-1.5 hover:bg-surface-container-low ${
-              feedback === "down" ? "bg-primary-fixed text-primary" : ""
-            }`}
-            title="没帮助"
-          >
-            <ThumbsDown className="h-3.5 w-3.5" />
-          </button>
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => {
-                addFeedback(runId, "report");
-                setShowReportTip((v) => !v);
-              }}
-              className={`rounded-lg px-2 py-1 text-[11px] hover:bg-surface-container-low ${
-                feedback === "report" ? "bg-primary-fixed text-primary" : ""
-              }`}
-            >
-              报告问题
-            </button>
-            {showReportTip && (
-              <div className="absolute bottom-full left-0 mb-1 rounded-lg border border-outline-variant bg-surface-container-lowest px-2 py-1 text-[10px] text-on-surface-variant shadow-sm">
-                实体错误 · 计算错误 · 来源错误
-              </div>
-            )}
-          </div>
-        </div>
+        {completed && (
+          <StagedReveal>
+            <AnswerFeedback runId={runId} followUps={followUps} onFollowUp={onFollowUp} />
+          </StagedReveal>
+        )}
       </div>
+
+      <ScrollToBottomFab />
     </div>
   );
 }

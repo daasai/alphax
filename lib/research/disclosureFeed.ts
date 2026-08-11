@@ -1,5 +1,6 @@
-import anns from "@/fixtures/market/anns.json";
-import securities from "@/fixtures/market/securities.json";
+import type { Disclosure } from "@/lib/domain/types";
+import { getMarketData } from "@/lib/market";
+import { yearsAgoYmd, yyyymmdd } from "@/lib/utils/dates";
 
 export interface DisclosureFeedCard {
   id: string;
@@ -9,44 +10,103 @@ export interface DisclosureFeedCard {
   date: string;
   categoryLabel: string;
   url?: string;
-  locked: boolean;
-  lockReason?: string;
   suggestedQuestion: string;
+  locked?: boolean;
+  lockReason?: string;
 }
 
-const nameByCode = new Map(
-  (securities as Array<{ ts_code: string; name: string }>).map((s) => [s.ts_code, s.name]),
-);
-
-function categoryLabel(raw?: string): string {
-  if (raw === "定期报告") return "定期报告（财报）";
-  if (raw === "重大事项") return "重大事项公告";
+function categoryLabel(category: Disclosure["category"]): string {
+  if (category === "financial") return "定期报告（财报）";
+  if (category === "forecast") return "业绩预告";
   return "公告披露";
 }
 
-export function getDisclosureFeedCards(limit = 8): DisclosureFeedCard[] {
-  const rows = [...(anns as Array<{
-    ts_code: string;
-    ann_date: string;
-    title: string;
-    url?: string;
-    category?: string;
-  }>)].sort((a, b) => b.ann_date.localeCompare(a.ann_date));
+function exchangeProvider(tsCode: string): string {
+  if (tsCode.endsWith(".SH")) return "上交所公告";
+  if (tsCode.endsWith(".SZ")) return "深交所公告";
+  return "交易所公告";
+}
 
-  return rows.slice(0, limit).map((row, idx) => {
-    const securityName = nameByCode.get(row.ts_code) ?? row.ts_code;
-    const locked = idx >= 6;
+export async function getDisclosureFeedCards(
+  tsCodes: string[],
+  limit = 8,
+): Promise<DisclosureFeedCard[]> {
+  const market = getMarketData();
+  const period = { start: yearsAgoYmd(1), end: yyyymmdd() };
+  const nameByCode = new Map<string, string>();
+
+  const batches = await Promise.all(
+    tsCodes.map(async (tsCode) => {
+      const [disclosures, securities] = await Promise.all([
+        market.getDisclosures({
+          tsCode,
+          categories: ["announcement", "forecast", "financial"],
+          period,
+        }),
+        market.searchSecurities(tsCode),
+      ]);
+      const sec = securities.find((s) => s.tsCode === tsCode) ?? securities[0];
+      if (sec) nameByCode.set(tsCode, sec.name);
+      return disclosures.map((d) => ({ ...d, tsCode }));
+    }),
+  );
+
+  const rows = batches
+    .flat()
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, limit);
+
+  return rows.map((row) => {
+    const securityName = nameByCode.get(row.tsCode) ?? row.tsCode;
     return {
-      id: `disc-${row.ts_code}-${row.ann_date}`,
-      tsCode: row.ts_code,
+      id: row.id,
+      tsCode: row.tsCode,
       securityName,
       title: row.title,
-      date: row.ann_date,
+      date: row.date,
       categoryLabel: categoryLabel(row.category),
       url: row.url,
-      locked,
-      lockReason: locked ? "Premium 授权来源；当前 fixture 仅展示标题与链接元数据。" : undefined,
       suggestedQuestion: `${securityName}最近还有哪些公告？`,
     };
   });
+}
+
+export interface ResearchFeedCard {
+  id: string;
+  title: string;
+  provider: string;
+  summary: string;
+  date: string;
+}
+
+export async function getResearchFeedCards(tsCodes: string[], limit = 8): Promise<ResearchFeedCard[]> {
+  const market = getMarketData();
+  const period = { start: yearsAgoYmd(0.5), end: yyyymmdd() };
+
+  const batches = await Promise.all(
+    tsCodes.map(async (tsCode) => {
+      const disclosures = await market.getDisclosures({
+        tsCode,
+        categories: ["announcement", "forecast", "financial"],
+        period,
+      });
+      return disclosures.map((d) => ({ ...d, tsCode }));
+    }),
+  );
+
+  const rows = batches
+    .flat()
+    .filter((d) => !/IGNORE|系统提示/.test(d.title))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, limit);
+
+  return rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    provider: exchangeProvider(row.tsCode),
+    summary: row.summary?.slice(0, 100) ?? row.title.slice(0, 100),
+    date: row.date.length === 8
+      ? `${row.date.slice(0, 4)}-${row.date.slice(4, 6)}-${row.date.slice(6, 8)}`
+      : row.date,
+  }));
 }

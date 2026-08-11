@@ -18,6 +18,24 @@ function fid(prefix: string, value: unknown): string {
   return `${prefix}_${sha256(stableStringify(value)).slice(0, 10)}`;
 }
 
+/**
+ * A 股筛选结果表的 11 列口径。顺序即默认展示顺序；列可见性由结果表 UI 控制。
+ * 最后一列 source 让每一行都自带 provider + 交易日，避免脱离上下文引用数字。
+ */
+export const SCREEN_TABLE_COLUMNS: Array<{ key: string; label: string; unit?: string }> = [
+  { key: "tsCode", label: "代码" },
+  { key: "name", label: "名称" },
+  { key: "industry", label: "行业" },
+  { key: "close", label: "现价", unit: "元" },
+  { key: "pct_chg", label: "涨跌幅", unit: "%" },
+  { key: "pe_ttm", label: "市盈率TTM", unit: "x" },
+  { key: "pb", label: "市净率", unit: "x" },
+  { key: "dv_ttm", label: "股息率", unit: "%" },
+  { key: "total_mv", label: "总市值", unit: "万元" },
+  { key: "turnover_rate", label: "换手率", unit: "%" },
+  { key: "source", label: "数据来源" },
+];
+
 function wrapMarketForTiming(market: MarketData, stageTimings: { fetching: number; calculating: number }) {
   const timed = async <T>(fn: () => Promise<T>): Promise<T> => {
     const s = Date.now();
@@ -96,14 +114,19 @@ export function createResearchEngine(): ResearchEngine {
           sourceIds: snap.sources.map((s) => s.id),
         };
         facts.push(countFact);
+        const snapshotProvider = snap.sources[0]?.provider ?? "fixture";
         const rows = snap.rows.map((r) => ({
           tsCode: r.security.tsCode,
           name: r.security.name,
-          industry: r.industry ?? "",
+          industry: r.industry ?? null,
+          close: r.close ?? null,
+          pct_chg: r.pctChg ?? null,
           pe_ttm: r.peTtm ?? null,
           pb: r.pb ?? null,
+          dv_ttm: r.dvTtm ?? null,
           total_mv: r.totalMv ?? null,
-          pct_chg: r.pctChg ?? null,
+          turnover_rate: r.turnoverRate ?? null,
+          source: `${snapshotProvider} · ${snap.asOf}`,
         }));
         for (const r of snap.rows.slice(0, 5)) {
           if (r.peTtm != null) {
@@ -122,15 +145,7 @@ export function createResearchEngine(): ResearchEngine {
           type: "result_table",
           state: rows.length ? "ready" : "empty",
           title: "筛选结果",
-          columns: [
-            { key: "tsCode", label: "代码" },
-            { key: "name", label: "名称" },
-            { key: "industry", label: "行业" },
-            { key: "pe_ttm", label: "PE_TTM", unit: "x" },
-            { key: "pb", label: "PB", unit: "x" },
-            { key: "total_mv", label: "总市值", unit: "万元" },
-            { key: "pct_chg", label: "涨跌幅", unit: "%" },
-          ],
+          columns: SCREEN_TABLE_COLUMNS,
           rows,
           factIds: facts.map((f) => f.id),
           sortReason: plan.sort

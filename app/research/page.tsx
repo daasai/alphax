@@ -1,33 +1,28 @@
 "use client";
 
-import { Lock } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { GlobalAskBar } from "@/components/shell/GlobalAskBar";
-import { ResearchProviderList } from "@/components/research/ResearchProvider";
+import { DisclaimerBlock } from "@/components/common/Disclaimer";
 import { DisclosureResearchCards } from "@/components/research/DisclosureResearchCards";
-import { RESEARCH_QUESTIONS } from "@/lib/mockData";
-
-type DisclosureQuestion = {
-  id: string;
-  question: string;
-  locked: boolean;
-};
+import { LatestResearch } from "@/components/research/LatestResearch";
+import { PremiumQuestions, type QuestionRow } from "@/components/research/PremiumQuestions";
+import { ResearchHero } from "@/components/research/ResearchHero";
+import { ResearchMethodology } from "@/components/research/ResearchMethodology";
+import { ResearchProviderList } from "@/components/research/ResearchProvider";
 
 export default function ResearchPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [disclosureQuestions, setDisclosureQuestions] = useState<DisclosureQuestion[]>([]);
+  const [disclosureQuestions, setDisclosureQuestions] = useState<QuestionRow[]>([]);
 
   const loadDisclosures = useCallback(() => {
-    setLoading(true);
-    setError(false);
-    void import("@/lib/research/disclosureFeed")
-      .then((mod) => {
+    void fetch("/api/research/disclosures")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("disclosures failed"))))
+      .then((data: { cards: Array<{ id: string; suggestedQuestion: string }> }) => {
         setDisclosureQuestions(
-          mod.getDisclosureFeedCards(4).map((c) => ({
+          (data.cards ?? []).slice(0, 4).map((c) => ({
             id: c.id,
             question: c.suggestedQuestion,
-            locked: c.locked,
           })),
         );
       })
@@ -39,27 +34,17 @@ export default function ResearchPage() {
     loadDisclosures();
   }, [loadDisclosures]);
 
+  const retry = () => {
+    setLoading(true);
+    setError(false);
+    loadDisclosures();
+  };
+
   return (
     <div className="flex h-full flex-col">
       <div className="custom-scrollbar flex-1 overflow-y-auto px-6 py-6 pb-36 lg:px-10">
         <div className="mx-auto max-w-5xl">
-          <div className="rounded-xl border border-outline-variant bg-gradient-to-r from-primary-container to-primary p-5 text-on-primary">
-            <div className="text-[11px] font-bold uppercase tracking-wide text-on-primary-container">
-              Premium 研究
-            </div>
-            <h1 className="font-display mt-1 text-xl font-bold">
-              授权研究与 AI 问答并置
-            </h1>
-            <p className="mt-1 max-w-xl text-sm text-on-primary/85">
-              看清谁能回答哪些问题——以及升级会解锁哪些来源。
-            </p>
-            <button
-              type="button"
-              className="mt-3 rounded-lg bg-on-tertiary-container px-3 py-2 text-xs font-semibold text-tertiary"
-            >
-              升级到 Premium
-            </button>
-          </div>
+          <ResearchHero />
 
           <div className="mt-6">
             <div className="mb-2 text-xs font-bold uppercase tracking-wide text-on-surface-variant">
@@ -69,8 +54,12 @@ export default function ResearchPage() {
           </div>
 
           <div className="mt-6">
+            <LatestResearch />
+          </div>
+
+          <div className="mt-6">
             <div className="mb-2 text-xs font-bold uppercase tracking-wide text-on-surface-variant">
-              官方 A 股披露（fixture）
+              官方 A 股披露
             </div>
             <p className="mb-3 text-xs text-on-surface-variant">
               点击卡片将附带公司上下文并进入公告研究对话；摘要来自元数据，不构成投资建议。
@@ -91,7 +80,7 @@ export default function ResearchPage() {
             ) : error ? (
               <button
                 type="button"
-                onClick={loadDisclosures}
+                onClick={retry}
                 className="text-xs text-on-surface-variant hover:text-primary"
               >
                 加载研究内容失败 · 重试
@@ -105,6 +94,9 @@ export default function ResearchPage() {
             <div className="mb-2 text-xs font-bold uppercase tracking-wide text-on-surface-variant">
               这些研究能回答的问题
             </div>
+            <p className="mb-3 text-xs text-on-surface-variant">
+              以下问题可直接进入 Ask 对话，基于真实行情与披露数据回答。
+            </p>
             {loading ? (
               <div className="space-y-2">
                 {[0, 1, 2].map((i) => (
@@ -118,27 +110,19 @@ export default function ResearchPage() {
                 ))}
               </div>
             ) : error ? null : (
-              <div className="space-y-2">
-                {[...disclosureQuestions, ...RESEARCH_QUESTIONS.filter((q) => !q.locked)].map((q) => (
-                  <div
-                    key={q.id}
-                    className="flex items-center justify-between rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3"
-                  >
-                    <span className="text-sm">{q.question}</span>
-                    {q.locked ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-tertiary-container px-2 py-0.5 text-[11px] font-semibold text-on-tertiary-container">
-                        <Lock className="h-3 w-3" /> 已锁定
-                      </span>
-                    ) : (
-                      <span className="rounded-full bg-secondary-container px-2 py-0.5 text-[11px] font-semibold text-on-secondary-container">
-                        可用
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
+              <PremiumQuestions extra={disclosureQuestions} />
             )}
           </div>
+
+          <div className="mt-8">
+            <ResearchMethodology />
+          </div>
+
+          <DisclaimerBlock
+            kinds={["aiNarrative", "analystAggregate", "regulatory"]}
+            asOf="2026-08-08"
+            providers={["巨潮资讯", "Tushare Pro", "上交所", "深交所"]}
+          />
         </div>
       </div>
 

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getMarketData } from "@/lib/market";
 import { percentileRank } from "@/lib/analytics/returns";
 import { yearsAgoYmd, yyyymmdd, formatYmdDisplay } from "@/lib/utils/dates";
+import { OpenResearchOverlayButton } from "./OpenResearchOverlayButton";
 import { StockWatchButton } from "./StockWatchButton";
 
 function MiniTrend({ points }: { points: Array<{ date: string; value: number }> }) {
@@ -75,7 +76,10 @@ export default async function StockPage({ params }: { params: Promise<{ code: st
             </h1>
             <p className="text-sm text-on-surface-variant">{security.industry ?? "—"}</p>
           </div>
-          <StockWatchButton tsCode={security.tsCode} name={security.name} />
+          <div className="flex flex-wrap items-center gap-2">
+            <OpenResearchOverlayButton tsCode={security.tsCode} />
+            <StockWatchButton tsCode={security.tsCode} name={security.name} />
+          </div>
         </div>
 
         <section className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">

@@ -1,9 +1,23 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import type { ResearchResult, SecurityRef, SourceRef } from "@/lib/domain/types";
+import type { ResearchResult, ResultBlock, SecurityRef, SourceRef } from "@/lib/domain/types";
 import { formatYmdDisplay } from "@/lib/utils/dates";
 import { ScreeningResultTable } from "./ScreeningResultTable";
+import { InlineCitation, domainFromUrl, type InlineCitationSource } from "./SourcesChips";
+import { StagedReveal, TableSkeleton, useStagedReveal } from "./StagedReveal";
+
+/** 叙述完成到结果表落地之间的可感知间隔（转录里是数十秒，这里压缩为一次过渡）。 */
+const TABLE_REVEAL_MS = 700;
+
+/** 第二阶段才落地的数据块；叙述、澄清与 SOURCES 属于第一阶段。 */
+const STAGED_BLOCK_TYPES = new Set<ResultBlock["type"]>([
+  "result_table",
+  "metric_card",
+  "trend_chart",
+  "announcement_list",
+  "portfolio_replay",
+]);
 
 function Sparkline({ points }: { points: Array<{ date: string; value: number }> }) {
   if (points.length < 2) return null;
@@ -106,10 +120,12 @@ function SourceDrawerPanel({
 function ClaimText({
   text,
   sourceCount,
+  citationSources,
   onCitationClick,
 }: {
   text: string;
   sourceCount: number;
+  citationSources: Map<number, InlineCitationSource>;
   onCitationClick: (n: number) => void;
 }) {
   const parts = useMemo(() => {
@@ -127,33 +143,231 @@ function ClaimText({
     return out;
   }, [text]);
 
+  const fallbackSource: InlineCitationSource = { domain: "未标注来源" };
+
   return (
     <p className="text-sm leading-6 text-on-surface">
       {parts.map((p, i) =>
         p.type === "cite" ? (
-          <button
+          <InlineCitation
             key={i}
-            type="button"
-            onClick={() => onCitationClick(Number(p.value))}
-            className="mx-0.5 align-super text-[11px] font-semibold text-primary hover:underline"
-          >
-            [{p.value}]
-          </button>
+            index={Number(p.value)}
+            source={citationSources.get(Number(p.value)) ?? fallbackSource}
+            onOpen={onCitationClick}
+          />
         ) : (
           <span key={i}>{p.value}</span>
         ),
       )}
       {sourceCount > 0 && !text.includes("[1]") && (
-        <button
-          type="button"
-          onClick={() => onCitationClick(1)}
-          className="ml-1 align-super text-[11px] font-semibold text-primary hover:underline"
-        >
-          [1]
-        </button>
+        <InlineCitation
+          index={1}
+          source={citationSources.get(1) ?? fallbackSource}
+          onOpen={onCitationClick}
+        />
       )}
     </p>
   );
+}
+
+function ResultBlockView({
+  block,
+  result,
+  utterance,
+  compiledCriteria,
+  providerMode,
+  isSnapshot,
+  savedSearchId,
+  onRerun,
+  onFollowUp,
+}: {
+  block: ResultBlock;
+  result: ResearchResult;
+  utterance?: string;
+  compiledCriteria?: string[];
+  providerMode: string;
+  isSnapshot: boolean;
+  savedSearchId?: string;
+  onRerun?: () => void;
+  onFollowUp?: (text: string) => void;
+}) {
+  if (block.type === "clarify") {
+    return (
+      <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+        <div className="text-sm font-medium">需要澄清</div>
+        <p className="mt-2 text-sm">{block.question}</p>
+        {block.followUps && block.followUps.length > 0 && (
+          <>
+            <p className="mt-3 text-xs text-on-surface-variant">
+              目标明确前，我不会直接给出标的清单。请选择下一步研究：
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {block.followUps.map((q) => (
+                <button
+                  key={q}
+                  type="button"
+                  onClick={() => onFollowUp?.(q)}
+                  className="rounded-full bg-surface-container-low px-3 py-1.5 text-xs font-medium text-on-surface-variant hover:bg-primary-fixed hover:text-primary"
+                >
+                  {q}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    );
+  }
+
+  if (block.type === "metric_card") {
+    const facts = result.facts.filter((f) => block.factIds.includes(f.id));
+    return (
+      <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+        <div className="text-sm font-medium">{block.title}</div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          {facts.map((f) => (
+            <div key={f.id} className="rounded-lg bg-surface-container-low p-3">
+              <div className="text-xs text-on-surface-variant">{f.label}</div>
+              <div className="mt-1 text-xl font-semibold">
+                {f.value ?? "—"}
+                {f.unit ? <span className="ml-1 text-sm font-normal">{f.unit}</span> : null}
+              </div>
+              <div className="mt-1 text-xs text-on-surface-variant">
+                数据时间 {f.asOf ? formatYmdDisplay(f.asOf) : "—"} · {f.methodology}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (block.type === "trend_chart") {
+    return (
+      <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+        <div className="mb-2 flex items-center justify-between">
+          <div className="text-sm font-medium">{block.title}</div>
+          <div className="text-xs text-on-surface-variant">{block.state}</div>
+        </div>
+        <Sparkline points={block.points} />
+      </div>
+    );
+  }
+
+  if (block.type === "result_table") {
+    return (
+      <ScreeningResultTable
+        block={block}
+        result={result}
+        utterance={utterance}
+        compiledCriteria={compiledCriteria}
+        providerMode={providerMode}
+        isSnapshot={isSnapshot}
+        savedSearchId={savedSearchId}
+        onRerun={onRerun}
+      />
+    );
+  }
+
+  if (block.type === "announcement_list") {
+    return (
+      <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+        <div className="text-sm font-medium">{block.title}</div>
+        <ul className="mt-3 space-y-2">
+          {block.items.map((item) => (
+            <li key={item.id} className="rounded-lg bg-surface-container-low px-3 py-2 text-sm">
+              <div className="font-medium">{item.title}</div>
+              <div className="text-xs text-on-surface-variant">
+                {formatYmdDisplay(item.date)}
+                {item.category ? ` · ${item.category}` : ""}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (block.type === "portfolio_replay") {
+    const contribSum = block.attribution.reduce((s, a) => s + a.contribution, 0);
+    return (
+      <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+        <div className="text-sm font-medium">{block.title}</div>
+        <div className="mt-1 text-xs text-on-surface-variant">
+          基准 {block.benchmark} · 窗口 {block.period.start}–{block.period.end}
+        </div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-lg bg-surface-container-low p-3">
+            <div className="text-xs text-on-surface-variant">组合收益</div>
+            <div className="text-xl font-semibold">{block.portfolioReturn.toFixed(2)}%</div>
+          </div>
+          <div className="rounded-lg bg-surface-container-low p-3">
+            <div className="text-xs text-on-surface-variant">基准收益</div>
+            <div className="text-xl font-semibold">{block.benchmarkReturn.toFixed(2)}%</div>
+          </div>
+          <div className="rounded-lg bg-surface-container-low p-3">
+            <div className="text-xs text-on-surface-variant">年化波动率</div>
+            <div className="text-xl font-semibold">{block.volatility.toFixed(2)}%</div>
+          </div>
+          <div className="rounded-lg bg-surface-container-low p-3">
+            <div className="text-xs text-on-surface-variant">最大回撤</div>
+            <div className="text-xl font-semibold">{block.maxDrawdown.toFixed(2)}%</div>
+          </div>
+          <div className="rounded-lg bg-surface-container-low p-3">
+            <div className="text-xs text-on-surface-variant">Beta</div>
+            <div className="text-xl font-semibold">{block.beta.toFixed(2)}</div>
+          </div>
+          <div className="rounded-lg bg-surface-container-low p-3">
+            <div className="text-xs text-on-surface-variant">Sharpe</div>
+            <div className="text-xl font-semibold">{block.sharpe.toFixed(2)}</div>
+          </div>
+        </div>
+        <div className="mt-3">
+          <div className="text-xs font-semibold text-on-surface-variant">
+            贡献拆解（合计 {contribSum.toFixed(2)}%）
+          </div>
+          <ul className="mt-2 space-y-1 text-sm">
+            {block.attribution.map((a) => (
+              <li key={a.tsCode}>
+                {a.name} ({a.tsCode}): {a.contribution.toFixed(2)}%
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="mt-3 text-xs text-on-surface-variant">{block.formulas}</p>
+        <p className="mt-2 rounded-lg bg-surface-container-low px-3 py-2 text-xs text-on-surface-variant">
+          {block.boundary}
+        </p>
+      </div>
+    );
+  }
+
+  if (block.type === "source_drawer") {
+    const sources = result.sources.filter((s) => block.sourceIds.includes(s.id));
+    return (
+      <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+        <div className="text-sm font-medium">{block.title}</div>
+        <ul className="mt-3 space-y-2 text-sm">
+          {sources.map((s, si) => (
+            <li key={s.id} className="rounded-lg bg-surface-container-low px-3 py-2">
+              <div className="font-medium">
+                [{si + 1}] {s.title}
+              </div>
+              <div className="text-xs text-on-surface-variant">
+                {s.provider} · {s.dataset}
+                {s.asOf ? ` · ${formatYmdDisplay(s.asOf)}` : ""}
+              </div>
+              {s.licenseNote ? (
+                <div className="mt-1 text-xs text-on-surface-variant">{s.licenseNote}</div>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  return null;
 }
 
 export function ResearchAnswer({
@@ -177,6 +391,7 @@ export function ResearchAnswer({
   onSaveWatch?: (s: SecurityRef) => void;
   onFollowUp?: (text: string) => void;
 }) {
+  void onSaveWatch;
   const [openSource, setOpenSource] = useState<number | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -190,6 +405,19 @@ export function ResearchAnswer({
   const sourceByIndex = useMemo(() => {
     const map = new Map<number, string>();
     result.sources.forEach((s, i) => map.set(i + 1, s.id));
+    return map;
+  }, [result.sources]);
+
+  const citationSources = useMemo(() => {
+    const map = new Map<number, InlineCitationSource>();
+    result.sources.forEach((s, i) => {
+      map.set(i + 1, {
+        domain: domainFromUrl(s.url) ?? s.provider,
+        url: s.url,
+        title: s.title,
+        meta: [s.dataset, s.asOf ? formatYmdDisplay(s.asOf) : null].filter(Boolean).join(" · "),
+      });
+    });
     return map;
   }, [result.sources]);
 
@@ -207,6 +435,24 @@ export function ResearchAnswer({
     [result.claims, result.sources.length],
   );
 
+  const narrativeBlocks = result.blocks.filter((b) => !STAGED_BLOCK_TYPES.has(b.type));
+  const dataBlocks = result.blocks.filter((b) => STAGED_BLOCK_TYPES.has(b.type));
+  const hasTable = dataBlocks.some((b) => b.type === "result_table");
+
+  // 叙述与 SOURCES 先落地，数据块随后带过渡出现；快照回看时直出。
+  const dataRevealed = useStagedReveal(TABLE_REVEAL_MS, !isSnapshot && dataBlocks.length > 0);
+
+  const blockProps = {
+    result,
+    utterance,
+    compiledCriteria,
+    providerMode,
+    isSnapshot,
+    savedSearchId,
+    onRerun,
+    onFollowUp,
+  };
+
   return (
     <div className="space-y-4">
       {claimsWithCitations.map((c, i) => (
@@ -214,6 +460,7 @@ export function ResearchAnswer({
           key={i}
           text={c.text}
           sourceCount={result.sources.length}
+          citationSources={citationSources}
           onCitationClick={(n) => {
             triggerRef.current = document.activeElement as HTMLElement;
             setOpenSource(n);
@@ -241,179 +488,25 @@ export function ResearchAnswer({
         />
       )}
 
-      {result.blocks.map((block, idx) => {
-        if (block.type === "clarify") {
-          return (
-            <div key={idx} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
-              <div className="text-sm font-medium">需要澄清</div>
-              <p className="mt-2 text-sm">{block.question}</p>
-              {block.followUps && block.followUps.length > 0 && (
-                <>
-                  <p className="mt-3 text-xs text-on-surface-variant">
-                    目标明确前，我不会直接给出标的清单。请选择下一步研究：
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {block.followUps.map((q) => (
-                      <button
-                        key={q}
-                        type="button"
-                        onClick={() => onFollowUp?.(q)}
-                        className="rounded-full bg-surface-container-low px-3 py-1.5 text-xs font-medium text-on-surface-variant hover:bg-primary-fixed hover:text-primary"
-                      >
-                        {q}
-                      </button>
-                    ))}
-                  </div>
-                </>
-              )}
+      {narrativeBlocks.map((block, idx) => (
+        <ResultBlockView key={`narrative-${idx}`} block={block} {...blockProps} />
+      ))}
+
+      {dataBlocks.length > 0 &&
+        (dataRevealed ? (
+          <StagedReveal>
+            <div className="space-y-4">
+              {dataBlocks.map((block, idx) => (
+                <ResultBlockView key={`data-${idx}`} block={block} {...blockProps} />
+              ))}
             </div>
-          );
-        }
-        if (block.type === "metric_card") {
-          const facts = result.facts.filter((f) => block.factIds.includes(f.id));
-          return (
-            <div key={idx} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
-              <div className="text-sm font-medium">{block.title}</div>
-              <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                {facts.map((f) => (
-                  <div key={f.id} className="rounded-lg bg-surface-container-low p-3">
-                    <div className="text-xs text-on-surface-variant">{f.label}</div>
-                    <div className="mt-1 text-xl font-semibold">
-                      {f.value ?? "—"}
-                      {f.unit ? <span className="ml-1 text-sm font-normal">{f.unit}</span> : null}
-                    </div>
-                    <div className="mt-1 text-xs text-on-surface-variant">
-                      数据时间 {f.asOf ? formatYmdDisplay(f.asOf) : "—"} · {f.methodology}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          );
-        }
-        if (block.type === "trend_chart") {
-          return (
-            <div key={idx} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
-              <div className="mb-2 flex items-center justify-between">
-                <div className="text-sm font-medium">{block.title}</div>
-                <div className="text-xs text-on-surface-variant">{block.state}</div>
-              </div>
-              <Sparkline points={block.points} />
-            </div>
-          );
-        }
-        if (block.type === "result_table") {
-          return (
-            <ScreeningResultTable
-              key={idx}
-              block={block}
-              result={result}
-              utterance={utterance}
-              compiledCriteria={compiledCriteria}
-              providerMode={providerMode}
-              isSnapshot={isSnapshot}
-              savedSearchId={savedSearchId}
-              onRerun={onRerun}
-            />
-          );
-        }
-        if (block.type === "announcement_list") {
-          return (
-            <div key={idx} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
-              <div className="text-sm font-medium">{block.title}</div>
-              <ul className="mt-3 space-y-2">
-                {block.items.map((item) => (
-                  <li key={item.id} className="rounded-lg bg-surface-container-low px-3 py-2 text-sm">
-                    <div className="font-medium">{item.title}</div>
-                    <div className="text-xs text-on-surface-variant">
-                      {formatYmdDisplay(item.date)}
-                      {item.category ? ` · ${item.category}` : ""}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        }
-        if (block.type === "portfolio_replay") {
-          const contribSum = block.attribution.reduce((s, a) => s + a.contribution, 0);
-          return (
-            <div key={idx} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
-              <div className="text-sm font-medium">{block.title}</div>
-              <div className="mt-1 text-xs text-on-surface-variant">
-                基准 {block.benchmark} · 窗口 {block.period.start}–{block.period.end}
-              </div>
-              <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                <div className="rounded-lg bg-surface-container-low p-3">
-                  <div className="text-xs text-on-surface-variant">组合收益</div>
-                  <div className="text-xl font-semibold">{block.portfolioReturn.toFixed(2)}%</div>
-                </div>
-                <div className="rounded-lg bg-surface-container-low p-3">
-                  <div className="text-xs text-on-surface-variant">基准收益</div>
-                  <div className="text-xl font-semibold">{block.benchmarkReturn.toFixed(2)}%</div>
-                </div>
-                <div className="rounded-lg bg-surface-container-low p-3">
-                  <div className="text-xs text-on-surface-variant">年化波动率</div>
-                  <div className="text-xl font-semibold">{block.volatility.toFixed(2)}%</div>
-                </div>
-                <div className="rounded-lg bg-surface-container-low p-3">
-                  <div className="text-xs text-on-surface-variant">最大回撤</div>
-                  <div className="text-xl font-semibold">{block.maxDrawdown.toFixed(2)}%</div>
-                </div>
-                <div className="rounded-lg bg-surface-container-low p-3">
-                  <div className="text-xs text-on-surface-variant">Beta</div>
-                  <div className="text-xl font-semibold">{block.beta.toFixed(2)}</div>
-                </div>
-                <div className="rounded-lg bg-surface-container-low p-3">
-                  <div className="text-xs text-on-surface-variant">Sharpe</div>
-                  <div className="text-xl font-semibold">{block.sharpe.toFixed(2)}</div>
-                </div>
-              </div>
-              <div className="mt-3">
-                <div className="text-xs font-semibold text-on-surface-variant">
-                  贡献拆解（合计 {contribSum.toFixed(2)}%）
-                </div>
-                <ul className="mt-2 space-y-1 text-sm">
-                  {block.attribution.map((a) => (
-                    <li key={a.tsCode}>
-                      {a.name} ({a.tsCode}): {a.contribution.toFixed(2)}%
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="mt-3 text-xs text-on-surface-variant">{block.formulas}</p>
-              <p className="mt-2 rounded-lg bg-surface-container-low px-3 py-2 text-xs text-on-surface-variant">
-                {block.boundary}
-              </p>
-            </div>
-          );
-        }
-        if (block.type === "source_drawer") {
-          const sources = result.sources.filter((s) => block.sourceIds.includes(s.id));
-          return (
-            <div key={idx} className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
-              <div className="text-sm font-medium">{block.title}</div>
-              <ul className="mt-3 space-y-2 text-sm">
-                {sources.map((s, si) => (
-                  <li key={s.id} className="rounded-lg bg-surface-container-low px-3 py-2">
-                    <div className="font-medium">
-                      [{si + 1}] {s.title}
-                    </div>
-                    <div className="text-xs text-on-surface-variant">
-                      {s.provider} · {s.dataset}
-                      {s.asOf ? ` · ${formatYmdDisplay(s.asOf)}` : ""}
-                    </div>
-                    {s.licenseNote ? (
-                      <div className="mt-1 text-xs text-on-surface-variant">{s.licenseNote}</div>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        }
-        return null;
-      })}
+          </StagedReveal>
+        ) : (
+          <TableSkeleton
+            rows={5}
+            label={hasTable ? "结果表生成中…" : "数据块生成中…"}
+          />
+        ))}
 
       <div className="text-xs text-on-surface-variant">
         数据截止 {formatYmdDisplay(result.asOf)} · {providerMode} 模式 · 本地技术验证，非产品授权

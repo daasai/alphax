@@ -1,41 +1,55 @@
+import { auth } from "@/lib/auth";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const PUBLIC_PREFIXES = ["/_next", "/favicon", "/api/market/indices"];
+const PUBLIC_PATHS = [
+  "/auth/",
+  "/_next/",
+  "/favicon",
+  "/api/auth/",        // NextAuth + test-login
+  "/api/market/indices", // public ticker strip
+];
 
-export function proxy(request: NextRequest) {
-  const code = process.env.BETA_ACCESS_CODE;
-  if (!code) return NextResponse.next();
+export default auth(function proxy(req) {
+  const { nextUrl } = req;
+  const session = req.auth;
 
-  const { pathname } = request.nextUrl;
-  if (PUBLIC_PREFIXES.some((p) => pathname.startsWith(p))) {
-    return NextResponse.next();
-  }
+  const isPublic = PUBLIC_PATHS.some((p) => nextUrl.pathname.startsWith(p));
+  if (isPublic) return NextResponse.next();
 
-  const cookie = request.cookies.get("alphax_beta")?.value;
-  const query = request.nextUrl.searchParams.get("code");
-  if (cookie === code || query === code) {
-    const res = NextResponse.next();
-    if (query === code) {
-      res.cookies.set("alphax_beta", code, {
+  // Authenticated via NextAuth session
+  if (session?.user) return NextResponse.next();
+
+  // Legacy beta access code fallback
+  const betaCode = process.env.BETA_ACCESS_CODE;
+  if (betaCode) {
+    const cookieVal = req.cookies.get("alphax_beta")?.value;
+    const queryCode = nextUrl.searchParams.get("code");
+
+    if (cookieVal === betaCode) return NextResponse.next();
+
+    if (queryCode === betaCode) {
+      const res = NextResponse.next();
+      res.cookies.set("alphax_beta", betaCode, {
         httpOnly: true,
         sameSite: "lax",
         maxAge: 60 * 60 * 24 * 30,
       });
+      return res;
     }
-    return res;
   }
 
-  if (pathname.startsWith("/api/")) {
-    return NextResponse.json({ error: "Beta access required" }, { status: 401 });
+  // API routes return 401
+  if (nextUrl.pathname.startsWith("/api/")) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  return new NextResponse(
-    `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"/><title>AlphaX Beta</title></head><body style="font-family:system-ui;padding:2rem;max-width:420px;margin:auto"><h1>AlphaX 内测</h1><p>请输入邀请码访问测试环境。</p><form method="GET"><input name="code" placeholder="邀请码" style="padding:.5rem;width:100%;margin-bottom:.5rem"/><button type="submit" style="padding:.5rem 1rem">进入</button></form></body></html>`,
-    { status: 401, headers: { "Content-Type": "text/html; charset=utf-8" } },
-  );
-}
+  // Redirect to login
+  const loginUrl = new URL("/auth/login", nextUrl);
+  loginUrl.searchParams.set("callbackUrl", nextUrl.pathname);
+  return NextResponse.redirect(loginUrl);
+});
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon\\.ico).*)"],
 };

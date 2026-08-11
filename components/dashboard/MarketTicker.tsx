@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { stockNarrativeAsk } from "@/lib/stockNarrative";
+import { useAskSubmit } from "@/lib/useAskSubmit";
 
 type IndexCard = {
   id: string;
@@ -13,15 +15,14 @@ type IndexCard = {
 const FALLBACK_LABELS = ["上证指数", "深证成指", "创业板指", "沪深300"];
 
 export function MarketTicker() {
+  const { submit, isAsking } = useAskSubmit();
   const [cards, setCards] = useState<IndexCard[]>([]);
   const [asOf, setAsOf] = useState<string | null>(null);
   const [provider, setProvider] = useState<string>("fixture");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  const loadIndices = useCallback(() => {
-    setLoading(true);
-    setError(false);
+  const fetchIndices = useCallback(() => {
     void fetch("/api/market/indices")
       .then((r) => {
         if (!r.ok) throw new Error("fetch failed");
@@ -39,9 +40,10 @@ export function MarketTicker() {
       .finally(() => setLoading(false));
   }, []);
 
+  // loading/error 的初值已是 true/false，首次加载无需在 effect 里同步 setState
   useEffect(() => {
-    loadIndices();
-  }, [loadIndices]);
+    fetchIndices();
+  }, [fetchIndices]);
 
   if (loading) {
     return (
@@ -80,17 +82,29 @@ export function MarketTicker() {
     <div>
       <div className="mb-2 flex flex-wrap items-center gap-2 text-[11px] text-on-surface-variant">
         <span>
-          数据截至 {error ? "—" : (asOf ?? "—")} · {provider === "tushare" ? "Tushare 实时" : "fixture"}
+          数据截至 {error ? "—" : (asOf ?? "—")} ·{" "}
+          {provider === "tushare" ? (
+            "Tushare 实时"
+          ) : (
+            <span className="rounded bg-amber-400/20 px-1.5 py-0.5 text-amber-700 dark:text-amber-300">
+              样本数据
+            </span>
+          )}
         </span>
       </div>
       <div className="-mx-4 overflow-x-auto px-4 sm:-mx-6 sm:px-6 md:overflow-visible">
         <div className="grid min-w-[280px] grid-cols-2 gap-3 lg:grid-cols-4">
         {displayCards.map((m) => {
           const up = m.changePct !== null && m.changePct >= 0;
+          const ask = stockNarrativeAsk(m.label, "today");
           return (
-            <div
+            <button
               key={m.id}
-              className="rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3"
+              type="button"
+              disabled={isAsking}
+              onClick={() => void submit(ask)}
+              aria-label={`发起提问：${ask}`}
+              className="rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 text-left transition-colors hover:border-primary/40 hover:bg-surface-container disabled:cursor-not-allowed disabled:opacity-60"
             >
               <div className="text-xs text-on-surface-variant">{m.label}</div>
               <div className="mt-1 flex items-baseline justify-between gap-2">
@@ -111,7 +125,7 @@ export function MarketTicker() {
                   )}
                 </span>
               </div>
-            </div>
+            </button>
           );
         })}
         </div>

@@ -1,62 +1,64 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { RefreshCw } from "lucide-react";
+import {
+  ALERT_CATEGORY_LABELS,
+  AlertsEmptyState,
+  AlertsList,
+} from "@/components/notifications/AlertsPanel";
+import { NotifySettingsMatrix } from "@/components/notifications/NotifySettingsMatrix";
 import { GlobalAskBar } from "@/components/shell/GlobalAskBar";
 import { DEFAULT_MONITOR_DRAFT } from "@/lib/alerts/fixtures";
-import type { MonitorConditionDraft } from "@/lib/alerts/types";
+import type { Alert, MonitorConditionDraft } from "@/lib/alerts/types";
 import { useAppStore } from "@/lib/store";
-import { useAskFollowUp } from "@/lib/useAskFollowUp";
+import { useAskSubmit } from "@/lib/useAskSubmit";
 
-const REVIEW_LABEL: Record<string, string> = {
-  pending_review: "待复核",
-  waiting_for_data: "等待数据",
-  handled: "已处理",
-};
+const ALERT_CATEGORIES = Object.entries(ALERT_CATEGORY_LABELS).map(
+  ([id, label]) => ({ id, label }),
+);
 
-const ALERT_CATEGORIES = [
-  { id: "price", label: "价格变动" },
-  { id: "disclosure", label: "公告披露" },
-  { id: "metric", label: "指标预警" },
-  { id: "system", label: "系统通知" },
-] as const;
+const TS_CODE_PATTERN = /\d{6}\.(SH|SZ|BJ)/;
 
-const DEFAULT_ENABLED_CATEGORIES = new Set(ALERT_CATEGORIES.map((c) => c.id));
-
-function alertCategory(a: { category?: string }) {
+function alertCategory(a: Alert) {
   return a.category ?? "system";
 }
 
 export default function NotificationsPage() {
   const [tab, setTab] = useState<"alerts" | "settings">("alerts");
-  const [draft, setDraft] = useState<MonitorConditionDraft>({ ...DEFAULT_MONITOR_DRAFT });
+  const [draft, setDraft] = useState<MonitorConditionDraft>({
+    ...DEFAULT_MONITOR_DRAFT,
+  });
   const [showPreview, setShowPreview] = useState(false);
   const [checking, setChecking] = useState(false);
   const [enabledCategories, setEnabledCategories] = useState<Set<string>>(
-    () => new Set(DEFAULT_ENABLED_CATEGORIES),
+    () => new Set(ALERT_CATEGORIES.map((c) => c.id)),
   );
 
+  const router = useRouter();
   const alerts = useAppStore((s) => s.alerts) ?? [];
   const monitorConditions = useAppStore((s) => s.monitorConditions);
   const lastAlertCheckAt = useAppStore((s) => s.lastAlertCheckAt);
+  const notifySettings = useAppStore((s) => s.notifySettings);
   const markAlertRead = useAppStore((s) => s.markAlertRead);
   const setAlertReviewStatus = useAppStore((s) => s.setAlertReviewStatus);
   const confirmMonitorCondition = useAppStore((s) => s.confirmMonitorCondition);
+  const setNotifyChannel = useAppStore((s) => s.setNotifyChannel);
+  const openCompany = useAppStore((s) => s.openCompany);
   const checkAlerts = useAppStore((s) => s.checkAlerts);
-  const { submit: followUp } = useAskFollowUp();
+  const { submit } = useAskSubmit();
 
   const unreadCount = alerts.filter((a) => !a.read).length;
-  const filteredAlerts = alerts.filter((a) => enabledCategories.has(alertCategory(a)));
+  const filteredAlerts = alerts.filter((a) =>
+    enabledCategories.has(alertCategory(a)),
+  );
 
   const toggleCategory = (id: string) => {
     setEnabledCategories((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        next.add(id);
-      }
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
       return next;
     });
   };
@@ -69,6 +71,16 @@ export default function NotificationsPage() {
       setChecking(false);
     }
   };
+
+  /** 点击提醒 → 跳到源对象：能识别出标的就开个股 overlay，否则走链接 */
+  function openObject(alert: Alert) {
+    markAlertRead(alert.id);
+    const match =
+      alert.objectLink?.match(TS_CODE_PATTERN) ??
+      alert.affectedObject.match(TS_CODE_PATTERN);
+    if (match) openCompany(match[0]);
+    else if (alert.objectLink) router.push(alert.objectLink);
+  }
 
   return (
     <div className="flex h-full flex-col">
@@ -104,6 +116,7 @@ export default function NotificationsPage() {
                 key={id}
                 type="button"
                 onClick={() => setTab(id)}
+                aria-current={tab === id ? "page" : undefined}
                 className={`pb-2 text-sm font-semibold ${
                   tab === id
                     ? "border-b-2 border-primary text-primary"
@@ -117,99 +130,32 @@ export default function NotificationsPage() {
 
           {tab === "alerts" ? (
             filteredAlerts.length === 0 ? (
-              <div className="mt-10 text-center">
-                <div className="font-display text-xl font-semibold">
-                  {alerts.length === 0 ? "暂无提醒" : "当前类别下暂无提醒"}
-                </div>
-                <p className="mt-2 text-sm text-on-surface-variant">
-                  {alerts.length === 0
-                    ? "点击「手动刷新检查」以扫描 fixture 事实变化，或提出一个研究问题："
-                    : "可在「设置」中调整通知类别筛选。"}
-                </p>
-                {alerts.length === 0 && (
-                  <button
-                    type="button"
-                    onClick={() => void followUp("通信设备里市盈率低于40的股票")}
-                    className="mt-5 rounded-full border border-outline-variant bg-surface-container-lowest px-4 py-2 text-sm font-medium text-on-surface-variant hover:border-primary/40 hover:text-primary"
-                  >
-                    通信设备里市盈率低于40的股票
-                  </button>
-                )}
-              </div>
+              <AlertsEmptyState
+                hasAlerts={alerts.length > 0}
+                onAsk={(question) => void submit(question)}
+              />
             ) : (
-              <div className="mt-4 space-y-3">
-                {filteredAlerts.map((a) => (
-                  <div
-                    key={a.id}
-                    className={`rounded-xl border px-4 py-3 ${
-                      a.read
-                        ? "border-outline-variant/60 bg-surface-container-lowest opacity-90"
-                        : "border-primary/30 bg-surface-container-lowest"
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <div className="text-sm font-semibold">{a.title}</div>
-                        <div className="mt-1 text-xs text-on-surface-variant">
-                          触发条件：{a.condition}
-                        </div>
-                      </div>
-                      <span className="rounded-full bg-surface-container-low px-2 py-0.5 text-[11px] font-semibold">
-                        {REVIEW_LABEL[a.reviewStatus] ?? a.reviewStatus}
-                      </span>
-                    </div>
-                    <dl className="mt-3 grid gap-1 text-xs text-on-surface-variant sm:grid-cols-2">
-                      <div>
-                        <dt className="font-semibold text-on-surface">影响对象</dt>
-                        <dd>{a.affectedObject}</dd>
-                      </div>
-                      <div>
-                        <dt className="font-semibold text-on-surface">检测事实</dt>
-                        <dd>{a.detectedFact}</dd>
-                      </div>
-                      <div className="sm:col-span-2">
-                        <dt className="font-semibold text-on-surface">来源</dt>
-                        <dd>{a.source}</dd>
-                      </div>
-                    </dl>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {!a.read && (
-                        <button
-                          type="button"
-                          onClick={() => markAlertRead(a.id)}
-                          className="rounded-full bg-surface-container-low px-3 py-1 text-xs font-medium hover:bg-primary-fixed hover:text-primary"
-                        >
-                          标为已读
-                        </button>
-                      )}
-                      {a.reviewStatus === "pending_review" && (
-                        <button
-                          type="button"
-                          onClick={() => setAlertReviewStatus(a.id, "handled")}
-                          className="rounded-full bg-surface-container-low px-3 py-1 text-xs font-medium hover:bg-primary-fixed hover:text-primary"
-                        >
-                          标记复核完成
-                        </button>
-                      )}
-                      {a.objectLink && (
-                        <Link
-                          href={a.objectLink}
-                          className="rounded-full bg-surface-container-low px-3 py-1 text-xs font-medium text-primary hover:bg-primary-fixed"
-                        >
-                          查看对象
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <AlertsList
+                alerts={filteredAlerts}
+                onMarkRead={markAlertRead}
+                onHandled={(id) => setAlertReviewStatus(id, "handled")}
+                onOpenObject={openObject}
+              />
             )
           ) : (
             <div className="mt-6 space-y-4">
+              <p className="rounded-lg border border-outline-variant/60 bg-surface-container-low px-3 py-2 text-xs text-on-surface-variant">
+                当前为本地偏好设置。邮件通知将在发送配置完成后生效。
+              </p>
+              <NotifySettingsMatrix
+                settings={notifySettings}
+                onChange={setNotifyChannel}
+              />
+
               <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
-                <div className="text-sm font-semibold">通知类别与频率</div>
+                <div className="text-sm font-semibold">在「提醒」里显示的类别</div>
                 <p className="mt-1 text-xs text-on-surface-variant">
-                  选择在「提醒」标签页中显示的类别。
+                  这只影响本页列表的筛选，不改变上面的推送设置。
                 </p>
                 <div className="mt-3 flex flex-wrap gap-3">
                   {ALERT_CATEGORIES.map((c) => (
@@ -237,17 +183,19 @@ export default function NotificationsPage() {
               <div>
                 <div className="text-sm font-semibold">已激活的关注条件</div>
                 <div className="mt-2 space-y-2">
-                  {monitorConditions.filter((c) => c.active).map((c) => (
-                    <div
-                      key={c.id}
-                      className="rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 text-sm"
-                    >
-                      <div className="font-semibold">{c.object}</div>
-                      <div className="mt-1 text-xs text-on-surface-variant">
-                        {c.metricOrSource} {c.operator} {c.threshold} · {c.frequency}
+                  {monitorConditions
+                    .filter((c) => c.active)
+                    .map((c) => (
+                      <div
+                        key={c.id}
+                        className="rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-3 text-sm"
+                      >
+                        <div className="font-semibold">{c.object}</div>
+                        <div className="mt-1 text-xs text-on-surface-variant">
+                          {c.metricOrSource} {c.operator} {c.threshold} · {c.frequency}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
                 </div>
               </div>
 
@@ -268,10 +216,14 @@ export default function NotificationsPage() {
                     ] as const
                   ).map(([key, label]) => (
                     <label key={key} className="text-xs">
-                      <span className="font-semibold text-on-surface-variant">{label}</span>
+                      <span className="font-semibold text-on-surface-variant">
+                        {label}
+                      </span>
                       <input
                         value={draft[key]}
-                        onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))}
+                        onChange={(e) =>
+                          setDraft((d) => ({ ...d, [key]: e.target.value }))
+                        }
                         className="mt-1 w-full rounded-lg border border-outline-variant px-2 py-1.5 text-sm outline-none focus:border-primary"
                       />
                     </label>

@@ -1,12 +1,9 @@
 import { expect, test } from "@playwright/test";
+import { loginAsTestUser, resetClientStore } from "./helpers/auth";
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
-    if (sessionStorage.getItem("__alphax_e2e_boot") === "1") return;
-    localStorage.clear();
-    sessionStorage.clear();
-    sessionStorage.setItem("__alphax_e2e_boot", "1");
-  });
+  await loginAsTestUser(page);
+  await resetClientStore(page);
 });
 
 const ROUTES = [
@@ -21,15 +18,17 @@ const ROUTES = [
 ];
 
 function shellAside(page: import("@playwright/test").Page) {
-  return page.locator("aside").filter({ has: page.getByRole("link", { name: "Alpha" }) });
+  return page.locator("aside").filter({ has: page.getByTitle("Alpha") });
 }
 
 test.describe("Magnifi shell baseline", () => {
   for (const route of ROUTES) {
     test(`route ${route.path} renders shell`, async ({ page }) => {
       await page.goto(route.path);
-      await expect(page.getByPlaceholder("有什么可以帮你？").last()).toBeVisible({ timeout: 15_000 });
-      await expect(shellAside(page).getByRole("link", { name: "仪表盘" })).toBeVisible();
+      await expect(page.getByTitle("Alpha")).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByPlaceholder("有什么可以帮你？").last()).toBeVisible({
+        timeout: 15_000,
+      });
       await expect(page.getByText(route.heading).first()).toBeVisible({ timeout: 15_000 });
     });
   }

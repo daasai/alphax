@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createResearchEngine } from "../lib/engine/researchEngine";
+import { SCREEN_TABLE_COLUMNS, createResearchEngine } from "../lib/engine/researchEngine";
 import { createDeterministicPlanner } from "../lib/ai/deterministicPlanner";
 
 describe("research engine", () => {
@@ -12,6 +12,24 @@ describe("research engine", () => {
     expect(result.facts.length).toBeGreaterThan(0);
     expect(result.sources.length).toBeGreaterThan(0);
     expect(result.claims.length).toBeGreaterThan(0);
+  });
+
+  it("exposes the 11 A-share screening columns with matching row keys", async () => {
+    const planner = createDeterministicPlanner();
+    const engine = createResearchEngine();
+    const plan = await planner.plan("通信设备里市盈率低于40的股票");
+    const result = await engine.execute(plan);
+    const table = result.blocks.find((b) => b.type === "result_table");
+    expect(table).toBeDefined();
+    if (table?.type !== "result_table") return;
+
+    expect(table.columns).toHaveLength(11);
+    expect(table.columns.map((c) => c.key)).toEqual(SCREEN_TABLE_COLUMNS.map((c) => c.key));
+    expect(table.rows.length).toBeGreaterThan(0);
+    for (const column of table.columns) {
+      expect(Object.keys(table.rows[0])).toContain(column.key);
+    }
+    expect(String(table.rows[0].source)).toContain(result.asOf);
   });
 
   it("executes portfolio replay with risk metrics", async () => {

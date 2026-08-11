@@ -1,40 +1,25 @@
+/**
+ * Legacy demo/fixture exports. Production code should prefer:
+ * - UI copy → @/lib/uiConstants
+ * - Seed holdings/watchlist → @/fixtures/seed/demoData (tests only)
+ * - Live portfolio/watchlist → useAppStore / API
+ */
 import type {
-  AskTemplate,
   HistoryItem,
-  Holding,
   IntentCard,
   MarketCard,
   NewsItem,
   ResearchCard,
   ResearchQuestion,
-  WatchlistItem,
 } from "./types";
 
-export const USER_NAME = "研究者";
+export { HOLDINGS, WATCHLIST } from "../fixtures/seed/demoData";
 
 export const MARKET_CARDS: MarketCard[] = [
   { id: "sh", label: "上证指数", value: 3245.67, changePct: 0.82 },
   { id: "sz", label: "深证成指", value: 10532.18, changePct: 1.05 },
   { id: "cyb", label: "创业板指", value: 2145.33, changePct: -0.31 },
   { id: "hs300", label: "沪深300", value: 3856.42, changePct: 0.65 },
-];
-
-export const HOLDINGS: Holding[] = [
-  { ticker: "300502.SZ", name: "新易盛", weight: 22, changePct: 4.58, price: 181.58, value: 726320 },
-  { ticker: "300308.SZ", name: "中际旭创", weight: 18, changePct: 3.49, price: 142.5, value: 498750 },
-  { ticker: "688256.SH", name: "寒武纪", weight: 14, changePct: -0.52, price: 620.0, value: 434000 },
-  { ticker: "600519.SH", name: "贵州茅台", weight: 12, changePct: 0.22, price: 1680.5, value: 403320 },
-  { ticker: "002415.SZ", name: "海康威视", weight: 10, changePct: 0.18, price: 32.8, value: 328000 },
-  { ticker: "601318.SH", name: "中国平安", weight: 10, changePct: 0.31, price: 48.6, value: 243000 },
-  { ticker: "000001.SZ", name: "平安银行", weight: 8, changePct: -0.15, price: 12.4, value: 198400 },
-  { ticker: "600030.SH", name: "中信证券", weight: 6, changePct: -0.92, price: 22.8, value: 136800 },
-];
-
-export const WATCHLIST: WatchlistItem[] = [
-  { ticker: "600519.SH", name: "贵州茅台", changePct: 0.22, price: 1680.5 },
-  { ticker: "000001.SZ", name: "平安银行", changePct: -0.15, price: 12.42 },
-  { ticker: "601318.SH", name: "中国平安", changePct: 0.31, price: 48.6 },
-  { ticker: "002415.SZ", name: "海康威视", changePct: 0.18, price: 32.8 },
 ];
 
 export const NEWS: NewsItem[] = [
@@ -53,45 +38,6 @@ export const NEWS: NewsItem[] = [
     sentiment: "评论",
   },
 ];
-
-export const SUGGESTION_CHIPS = [
-  "通信设备里市盈率低于40的股票",
-  "新易盛过去两年市盈率走势",
-  "我的组合当前权重历史回放",
-  "中际旭创最近公告",
-  "引导我 · 好股票",
-];
-
-export const ASK_TEMPLATES: AskTemplate[] = [
-  { id: "a1", category: "Popular", text: "这周我的研究组合表现如何？" },
-  { id: "a2", category: "Popular", text: "对我组合最重要的新闻有哪些？" },
-  { id: "a3", category: "Popular", text: "给我做一次组合健康检查" },
-  { id: "a4", category: "Popular", text: "帮我发现新的 A 股投资想法" },
-  { id: "a5", category: "Popular", text: "今天研究组合里发生了什么？" },
-  { id: "a6", category: "Popular", text: "分析我的观察列表" },
-  { id: "a7", category: "Popular", text: "我的风险画像是什么？" },
-  { id: "a8", category: "Popular", text: "我的组合相对沪深300表现如何？" },
-  { id: "a9", category: "Portfolio", text: "加息会如何影响我的组合？" },
-  { id: "a10", category: "Portfolio", text: "今天哪些持仓贡献最大？" },
-  { id: "a11", category: "Research", text: "通信设备里市盈率低于40的股票" },
-  { id: "a12", category: "Research", text: "总结关于新易盛的最新研究" },
-  { id: "a13", category: "Ideas", text: "找半导体行业里 ROE 较高的股票" },
-  { id: "a14", category: "Ideas", text: "白酒板块低估值机会" },
-  { id: "a15", category: "Fast Actions", text: "每日快照" },
-  { id: "a16", category: "Fast Actions", text: "显示持仓中的主要涨跌" },
-  { id: "a17", category: "Trade", text: "新易盛最近公告与业绩预告" },
-  { id: "a18", category: "Education", text: "什么是研究权重，为什么需要归一化？" },
-];
-
-export const MY_ASKS_CATEGORY_LABELS: Record<AskTemplate["category"], string> = {
-  Popular: "热门",
-  Portfolio: "组合",
-  Research: "研究",
-  Ideas: "想法",
-  "Fast Actions": "快捷操作",
-  Trade: "交易前研究",
-  Education: "教育",
-};
 
 export const TRENDING_SEARCHES = [
   "通信设备里市盈率低于40的股票",
@@ -137,16 +83,6 @@ export const HISTORY_ITEMS: HistoryItem[] = [
   { id: "h2", title: "我的组合相对市场表现如何？", preview: "相对沪深300 +0.39% · 归因已就绪", createdAt: "2026-08-04T11:05:00Z", pinned: false, type: "analysis" },
   { id: "h3", title: "引导我 · 好股票", preview: "已澄清成长目标 · 后续问题", createdAt: "2026-08-03T16:40:00Z", pinned: false, type: "conversation" },
   { id: "h4", title: "每日快照", preview: "持仓上涨 1.78% · 2 个异动", createdAt: "2026-08-03T09:10:00Z", pinned: false, type: "conversation" },
-];
-
-export const RESEARCH_SIMULATION_LABEL =
-  "模拟研究视图 · 非券商账户余额 · 权重与成本为手工录入";
-
-export const SEARCH_STAGES = [
-  "解析筛选条件",
-  "加载 A 股快照",
-  "应用行业与估值过滤",
-  "生成可核查结果",
 ];
 
 export const PORTFOLIO_VALUE = 2969590;
