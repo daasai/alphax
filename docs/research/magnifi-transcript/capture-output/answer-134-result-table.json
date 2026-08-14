@@ -1,0 +1,148 @@
+{
+  "url": "https://magnifi.com/conversations/a3eaa5d7-1a81-4520-8a0a-8863c1af8ca1",
+  "bodyText": "X\nGold ETFs with expense ratios and sources\n\nI searched for gold ETFs and their expense ratios to help you compare cost efficiency across popular options.\n\nThe standout funds include \nGLDM\n (SPDR® Gold MiniShares) with a very low expense ratio of 0.10%, \nIAUM\n (iShares® Gold Trust Micro) at 0.09%, and \nSGOL\n (abrdn Physical Gold Shares ETF) at 0.17%, which offer cost-effective exposure to physical gold. For broader gold mining exposure, \nGDX\n (VanEck Gold Miners ETF) and \nGDXJ\n (VanEck Junior Gold Miners ETF) have higher fees around 0.51% and 0.52%, reflecting their active management and sector focus.\n\nThese expense ratios highlight the tradeoff between pure physical gold ETFs, which tend to have lower fees, and gold mining ETFs, which generally carry higher costs due to operational complexities. [1] [2] [3]\n\nA common next step is to compare these ETFs on\n\nSOURCES\n[1]\nssga.com\n[2]\nishares.com\n[3]\nvaneck.com",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Gold ETFs with expense ratios and sources",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "[1]",
+      "aria": "Open citation 1 preview for ssga.com",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "[2]",
+      "aria": "Open citation 2 preview for ishares.com",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "[3]",
+      "aria": "Open citation 3 preview for vaneck.com",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "role": null,
+      "text": "",
+      "aria": null,
+      "placeholder": "How can I help?",
+      "disabled": false
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "GLDM",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "IAUM",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "SGOL",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "GDX",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "GDXJ",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "[1]",
+      "aria": "Open citation 1 preview for ssga.com",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "[2]",
+      "aria": "Open citation 2 preview for ishares.com",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "[3]",
+      "aria": "Open citation 3 preview for vaneck.com",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "dialogs": [],
+  "headings": []
+}

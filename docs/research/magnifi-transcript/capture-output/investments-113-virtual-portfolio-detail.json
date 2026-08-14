@@ -1,0 +1,148 @@
+{
+  "url": "https://magnifi.com/investments?tab=virtual-portfolios",
+  "bodyText": "X\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\n\nMarket Closed\n\nPrices as of Aug 07 @ 4:00 PM ET\n\nSync now\nCreate New Virtual Portfolio\nPORTFOLIO\n\t\nHOLDINGS\n\t\nMKT VALUE\n\t\nTODAY\n\t\n\n\t\n\n3\n\n\t\n\n$10,021.78\n\n\t\n$21.78\n\t",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Sync now",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Create New Virtual Portfolio",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Save Portfolio name",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Delete Portfolio",
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "role": null,
+      "text": "",
+      "aria": null,
+      "placeholder": "Search for a Virtual Portfolio...",
+      "disabled": false
+    },
+    {
+      "tag": "input",
+      "role": null,
+      "text": "",
+      "aria": "Edit portfolio name",
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "tabpanel",
+      "text": "Market Closed Prices as of Aug 07 @ 4:00 PM ET Sync now Create New Virtual Portfolio PORTFOLIO HOLDINGS MKT VALUE TODAY 3 $10,021.78 $21.78",
+      "aria": null,
+      "placeholder": null,
+      "state": "active"
+    }
+  ],
+  "dialogs": [],
+  "headings": []
+}

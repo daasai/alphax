@@ -1,0 +1,54 @@
+{
+  "url": "https://magnifi.com/conversations/5da1e08f-82e1-4cef-90de-e95aa2c8cb18",
+  "bodyText": "X\nTell me more about whats driving TSLA\nUnderstanding your question\nFinding relevant articles...",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Tell me more about whats driving TSLA",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "role": null,
+      "text": "",
+      "aria": null,
+      "placeholder": "How can I help?",
+      "disabled": false
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "dialogs": [],
+  "headings": []
+}

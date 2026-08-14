@@ -1,0 +1,193 @@
+{
+  "url": "https://magnifi.com/research",
+  "bodyText": "X\nMAGNIFI PREMIUM · RESEARCH\nGo deeper on what you hold. And surface ideas you wouldn't find on your own.\nMoby\nINCLUDED WITH PREMIUM\nThe Dividend Hunter\nSEPARATE SUBSCRIPTION\nETF Income Edge\nSEPARATE SUBSCRIPTION\nZacks Research\nCOMING SOON · +$10/MO ADD-ON\n\nMoby is included with Magnifi Premium. The Dividend Hunter and ETF Income Edge are separate monthly subscriptions through Investors Alley — Magnifi Premium is included when you subscribe to either. Zacks Research from Zacks.com is coming soon as a +$10/mo add-on. Investors Alley · Zacks.com\n\nGet Premium Research\nLatest research\nUpdated This week\nORCL\n|\nMoby\nOracle Corporation\nJNJ\n|\nThe Dividend Hunter\nJohnson & Johnson\nQQQI\n|\nETF Income Edge\nNEOS Nasdaq 100 High Inco...\nAAPL\n|\nMoby\nApple Inc.\nPFE\n|\nThe Dividend Hunter\nPfizer Inc.\nMSFT\n|\nMoby\nMicrosoft Corporation\nORCL\n|\nMoby\nOracle Corporation\nJNJ\n|\nThe Dividend Hunter\nJohnson & Johnson\nQQQI\n|\nETF Income Edge\nNEOS Nasdaq 100 High Inco...\nAAPL\n|\nMoby\nApple Inc.\nPFE\n|\nThe Dividend Hunter\nPfizer Inc.\nMSFT\n|\nMoby\nMicrosoft Corporation\nQUESTIONS PREMIUM RESEARCH ANSWERS\nMoby\n\nWhat's Moby's bull / bear case on ORCL?\n\nThe Dividend Hunter\n\nWhy is JNJ on The Dividend Hunter's list this week?\n\nETF Income Edge\n\nWhat's the covered-call outlook on QQQI?\n\nFull reports included with Premium\n\nStart your Premium membership\n\nAnnual saves vs monthly. Change or cancel anytime.\n\nYEARLY PLAN\nBest Value\n$99/ year\nMONTHLY PLAN\n$14/ month\nUpgrade to Premium\n\nGet everything you love in FREE, plus deeper portfolio insights\n\nPortfolio health check with risk and diversification recommendations\n\nPortfolio scenario & impact analysis\n\nPremium Research\n\nPersonalized News Analysis\n\nCancel anytime\nSecure checkout\nWorks with linked accounts",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "The Dividend Hunter SEPARATE SUBSCRIPTION",
+      "aria": "Learn more about The Dividend Hunter subscription at Investors Alley",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "ETF Income Edge SEPARATE SUBSCRIPTION",
+      "aria": "Learn more about ETF Income Edge subscription at Investors Alley",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Zacks Research COMING SOON · +$10/MO ADD-ON",
+      "aria": "Zacks Research coming soon — learn more at Zacks.com",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Investors Alley",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Zacks.com",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Get Premium Research",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Upgrade to Premium",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "inputs": [],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "NEOS Nasdaq 100 High Inco...",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Owned",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "NEOS Nasdaq 100 High Inco...",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Owned",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "placeholder": null,
+      "state": "closed"
+    }
+  ],
+  "dialogs": [],
+  "headings": [
+    {
+      "tag": "h1",
+      "role": null,
+      "text": "Go deeper on what you hold. And surface ideas you wouldn't find on your own.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Latest research",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Start your Premium membership",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "YEARLY PLAN",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "MONTHLY PLAN",
+      "aria": null,
+      "placeholder": null
+    }
+  ]
+}

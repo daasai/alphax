@@ -1,0 +1,38 @@
+{
+  "name": "@alpha/alphabase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./domain/contracts": "./src/domain/contracts.ts",
+    "./domain/types": "./src/domain/types.ts",
+    "./market": "./src/market/index.ts",
+    "./market/*": "./src/market/*.ts",
+    "./analytics/returns": "./src/analytics/returns.ts",
+    "./analytics/portfolioReplay": "./src/analytics/portfolioReplay.ts",
+    "./company/buildFromMarket": "./src/company/buildFromMarket.ts",
+    "./company/types": "./src/company/types.ts",
+    "./company/data/*": "./src/company/data/*.ts",
+    "./alerts/types": "./src/alerts/types.ts",
+    "./alerts/evaluateConditions": "./src/alerts/evaluateConditions.ts",
+    "./utils/dates": "./src/utils/dates.ts",
+    "./utils/hash": "./src/utils/hash.ts",
+    "./client": "./src/client.ts",
+    "./services/stockSeries": "./src/services/stockSeries.ts",
+    "./mcp": "./src/mcp/server.ts"
+  },
+  "scripts": {
+    "mcp": "tsx src/mcp/server.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "tsx": "^4.20.3",
+    "typescript": "^5",
+    "vitest": "^3.2.4"
+  }
+}

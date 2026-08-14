@@ -1,0 +1,618 @@
+{
+  "title": "Wealth | TIFIN",
+  "url": "https://tifin.com/product/wealth//",
+  "texts": [
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Customize",
+      "aria": "Customize"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Reject All",
+      "aria": "Reject All"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Accept All",
+      "aria": "Accept All"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "",
+      "aria": "Close"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Show more",
+      "aria": "Show more"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Necessary",
+      "aria": "Necessary"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Functional",
+      "aria": "Functional"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Analytics",
+      "aria": "Analytics"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Performance",
+      "aria": "Performance"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Advertisement",
+      "aria": "Advertisement"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Accept All",
+      "aria": "Accept All"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Save My Preferences",
+      "aria": "Save My Preferences"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Reject All",
+      "aria": "Reject All"
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Skip to content",
+      "aria": null
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "",
+      "aria": "Menu Toggle"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Close Products\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tOpen Products",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "AMP",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "AMP",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Give",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "@Work",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Grantd",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Give",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "@Work",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Grantd",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Wealth",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Integrations",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Resources",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Wealth",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Integrations",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Resources",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Sign in",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Get started",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Wealth",
+      "aria": null
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "",
+      "aria": "Menu Toggle"
+    },
+    {
+      "tag": "BUTTON",
+      "role": null,
+      "text": "Close Products\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\tOpen Products",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "AMP",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "AMP",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Give",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "@Work",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Grantd",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Give",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "@Work",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Grantd",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Wealth",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Integrations",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Resources",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Wealth",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Integrations",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Resources",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Sign in",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Get started",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Wealth",
+      "aria": null
+    },
+    {
+      "tag": "H1",
+      "role": null,
+      "text": "An easy way to generate investment proposals.",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Learn more",
+      "aria": null
+    },
+    {
+      "tag": "H2",
+      "role": null,
+      "text": "Hyper-personalized insights at the click of a button.",
+      "aria": null
+    },
+    {
+      "tag": "H2",
+      "role": null,
+      "text": "Key functionality",
+      "aria": null
+    },
+    {
+      "tag": "H3",
+      "role": null,
+      "text": "Client-friendly Questionnaire",
+      "aria": null
+    },
+    {
+      "tag": "H3",
+      "role": null,
+      "text": "Facts-based risk scoring",
+      "aria": null
+    },
+    {
+      "tag": "H3",
+      "role": null,
+      "text": "Conversion engine",
+      "aria": null
+    },
+    {
+      "tag": "H3",
+      "role": null,
+      "text": "Micro-planning Goals",
+      "aria": null
+    },
+    {
+      "tag": "H3",
+      "role": null,
+      "text": "Compliance-friendly",
+      "aria": null
+    },
+    {
+      "tag": "H3",
+      "role": null,
+      "text": "Archival capabilities",
+      "aria": null
+    },
+    {
+      "tag": "H2",
+      "role": null,
+      "text": "Experience Wealth today.​",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Learn more",
+      "aria": null
+    },
+    {
+      "tag": "H2",
+      "role": null,
+      "text": "Questions?",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Linkedin",
+      "aria": "Opens in a new window"
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Instagram",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "",
+      "aria": "Opens in a new window"
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "hello@tifin.com",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "About TIFIN",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "AI Platforms",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Portfolio Companies",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Leadership",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Board of Directors",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Careers",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "News",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Resources",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Media Relations",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Investor Relations",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Terms & Conditions",
+      "aria": "Opens in a new window"
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Privacy Policy",
+      "aria": "Opens in a new window"
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "Cookie Policy",
+      "aria": "Opens in a new window"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "url": "https://magnifi.com/trade/cashflow",
+  "title": "Magnifi - Invest with intelligence",
+  "viewport": {
+    "w": 1512,
+    "h": 950
+  },
+  "bodyText": "X\nTradelist\nPending\nTransaction History\nCash & Transfers\nClosed\n· Opens in 37h 24m\nNEW TRADE\n\nSet up your Magnifi account\n\nOpen a brokerage account to add funds and start trading.\n\nGET STARTED\nRecent Activity\n\nNo transfer history yet. Your transactions will appear here once submitted.\n\nNeed help? support@magnifi.com\n\nBrokerage services provided by Apex Clearing Corporation, member FINRA/SIPC\n\nSupport\n\nSecurities protected up to $500,000 (incl. $250K cash) by SIPC. Cleared through Apex Clearing Corporation, member FINRA/SIPC. support@magnifi.com",
+  "headings": [
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Recent Activity",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    }
+  ],
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Closed · Opens in 37h 24m",
+      "aria": "Market status and session times",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "NEW TRADE",
+      "aria": "New trade",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "GET STARTED",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "disabled": false
+    }
+  ],
+  "links": [
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Tradelist",
+      "aria": null,
+      "href": "/trade/tradelist",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Pending",
+      "aria": null,
+      "href": "/trade/pending",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Transaction History",
+      "aria": null,
+      "href": "/trade/activity",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Cash & Transfers",
+      "aria": null,
+      "href": "/trade/cashflow",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "support@magnifi.com",
+      "aria": null,
+      "href": "mailto:support@magnifi.com",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Support",
+      "aria": null,
+      "href": "mailto:support@magnifi.com",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "support@magnifi.com",
+      "aria": null,
+      "href": "mailto:support@magnifi.com",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Closed · Opens in 37h 24m",
+      "aria": "Market status and session times",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "inputs": [],
+  "dialogs": [],
+  "tables": [],
+  "tokens": {
+    "body": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "sidebar": {
+      "fontFamily": "magnifi-icons-regular, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "primaryButton": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "6px",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "none",
+      "padding": "0px"
+    }
+  }
+}

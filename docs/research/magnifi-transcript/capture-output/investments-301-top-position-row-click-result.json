@@ -1,0 +1,339 @@
+{
+  "url": "https://magnifi.com/investments",
+  "bodyText": "Upgrade to Premium?\nNew Conversation\nHome\nNotifications\nInvestments\nResearch\nSearch\nTrade\nHistory\nHow is my portfolio performing compared with the market, and what is driving the difference?\nTSLA\nGold ETFs with expense ratios and sources\nCreate New Virtual Portfolio\nTell me more about whats driving TSLA\nTell me more about whats driving TSLA\nGood Stocks\nShow me companies built to compound value steadily over many years\nTSLA\nTSLA\nCreate New Virtual Portfolio\nAMZN\nNVDA\nGood Stocks\nHow is my portfolio performing compared with the market, and what is driving the difference?\nShow me Gold ETFs with expense ratios and sources\nShow me Gold ETFs\nStocks benefiting from AI Boom\nBABA\nDaily Snapshot\nWhat is Magnifi Premium?\nTSLA\nManually add investments\nManually add investments\n低市盈率高现金流的公司\nHow would I be impacted if rates rose 50bps?\nManually add investments\nYou have reached the end of your chat history.\nX\nxarles ma\n•\n(+2.22%)\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\n\nTOTAL VALUE\n\nCLOSED\n\n$2,133.88\n\nLAST SESSION\n\n$47.42\n\nTOTAL RETURN\n\n+2.22%\n\nBUYING POWER\n$0.00\n·\n10 holdings\n·\n1 account\n·\nPrices as of Aug 07 @ 4:00 PM ET\n|\nSync\nAll Accounts\nAdd Investments\nAccounts\nHoldings\nTop Positions\n\nCONCENTRATION\n\nTOP POSITION\n\n15.40%\n\nTOP 3\n\n43.30%\n\nTOP 10\n\n100.00%\n\nHOW THEY STACK UP\n\n#1\nTSLA\n15.40%\n#2\nAAPL\n14.68%\n#3\nIVY\n13.22%\n#4\nAMZN\n12.86%\n#5\nNVDA\n10.50%\n#6\nPLTR\n8.06%\n#7\nSKEW\n6.56%\n#8\nSKHY\n6.46%\n#9\nSPCX\n6.24%\n#10\nBABA\n6.02%\n\nTSLA\n\n$328.58\n\n#1\n\nAAPL\n\n$313.33\n\n#2\nI\n\nIVY\n\n$282.13\n\n#3\n\nAMZN\n\n$274.48\n\n#4\n\nNVDA\n\n$223.96\n\n#5\n\nPLTR\n\n$172.01\n\n#6\nS\n\nSKEW\n\n$139.96\n\n#7\nS\n\nSKHY\n\n$137.91\n\n#8\n\nSPCX\n\n$133.11\n\n#9\n\nBABA\n\n$128.41\n\n#10\nTesla, Inc.\n\nTSLA\n\nYour #1 holding · 15.40% of portfolio · +32758.0% since purchase\n\n$328.58\n\nOwnership\nOverview\nPerformance\nWHERE YOU HOLD IT\n\nMyLover - 0101\n\n···· 0101\n\n$328.58\n\nEXPOSURE\n\nOf your portfolio\n\n15.40%\n\nOf this position\n\n15.40% direct (shares) · 0.00% indirect (through funds)\n\nDirect 15.40%\nIndirect 0.00%",
+  "buttons": [
+    {
+      "tag": "button",
+      "text": "Upgrade to Premium?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "How is my portfolio performing compared with the market, and what is driving the difference?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Gold ETFs with expense ratios and sources",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Create New Virtual Portfolio",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Tell me more about whats driving TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Tell me more about whats driving TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Good Stocks",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Show me companies built to compound value steadily over many years",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Create New Virtual Portfolio",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "AMZN",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "NVDA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Good Stocks",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "How is my portfolio performing compared with the market, and what is driving the difference?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Show me Gold ETFs with expense ratios and sources",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Show me Gold ETFs",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Stocks benefiting from AI Boom",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "BABA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Daily Snapshot",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "What is Magnifi Premium?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Manually add investments",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Manually add investments",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "低市盈率高现金流的公司",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "How would I be impacted if rates rose 50bps?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Manually add investments",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "X xarles ma • (+2.22%)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Sync",
+      "aria": "Sync portfolio data",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "All Accounts",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Add Investments",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Accounts",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Holdings",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Top Positions",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA $328.58 #1",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "AAPL $313.33 #2",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "I IVY $282.13 #3",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "AMZN $274.48 #4",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "NVDA $223.96 #5",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "PLTR $172.01 #6",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "S SKEW $139.96 #7",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "S SKHY $137.91 #8",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "SPCX $133.11 #9",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "BABA $128.41 #10",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for TSLA",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Ownership",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Overview",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Performance",
+      "aria": null,
+      "placeholder": null
+    }
+  ],
+  "headings": [
+    {
+      "tag": "h2",
+      "text": "Tesla, Inc.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "text": "WHERE YOU HOLD IT",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "text": "EXPOSURE",
+      "aria": null,
+      "placeholder": null
+    }
+  ],
+  "tables": []
+}

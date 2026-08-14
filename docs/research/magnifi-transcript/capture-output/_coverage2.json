@@ -1,0 +1,254 @@
+[
+  {
+    "name": "company-101-tsla-tab-01-the-bottom-line",
+    "module": "company",
+    "label": "tsla-tab-01-the-bottom-line",
+    "url": "https://magnifi.com/conversations/5da1e08f-82e1-4cef-90de-e95aa2c8cb18",
+    "ok": true
+  },
+  {
+    "name": "company-102-tsla-pager-baseline",
+    "module": "company",
+    "label": "tsla-pager-baseline",
+    "url": "https://magnifi.com/conversations/5da1e08f-82e1-4cef-90de-e95aa2c8cb18",
+    "ok": true
+  },
+  {
+    "name": "company-103-vale-not-owned-bottom-line",
+    "module": "company",
+    "label": "vale-not-owned-bottom-line",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "company-104-vale-tab-performance",
+    "module": "company",
+    "label": "vale-tab-performance",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "company-105-vale-tab-health",
+    "module": "company",
+    "label": "vale-tab-health",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "investments-106-holdings-heatmap",
+    "module": "investments",
+    "label": "holdings-heatmap",
+    "url": "https://magnifi.com/investments",
+    "ok": true
+  },
+  {
+    "name": "investments-107-holdings-table",
+    "module": "investments",
+    "label": "holdings-table",
+    "url": "https://magnifi.com/investments",
+    "ok": true
+  },
+  {
+    "name": "investments-108-watchlist-heatmap",
+    "module": "investments",
+    "label": "watchlist-heatmap",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "investments-109-watchlist-table",
+    "module": "investments",
+    "label": "watchlist-table",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "investments-110-watchlist-add-ticker-modal",
+    "module": "investments",
+    "label": "watchlist-add-ticker-modal",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "investments-111-virtual-portfolios-list",
+    "module": "investments",
+    "label": "virtual-portfolios-list",
+    "url": "https://magnifi.com/investments?tab=virtual-portfolios",
+    "ok": true
+  },
+  {
+    "name": "investments-112-virtual-portfolio-create-step1",
+    "module": "investments",
+    "label": "virtual-portfolio-create-step1",
+    "url": "https://magnifi.com/conversations/47a20865-8745-4609-bd26-eb29d8c520be",
+    "ok": true
+  },
+  {
+    "name": "investments-113-virtual-portfolio-detail",
+    "module": "investments",
+    "label": "virtual-portfolio-detail",
+    "url": "https://magnifi.com/investments?tab=virtual-portfolios",
+    "ok": true
+  },
+  {
+    "name": "investments-114-add-investments-modal",
+    "module": "investments",
+    "label": "add-investments-modal",
+    "url": "https://magnifi.com/investments",
+    "ok": true
+  },
+  {
+    "name": "investments-115-add-investments-manually",
+    "module": "investments",
+    "label": "add-investments-manually",
+    "url": "https://magnifi.com/investments",
+    "ok": true
+  },
+  {
+    "name": "notifications-116-settings-baseline",
+    "module": "notifications",
+    "label": "settings-baseline",
+    "url": "https://magnifi.com/notifications/settings",
+    "ok": true
+  },
+  {
+    "name": "notifications-117-settings-market-events",
+    "module": "notifications",
+    "label": "settings-market-events",
+    "url": "https://magnifi.com/notifications/settings",
+    "ok": true
+  },
+  {
+    "name": "notifications-118-settings-portfolio-analysis",
+    "module": "notifications",
+    "label": "settings-portfolio-analysis",
+    "url": "https://magnifi.com/notifications/settings",
+    "ok": true
+  },
+  {
+    "name": "notifications-119-settings-portfolio-health",
+    "module": "notifications",
+    "label": "settings-portfolio-health",
+    "url": "https://magnifi.com/notifications/settings",
+    "ok": true
+  },
+  {
+    "name": "notifications-120-settings-research",
+    "module": "notifications",
+    "label": "settings-research",
+    "url": "https://magnifi.com/notifications/settings",
+    "ok": true
+  },
+  {
+    "name": "notifications-121-settings-execution",
+    "module": "notifications",
+    "label": "settings-execution",
+    "url": "https://magnifi.com/notifications/settings",
+    "ok": true
+  },
+  {
+    "name": "notifications-122-settings-corporate-events",
+    "module": "notifications",
+    "label": "settings-corporate-events",
+    "url": "https://magnifi.com/notifications/settings",
+    "ok": true
+  },
+  {
+    "name": "notifications-123-settings-daily-alerts",
+    "module": "notifications",
+    "label": "settings-daily-alerts",
+    "url": "https://magnifi.com/notifications/settings",
+    "ok": true
+  },
+  {
+    "name": "trade-124-new-trade-gate",
+    "module": "trade",
+    "label": "new-trade-gate",
+    "url": "https://magnifi.com/trade/tradelist",
+    "ok": true
+  },
+  {
+    "name": "trade-125-connect-account-step1",
+    "module": "trade",
+    "label": "connect-account-step1",
+    "url": "https://magnifi.com/trade/tradelist",
+    "ok": true
+  },
+  {
+    "name": "history-126-row-overflow-menu",
+    "module": "history",
+    "label": "row-overflow-menu",
+    "url": "https://magnifi.com/history",
+    "ok": true
+  },
+  {
+    "name": "history-127-sort-options-open",
+    "module": "history",
+    "label": "sort-options-open",
+    "url": "https://magnifi.com/history",
+    "ok": true
+  },
+  {
+    "name": "research-128-locked-question-paywall",
+    "module": "research",
+    "label": "locked-question-paywall",
+    "url": "https://magnifi.com/research",
+    "ok": true
+  },
+  {
+    "name": "research-129-latest-research-card-open",
+    "module": "research",
+    "label": "latest-research-card-open",
+    "url": "https://magnifi.com/research",
+    "ok": true
+  },
+  {
+    "name": "shell-130-premium-explainer-modal",
+    "module": "shell",
+    "label": "premium-explainer-modal",
+    "url": "https://magnifi.com/upgrade-premium?source=dashboard_greeting",
+    "ok": true
+  },
+  {
+    "name": "answer-131-composer-filled",
+    "module": "answer",
+    "label": "composer-filled",
+    "url": "https://magnifi.com/dashboard",
+    "ok": true
+  },
+  {
+    "name": "answer-132-streaming-early",
+    "module": "answer",
+    "label": "streaming-early",
+    "url": "https://magnifi.com/conversations/a3eaa5d7-1a81-4520-8a0a-8863c1af8ca1",
+    "ok": true
+  },
+  {
+    "name": "answer-133-streaming-mid",
+    "module": "answer",
+    "label": "streaming-mid",
+    "url": "https://magnifi.com/conversations/a3eaa5d7-1a81-4520-8a0a-8863c1af8ca1",
+    "ok": true
+  },
+  {
+    "name": "answer-134-result-table",
+    "module": "answer",
+    "label": "result-table",
+    "url": "https://magnifi.com/conversations/a3eaa5d7-1a81-4520-8a0a-8863c1af8ca1",
+    "ok": true
+  },
+  {
+    "name": "answer-135-result-view",
+    "module": "answer",
+    "label": "result-view",
+    "url": "https://magnifi.com/conversations/a3eaa5d7-1a81-4520-8a0a-8863c1af8ca1",
+    "ok": true
+  },
+  {
+    "name": "answer-136-result-sources",
+    "module": "answer",
+    "label": "result-sources",
+    "url": "https://magnifi.com/conversations/a3eaa5d7-1a81-4520-8a0a-8863c1af8ca1",
+    "ok": true
+  }
+]

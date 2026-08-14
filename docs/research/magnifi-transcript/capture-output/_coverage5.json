@@ -1,0 +1,26 @@
+[
+  {
+    "name": "history-501-sort-dropdown-open",
+    "module": "history",
+    "label": "sort-dropdown-open",
+    "url": "https://magnifi.com/history"
+  },
+  {
+    "name": "answer-502-gold-etfs-settled",
+    "module": "answer",
+    "label": "gold-etfs-settled",
+    "url": "https://magnifi.com/conversations/8fd50c2d-37c5-43c7-8087-b1587e9f6e6e"
+  },
+  {
+    "name": "answer-503-gold-etfs-final",
+    "module": "answer",
+    "label": "gold-etfs-final",
+    "url": "https://magnifi.com/conversations/8fd50c2d-37c5-43c7-8087-b1587e9f6e6e"
+  },
+  {
+    "name": "answer-504-gold-etfs-bottom-followups",
+    "module": "answer",
+    "label": "gold-etfs-bottom-followups",
+    "url": "https://magnifi.com/conversations/8fd50c2d-37c5-43c7-8087-b1587e9f6e6e"
+  }
+]

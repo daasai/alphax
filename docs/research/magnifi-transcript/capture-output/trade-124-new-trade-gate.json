@@ -1,0 +1,199 @@
+{
+  "url": "https://magnifi.com/trade/tradelist",
+  "bodyText": "X\nTradelist\nPending\nTransaction History\nCash & Transfers\nClosed\n· Opens in 37h 19m\nNEW TRADE\nConnect an account to start trading\n\nOn-platform trading supported with E*TRADE and Magnifi Brokerages.\n\nConnect an Account\nCreate New Brokerage Account\nNew Trade\nSEARCH FOR A SECURITY\nYOUR HOLDINGS\nTSLA\nTesla, Inc.\n1 shares\nAAPL\nApple Inc.\n1 shares\nIV\nIVY\n1 shares\nAMZN\nAmazon.com, Inc.\n1 shares\nNVDA\nNVIDIA Corporation\n1 shares\nPLTR\nPalantir Technologies Inc. Class A\n1 shares\nSK\nSKEW\n1 shares\nSK\nSKHY\nSK hynix Inc. Sponsored ADR\n1 shares\nSPCX\nSpace Exploration Technologies Corp. Class A\n1 shares\nBABA\nAlibaba Group Holding Limited Sponsored ADR\n1 shares",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Closed · Opens in 37h 19m",
+      "aria": "Market status and session times",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "NEW TRADE",
+      "aria": "New trade",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Connect an Account",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Create New Brokerage Account",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Close",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "TSLA Tesla, Inc. 1 shares",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "AAPL Apple Inc. 1 shares",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "IV IVY 1 shares",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "AMZN Amazon.com, Inc. 1 shares",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "NVDA NVIDIA Corporation 1 shares",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "PLTR Palantir Technologies Inc. Class A 1 shares",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "SK SKEW 1 shares",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "SK SKHY SK hynix Inc. Sponsored ADR 1 shares",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "SPCX Space Exploration Technologies Corp. Class A 1 shares",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "BABA Alibaba Group Holding Limited Sponsored ADR 1 shares",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "role": null,
+      "text": "",
+      "aria": null,
+      "placeholder": "Symbol or name (e.g. SPY, Apple)",
+      "disabled": false
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Closed · Opens in 37h 19m",
+      "aria": "Market status and session times",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "dialogs": [
+    {
+      "tag": "div",
+      "role": "dialog",
+      "text": "New Trade SEARCH FOR A SECURITY YOUR HOLDINGS TSLA Tesla, Inc. 1 shares AAPL Apple Inc. 1 shares IV IVY 1 shares AMZN Amazon.com, Inc. 1 shares NVDA NVIDIA Corporation 1 shares PLTR Palantir Technolog",
+      "aria": "New Trade",
+      "placeholder": null
+    }
+  ],
+  "headings": [
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Connect an account to start trading",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "New Trade",
+      "aria": null,
+      "placeholder": null
+    }
+  ]
+}

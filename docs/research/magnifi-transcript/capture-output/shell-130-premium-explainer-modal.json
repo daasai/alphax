@@ -1,0 +1,428 @@
+{
+  "url": "https://magnifi.com/upgrade-premium?source=dashboard_greeting",
+  "bodyText": "X\nMAGNIFI PREMIUM\n$99/yr· save vs monthly\nUnlock a new level of personalized investment intelligence.\n\nPremium isn't just smarter answers — it's scenario testing, Moby research, and proactive guidance working together across the accounts you've already linked.\n\nCancel anytime\nSecure checkout\nWorks with linked accounts\nContinue with Premium — $99/yr\nor $14/mo\n·\nCommon questions\n1\nPreview a Premium answer\n2\nReview Premium FAQs\n3\nChoose your plan\nSee Premium in action\n\nPick an example — we'll show a real Premium-style answer, including news headlines turned into holdings impact.\n\nPORTFOLIO NEWS\n\nWhat does this mean for me?\n\nSee how headlines connect to your holdings\n\nSTRESS TEST\n\nWhat happens if tech drops 20%?\n\nModel how a sector shock affects your book\n\nSCENARIO ANALYSIS\n\nHow would I be impacted if rates rose 50bps?\n\nStress-test your portfolio before markets move\n\nSHOULD I BUY?\n\nShould I buy TSLA?\n\nPersonalized guidance on any position\n\nPREMIUM RESEARCH\n\nWhat does Moby think about TSLA?\n\nMoby's research view on a stock you hold\n\nPremium Preview\nLive sample\n\nSelect an example to start\n\nYour question appears first, then Magnifi Premium responds — just like in chat.\n\nCommon questions\n\nEverything you need to know before upgrading.\n\nCan I cancel anytime?\nWhat is included in Premium?\nDo I need linked accounts?\nHow does billing work?\nCan I switch between monthly and annual?\nIs my financial data secure?\nStart your Premium membership\n\nAnnual saves vs monthly. Change or cancel anytime.\n\nYEARLY PLAN\nBest Value\n$99/ year\nMONTHLY PLAN\n$14/ month\nUpgrade to Premium\n\nGet everything you love in FREE, plus deeper portfolio insights\n\nPortfolio health check with risk and diversification recommendations\n\nPortfolio scenario & impact analysis\n\nPremium Research\n\nPersonalized News Analysis\n\nCancel anytime\nSecure checkout\nWorks with linked accounts",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Continue with Premium — $99/yr",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "or $14/mo",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Common questions",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "1 Preview a Premium answer",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "2 Review Premium FAQs",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "3 Choose your plan",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "PORTFOLIO NEWS What does this mean for me? See how headlines connect to your holdings",
+      "aria": "Portfolio News: What does this mean for me?",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "STRESS TEST What happens if tech drops 20%? Model how a sector shock affects your book",
+      "aria": "Stress Test: What happens if tech drops 20%?",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "SCENARIO ANALYSIS How would I be impacted if rates rose 50bps? Stress-test your portfolio before markets move",
+      "aria": "Scenario Analysis: How would I be impacted if rates rose 50bps?",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "SHOULD I BUY? Should I buy TSLA? Personalized guidance on any position",
+      "aria": "Should I Buy?: Should I buy TSLA?",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "PREMIUM RESEARCH What does Moby think about TSLA? Moby's research view on a stock you hold",
+      "aria": "Premium Research: What does Moby think about TSLA?",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Can I cancel anytime?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "What is included in Premium?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Do I need linked accounts?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "How does billing work?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Can I switch between monthly and annual?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Is my financial data secure?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Upgrade to Premium",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "inputs": [],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Can I cancel anytime?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Can I cancel anytime?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Can I cancel anytime?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "What is included in Premium?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "What is included in Premium?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "What is included in Premium?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Do I need linked accounts?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Do I need linked accounts?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Do I need linked accounts?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "How does billing work?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "How does billing work?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "How does billing work?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Can I switch between monthly and annual?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Can I switch between monthly and annual?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Can I switch between monthly and annual?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Is my financial data secure?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Is my financial data secure?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Is my financial data secure?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "dialogs": [],
+  "headings": [
+    {
+      "tag": "h1",
+      "role": null,
+      "text": "Unlock a new level of personalized investment intelligence.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "See Premium in action",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Common questions",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Can I cancel anytime?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "What is included in Premium?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Do I need linked accounts?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "How does billing work?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Can I switch between monthly and annual?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Is my financial data secure?",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Start your Premium membership",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "YEARLY PLAN",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "MONTHLY PLAN",
+      "aria": null,
+      "placeholder": null
+    }
+  ]
+}

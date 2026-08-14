@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha P0 四项技术方案调研 · AI Agent 架构师视角</title>
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#f7f8fa; --bg3:#eef1f5;
+    --txt:#1b2733; --txt2:#5b6776; --txt3:#8a95a3;
+    --line:#e3e8ef; --line2:#d3dae3;
+    --blue:#185fa5; --teal:#0f6e56; --purple:#534ab7;
+    --coral:#993c1d; --amber:#854f0b; --green:#3b6d11; --red:#a32d2d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg2); color:var(--txt); line-height:1.7; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1120px; margin:0 auto; padding:48px 28px 80px;}
+  header{border-bottom:2px solid var(--line2); padding-bottom:24px; margin-bottom:36px;}
+  h1{font-size:28px; font-weight:600; letter-spacing:-0.3px;}
+  .sub{color:var(--txt2); font-size:15px; margin-top:10px;}
+  .meta{color:var(--txt3); font-size:13px; margin-top:14px;}
+  h2{font-size:21px; font-weight:600; margin:48px 0 18px; padding-left:12px; border-left:4px solid var(--blue);}
+  h3{font-size:16px; font-weight:600; margin:26px 0 10px; color:var(--txt);}
+  h4{font-size:14px; font-weight:600; margin:16px 0 8px; color:var(--txt2);}
+  p{margin:12px 0; color:var(--txt);}
+  .lead{font-size:15px; color:var(--txt2);}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin:18px 0;}
+  .grid{display:grid; gap:16px;}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:820px){.g2,.g3{grid-template-columns:1fr;}}
+  table{width:100%; border-collapse:collapse; margin:18px 0; background:var(--bg); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:13.5px;}
+  th,td{padding:11px 13px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:var(--bg3); font-weight:600; color:var(--txt); font-size:12.5px;}
+  tr:last-child td{border-bottom:none;}
+  ul{margin:12px 0 12px 22px;} li{margin:6px 0;}
+  .pill{display:inline-block; font-size:11px; padding:2px 8px; border-radius:99px; background:var(--bg3); color:var(--txt2); margin-right:6px; font-weight:500;}
+  .pill.blue{background:#e6f1fb; color:var(--blue);}
+  .pill.teal{background:#E1F5EE; color:var(--teal);}
+  .pill.amber{background:#faeed9; color:var(--amber);}
+  .pill.purple{background:#eeedfe; color:var(--purple);}
+  .pill.green{background:#eaf3de; color:var(--green);}
+  .pill.red{background:#fdecea; color:var(--red);}
+  .seg{display:inline-block; font-size:11px; padding:2px 9px; border-radius:99px; font-weight:600;}
+  .seg-b2b{background:#e6f1fb; color:var(--blue);}
+  .seg-c{background:#eaf3de; color:var(--green);}
+  .proj{border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:10px 0; background:var(--bg2);}
+  .proj .name{font-weight:600; font-size:14px;}
+  .proj .stat{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:var(--txt3); margin-top:3px;}
+  .proj .desc{font-size:13.5px; color:var(--txt2); margin-top:6px;}
+  .uirow{display:flex; gap:14px; align-items:flex-start; margin:12px 0;}
+  .uitag{font-size:11px; font-weight:600; padding:3px 10px; border-radius:6px; white-space:nowrap; background:var(--bg3); color:var(--txt2); min-width:96px; text-align:center;}
+  .uitag.req{background:#eeedfe; color:var(--purple);}
+  .uitag.sota{background:#e6f1fb; color:var(--blue);}
+  .uitag.pick{background:#E1F5EE; color:var(--teal);}
+  .uitag.risk{background:#fdecea; color:var(--red);}
+  .verdict{border:1px solid var(--line2); border-radius:14px; padding:22px 24px; background:linear-gradient(0deg,#fbfcfe,#fff);}
+  .note{background:#fff8ec; border:1px solid #f3e0bd; border-radius:10px; padding:14px 18px; font-size:13.5px; color:#7a5a14; margin:18px 0;}
+  .warn{background:#fdecea; border:1px solid #f3c4bf; color:#8a2b1d;}
+  .good{background:#eaf6f0; border:1px solid #bfe3cf; color:#155a3c;}
+  .foot{margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--txt3); font-size:12.5px;}
+  .src{font-size:12px; color:var(--txt3); margin-top:8px;}
+  a{color:var(--blue); text-decoration:none;} a:hover{text-decoration:underline;}
+  .chip{font-weight:600; color:var(--teal);}
+  .kbd{background:var(--bg3); border-radius:6px; padding:1px 7px; font-size:12px; color:var(--txt2);}
+  .prio{display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px;}
+  .p0{background:#fdecea; color:var(--red);}
+  .flow{background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:14px 18px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; line-height:1.9; white-space:pre; overflow-x:auto; color:var(--txt);}
+  .stack-badge{display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:5px; margin-right:4px; font-weight:600;}
+  .b-oss{background:#eaf3de; color:var(--green);}
+  .b-api{background:#e6f1fb; color:var(--blue);}
+  .b-build{background:#faeed9; color:var(--amber);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Alpha P0 四项技术方案调研</h1>
+  <div class="sub">AI Agent 架构师视角：针对《Alpha 可借鉴的产品实现方案》第三节 P0 四项，给出可落地的开源与工业级技术选型。</div>
+  <div class="meta">整理日期：2026-08-06 ｜ 方法：仅采用官方文档、官方博客、GitHub 仓库实时数据（stars/license/最近更新已于 2026-08-06 通过 GitHub API 核实）｜ 本报告不构成投资建议</div>
+</header>
+
+<div class="card">
+  <h3 style="margin-top:0;">结论先行：P0 四项 → 推荐技术栈一览</h3>
+  <table>
+    <thead><tr><th>P0 项</th><th>核心诉求</th><th>推荐主方案</th><th>定位</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>① 证据与来源抽屉</b><br><span style="color:var(--txt3);font-size:12px;">EvidenceAssessment</span></td>
+        <td>两次点击到原文，字符级不可伪造的引用</td>
+        <td><span class="stack-badge b-api">API</span> Anthropic Claude Citations API<br><span class="stack-badge b-oss">OSS</span> RAGFlow（自建/成本敏感场景）</td>
+        <td>买（首选）+ 自建兜底</td>
+      </tr>
+      <tr>
+        <td><b>② 双速路由</b><br><span style="color:var(--txt3);font-size:12px;">快速核查/深度研究/持续监控</span></td>
+        <td>按信号分流，避免所有问题都进计划表单</td>
+        <td><span class="stack-badge b-build">自建</span> LangGraph 状态机 + 信号分类器（参考 vLLM Semantic Router 架构）</td>
+        <td>自建为主，架构参照 OSS</td>
+      </tr>
+      <tr>
+        <td><b>③ 首页判断变化 Hero</b><br><span style="color:var(--txt3);font-size:12px;">今日判断变化摘要卡</span></td>
+        <td>候选生成→打分→选 Top-1，一屏说清变化</td>
+        <td><span class="stack-badge b-build">自建</span> 六段式候选管道（Source→Hydrator→Filter→Scorer→Selector→SideEffect）</td>
+        <td>架构参照 OSS，业务逻辑自建</td>
+      </tr>
+      <tr>
+        <td><b>④ 审计轨迹</b><br><span style="color:var(--txt3);font-size:12px;">JudgmentVersion / PremiseVersion</span></td>
+        <td>版本可回溯到具体时点，历史不与当前混写</td>
+        <td><span class="stack-badge b-build">自建</span> Postgres 双时态建模（event sourcing）+ <span class="stack-badge b-oss">OSS</span> Langfuse 记录生成时证据快照</td>
+        <td>自建为主 + OSS 观测层</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:13.5px;color:var(--txt2);">四项中，①③④ 存在依赖关系：③ 的候选来源依赖 ② 的"持续监控"路由产出的 <span class="kbd">ReviewTrigger</span>；④ 的审计轨迹是 ①②③ 的底层基础设施，建议<b>优先搭好 ④，再并行推进 ①②③</b>（见第七节实现顺序）。</p>
+</div>
+
+<h2>一、证据与来源抽屉 —— 把"引用"做成 API 保证而不是提示词工程</h2>
+
+<div class="uirow"><span class="uitag req">需求</span><div>PRD §5.2 要求每个组件的重大结论"两次点击到原文、数据时间、口径和计算"；原型体验差距报告已把这一项列为 P0 硬性验收项，不允许文字占位。</div></div>
+
+<h3>业界最新进展</h3>
+<div class="proj">
+  <div class="name">Anthropic Claude Citations API <span class="pill blue">官方 API · GA</span></div>
+  <div class="stat">GA on Anthropic API & Google Cloud Vertex AI · 支持 PDF / 纯文本 / 自定义分块文档</div>
+  <div class="desc">2024 年末发布、2026 年 GA。把文档以 <span class="kbd">document</span> content block 传入，设置 <span class="kbd">citations.enabled=true</span>，模型返回的每个声明都自动挂载 <span class="kbd">document_index</span>、<span class="kbd">start_char_index</span>/<span class="kbd">end_char_index</span>（或 PDF 的 <span class="kbd">page_location</span>）。三个关键工程价值：① 引用位置由 API 系统计算，不是模型输出字符串，<b>不存在模型编造引用位置的可能</b>；② <span class="kbd">cited_text</span> 不计入输出 token 计费；③ 官方基准显示比提示词工程方案召回率提升约 15%。</div>
+  <div class="src">来源：<a href="https://platform.claude.com/docs/en/build-with-claude/citations">Claude Citations 文档</a>、<a href="https://claude.com/blog/introducing-citations-api">Anthropic 官方博客</a></div>
+</div>
+<div class="proj">
+  <div class="name">infiniflow/ragflow <span class="pill green">开源 · Apache-2.0</span></div>
+  <div class="stat">★86,939 · Apache-2.0 · 最近更新 2026-08-06（活跃维护）</div>
+  <div class="desc">面向复杂文档（财报、研报、扫描件、表格）的 RAG 引擎，内置 DeepDoc 版式解析器，能把引用精确定位回<b>原文档的版式坐标</b>；同时内置 GraphRAG、RAPTOR 递归摘要和 Agentic RAG（<span class="kbd">DeepResearcher</span> 模式支持查询分解与深度研究）。可作为不依赖单一模型厂商、自建财报/研报解析管线时的证据层底座。</div>
+  <div class="src">来源：<a href="https://github.com/infiniflow/ragflow">GitHub</a></div>
+</div>
+<div class="proj">
+  <div class="name">onyx-dot-app/onyx（原 Danswer） <span class="pill amber">开源 · 许可证需核实</span></div>
+  <div class="stat">★31,448 · GitHub 未识别单一 SPDX（社区版 + 企业版条款并存，需法务核实）· 活跃维护</div>
+  <div class="desc">自托管企业搜索/聊天平台，40+ 连接器、权限继承传播，适合"资料库"层需要按数据授权范围控制可见性的场景，但对 Alpha P0 阶段偏重（企业级权限体系不是当前优先级）。</div>
+</div>
+
+<h3>Alpha 推荐方案</h3>
+<div class="card">
+  <ul>
+    <li><span class="pill blue">首选</span> 用 <b>Claude Citations API</b> 作为生成层的引用保证：把检索到的证据切片作为 <span class="kbd">document</span> 传入，直接获得字符级、不可伪造的引用坐标，前端据此做"点击高亮跳转原文"。这是 EvidenceAssessment 中 <span class="kbd">来源快照</span> 字段落地最快的路径。</li>
+    <li><span class="pill teal">自建证据快照层</span> 无论用哪个模型层，Alpha 都需要自己的"证据快照存储"（文档哈希 + 版本 + 采集时间 + 访问权限），Citations API 只解决"生成时怎么引用"，不解决"证据本身的版本化存储"——后者需要接到第四节的审计轨迹方案上。</li>
+    <li><span class="pill amber">自建/成本敏感兜底</span> 若需要自托管（数据不出境、成本可控），用 <b>RAGFlow</b> 的 DeepDoc 解析 + 内置可追溯引用作为二级方案，牺牲部分"引用不可伪造"的 API 级保证，换取可控成本和本地化部署。</li>
+    <li><span class="pill red">合规提示</span> Claude API 主要通过 Anthropic 官方或 Google Vertex 提供，中国大陆直连需评估合规网关/代理；若产品需完全境内合规，需要用 RAGFlow/自建方案 + 国内模型（智谱 GLM、Kimi、通义千问均已提供带 <span class="kbd">url_citation</span> 标注的联网搜索工具，可作为引用能力的替代实现，但字符级不可伪造保证不如 Citations API 严格）。</li>
+  </ul>
+</div>
+
+<h2>二、双速路由 —— 用信号驱动的分类器替代"一刀切进计划表单"</h2>
+
+<div class="uirow"><span class="uitag req">需求</span><div>PRD §3.4 路由判定表要求：普通事实/计算/组合查询走快速核查原地返回组件；只有对象歧义、来源权限、时间范围或结论风险显著改变结果时，才阻止开始并要求确认。</div></div>
+
+<h3>业界最新进展</h3>
+<div class="proj">
+  <div class="name">vllm-project/semantic-router <span class="pill green">开源 · Apache-2.0</span></div>
+  <div class="stat">★5,119 · Apache-2.0 · 最近更新 2026-08-06（持续活跃，v0.3 已发布）</div>
+  <div class="desc">Red Hat / vLLM 项目推出的"信号驱动"路由框架：从每个请求中提取 <b>16 个信号族</b>（复杂度、意图、安全、PII、领域等），通过可配置的 YAML 决策链路由到不同模型/路径，支持 LoRA 分类器节省显存，并已验证"是否需要推理链"的 fast-path / reasoning-path 二分（在 MMLU-Pro 上 +10.2% 准确率、-47.1% 延迟、-48.5% token 用量）。这与 Alpha"快速核查 vs 深度研究"的分流诉求在结构上高度一致——<b>本质是同一个"要不要走重路径"的路由问题</b>。</div>
+  <div class="src">来源：<a href="https://vllm-semantic-router.com/">vLLM Semantic Router 官网</a>、<a href="https://github.com/vllm-project/semantic-router">GitHub</a></div>
+</div>
+<div class="proj">
+  <div class="name">lm-sys/RouteLLM <span class="pill red">开源 · 已停止维护</span></div>
+  <div class="stat">★5,308 · Apache-2.0 · 最近更新 2024-08-10（约两年未更新）</div>
+  <div class="desc">ICLR 2025 论文的官方实现，训练一个二分类器把简单请求路由到便宜模型、复杂请求路由到强模型，MT-Bench 上可省 85% 成本、保留 95% 质量。<b>不建议直接采用</b>：一是已停止更新，二是它解决的是"模型选择"问题而非"路由到不同产品体验"问题，与 Alpha 需要的"意图/风险多维路由"场景不完全匹配。</div>
+</div>
+<div class="proj">
+  <div class="name">aurelio-labs/semantic-router <span class="pill green">开源 · MIT</span></div>
+  <div class="stat">★3,782 · MIT · 最近更新 2026-07-26（活跃维护）</div>
+  <div class="desc">轻量级 embedding 路由库：为每条路由定义一组代表性话术（utterances），启动时嵌入，运行时用相似度匹配。适合快速搭一个"这句话该走快速核查还是深度研究"的第一版分类器，工程量小，可作为 P0 起步方案。</div>
+</div>
+<div class="proj">
+  <div class="name">Anthropic 官方 Orchestrator-Subagent 架构 <span class="pill blue">参考架构</span></div>
+  <div class="stat">来自 Anthropic 工程博客，Claude Research 功能的公开实现说明</div>
+  <div class="desc">Lead agent 先分析问题、制定策略并把计划写入 Memory（应对 200K 上下文截断），再并行派生 3–5 个 Subagent，各自独立上下文、独立工具调用，互不感知彼此存在；结果汇总后由专门的 Citation Agent 做统一引用校验。内部评测显示这种编排比单一 Opus 4 agent 提升 90.2% 的研究质量，但代价是约 <b>15 倍 token 成本</b>——这正是 Alpha 判断"是否值得进入深度研究"必须谨慎的原因。这个架构不是路由器本身，而是<b>路由判定为"深度研究"之后</b>应该长什么样的参考实现。</div>
+  <div class="src">来源：<a href="https://www.anthropic.com/engineering/multi-agent-research-system">Anthropic 官方工程博客</a></div>
+</div>
+<div class="proj">
+  <div class="name">langchain-ai/langgraph <span class="pill green">开源 · MIT</span></div>
+  <div class="stat">★39,014 · MIT · 最近更新 2026-08-06（活跃维护）</div>
+  <div class="desc">用状态机（图）而非线性链条编排 agent，<b>conditional edges</b> 天然适合把"快速核查 / 深度研究 / 持续监控"三条路由表达为图的分支；自带 checkpointer 在每个 super-step 持久化状态，同时服务于本报告第四节的审计轨迹需求（一份实现，两个用途）。</div>
+  <div class="src">来源：<a href="https://docs.langchain.com/oss/python/langgraph/checkpointers">LangGraph Checkpointers 文档</a></div>
+</div>
+
+<h3>Alpha 推荐方案</h3>
+<div class="card">
+  <ul>
+    <li><span class="pill teal">路由骨架</span> 用 <b>LangGraph</b> 的条件边把 PRD §3.4 路由判定表直接编码为图分支：<span class="kbd">快速核查</span> / <span class="kbd">深度研究</span> / <span class="kbd">持续监控</span> 三个子图，checkpointer 选 <span class="kbd">PostgresSaver</span>（生产环境，不要用内存版）。</li>
+    <li><span class="pill teal">路由信号</span> 不照搬 RouteLLM 的"强弱模型二分类"，而是参照 <b>vLLM Semantic Router 的信号驱动思路</b>：设计三个信号——<i>对象歧义度</i>、<i>来源权限完整度</i>、<i>结论风险等级</i>（直接对应 PRD §3.2 已定义的三个阻断条件），用小模型或规则计算信号分数，达到阈值才进入"简版计划确认"，否则直接走快速核查。</li>
+    <li><span class="pill blue">深度研究展开</span> 一旦路由判定进入深度研究，内部编排参照 <b>Anthropic 的 orchestrator-subagent 模式</b>：lead agent 拆解前提，多个 subagent 并行检索支持/反方证据，最后由专门的引用校验步骤把结果对齐到第一节的 Citations 方案。</li>
+    <li><span class="pill amber">起步方案</span> P0 早期如果时间紧张，可先用 <b>Aurelio semantic-router</b>（MIT，工程量最小）跑通"快速核查 vs 深度研究"的第一版判定，再在 P1 替换为完整的信号驱动分类器。</li>
+  </ul>
+</div>
+
+<h2>三、首页判断变化 Hero —— 候选生成/打分/选择的六段式管道</h2>
+
+<div class="uirow"><span class="uitag req">需求</span><div>PRD §6.1 要求首页只保留"今天发生变化的判断数量和唯一最高优先级复核"；打分维度已在 §6.5 定义为影响范围、证据质量、时间敏感性和对象权重。</div></div>
+
+<h3>业界最新进展</h3>
+<div class="proj">
+  <div class="name">xai-org/x-algorithm（六段式候选管道） <span class="pill green">开源 · Apache-2.0</span></div>
+  <div class="stat">2024 年开源，被工业界广泛抽象为通用候选排序框架</div>
+  <div class="desc">X 的"For You"推荐系统开源实现，核心是 <b>Source → Hydrator → Filter → Scorer → Selector → SideEffect</b> 六段式管道：Source 并行拉取候选、Hydrator 补全元数据/向量、Filter 顺序过滤不合格项、Scorer 按顺序打分、Selector 选出 Top-K、SideEffect 异步落地通知与埋点。这个抽象已经脱离社交 feed 场景，被直接复用到任务优先级排序、通知分流、搜索重排等"给定(用户, 上下文)选出 Top-K"的通用问题——与 Alpha"从多条待复核候选中选出唯一最高优先级"完全是同构问题。</div>
+  <div class="src">来源：<a href="https://github.com/xai-org/x-algorithm">GitHub</a></div>
+</div>
+<div class="proj">
+  <div class="name">mohitmishra786/readprism <span class="pill purple">开源参考实现</span></div>
+  <div class="desc">个人信息聚合工具，用"个性化相关性评分"（8 个信号维度、per-user 学习权重）给内容打分，每日摘要显式区分 <b>lead item（置顶单条）</b> 与其余内容——这正是"今日判断变化 Hero 只展示唯一最高优先级"的现成产品形态参照,可直接抄其"lead item 单独抽出"的展示逻辑,而不必抄其推荐算法本身。</div>
+</div>
+<div class="proj">
+  <div class="name">devjarus/pai（Watches + Digest 领域模型） <span class="pill purple">开源参考实现</span></div>
+  <div class="desc">自托管个人助理项目，其 <span class="kbd">Watches</span>（持续监控模板）→ <span class="kbd">Digest</span>（带证据和"记忆假设"的推荐式摘要，可被用户评分纠错）的数据模型，与 Alpha 的 <span class="kbd">MonitorRuleVersion</span> → <span class="kbd">ReviewItem</span> 几乎是同构设计，可参考其领域对象拆分方式。</div>
+</div>
+
+<h3>Alpha 推荐方案</h3>
+<div class="card">
+  <ul>
+    <li><span class="pill teal">不需要重新发明推荐系统</span> 直接套用六段式管道，但用 Alpha 自己的领域对象填充每一段：
+      <ul>
+        <li><b>Source</b>：命中前提或关注条件的 <span class="kbd">ReviewTrigger</span>（来自第二节持续监控路由的产出）；</li>
+        <li><b>Hydrator</b>：补全证据快照、对象元信息、历史处置记录；</li>
+        <li><b>Filter</b>：去重（同一事件命中多前提时合并）、排除已关闭/无关项；</li>
+        <li><b>Scorer</b>：按 PRD §6.5 已定义的"影响范围 × 证据质量 × 时间敏感性 × 对象权重"打分——这一步是纯业务逻辑,无需引入 ML 排序模型,规则打分即可满足 P0;</li>
+        <li><b>Selector</b>：Top-1 作为 Hero,其余进入待复核列表；</li>
+        <li><b>SideEffect</b>：写入首页缓存、（P1 起）触发邮件/推送摘要。</li>
+      </ul>
+    </li>
+    <li><span class="pill amber">基建规模判断</span> P0 阶段用户和数据量都小,<b>不需要 Kafka/Flink 级别的实时流式基建</b>。一个每日/事件触发的批处理 Job（简单如 Cron + 队列,或用 Temporal.io 做可靠调度）+ 关系型数据库算分即可满足"每天/每次证据更新后重算一次候选池"的需求。等用户量与数据源增长到需要"秒级发现前提命中"时,再引入 Debezium + Kafka + Flink 做真正的实时 CDC 监测（参考金融风控领域成熟的 CDC 架构:Debezium 捕获库变更 → Kafka 分发 → Flink 做复杂事件模式匹配）。</li>
+    <li><span class="pill red">架构依赖提示</span> ③ 的 Source 候选池完全依赖 ② 路由产出的关注条件编译结果与已确认前提,<b>建议先把 ② 的信号和触发链路打通,再做 ③ 的排序展示</b>,否则首页 Hero 会没有真实候选可用。</li>
+  </ul>
+</div>
+
+<h2>四、判断/前提版本审计轨迹 —— 双时态建模 + 生成时证据快照自动捕获</h2>
+
+<div class="uirow"><span class="uitag req">需求</span><div>PRD §8.3 要求每条事实记录发生/发布/采集/系统可用时间，每次计算绑定输入快照，历史默认回答"当时已知什么"，不与当前视图混写。</div></div>
+
+<h3>业界最新进展</h3>
+<div class="proj">
+  <div class="name">Bitemporal 建模（Martin Fowler） <span class="pill purple">方法论</span></div>
+  <div class="desc">同时记录 <b>valid time</b>（事实在现实世界中何时成立）与 <b>system time</b>（系统何时记录到这一事实）两条时间轴，是"复盘时重建当时已知什么"这类需求的标准解法——与 PRD §8.3 的要求逐字对应。若采用事件溯源（event sourcing），事件本身也必须携带这两个时间字段。</div>
+  <div class="src">来源：<a href="https://martinfowler.com/articles/bitemporal-history.html">Martin Fowler: Bitemporal History</a></div>
+</div>
+<div class="proj">
+  <div class="name">dolthub/dolt <span class="pill green">开源 · Apache-2.0</span></div>
+  <div class="stat">★24,093 · Apache-2.0 · 最近更新 2026-08-06（活跃维护）· MySQL 协议兼容</div>
+  <div class="desc">"给数据用的 Git"：像 Git 一样对 SQL 数据库做 commit/branch/merge，原生提供 <span class="kbd">dolt_history_&lt;table&gt;</span> 和 <span class="kbd">dolt_diff_&lt;table&gt;</span> 系统表，可直接回答"哪个 commit 改了这一个字段"的<b>单元格级血缘</b>问题。对 Alpha 而言，<span class="kbd">JudgmentVersion</span> / <span class="kbd">PremiseVersion</span> 这类"版本化实体"如果存在 Dolt 中，判断版本差异组件的后端逻辑几乎可以直接用 <span class="kbd">dolt_diff</span> 实现，不需要手写 diff 算法。</div>
+  <div class="src">来源：<a href="https://github.com/dolthub/dolt">GitHub</a></div>
+</div>
+<div class="proj">
+  <div class="name">treeverse/lakeFS <span class="pill green">开源 · Apache-2.0</span></div>
+  <div class="stat">★5,481 · Apache-2.0 · 最近更新 2026-08-05（活跃维护）</div>
+  <div class="desc">面向对象存储/数据湖的 Git 式版本控制，Write-Audit-Publish 模式，2026 年新增可查询审计轨迹并流入 Iceberg 表。更适合<b>大规模证据快照文档</b>（PDF、研报原文）的版本化存储，而不是高频读写的判断/前提实体——建议与 Dolt 分层使用：Dolt 存判断/前提等结构化实体，lakeFS 存证据原文快照。</div>
+  <div class="src">来源：<a href="https://github.com/treeverse/lakeFS">GitHub</a></div>
+</div>
+<div class="proj">
+  <div class="name">langfuse/langfuse <span class="pill green">开源 · MIT 核心</span></div>
+  <div class="stat">★32,605 · MIT 核心（企业版条款另附，需核实边界）· 最近更新 2026-08-06（活跃维护）· 可自托管（Postgres+ClickHouse）</div>
+  <div class="desc">开源 LLM 可观测性平台，OpenTelemetry 原生，记录每次模型调用的完整 trace（用到的 prompt 版本、检索到的文档、工具调用参数）。关键价值：<b>"生成某个判断版本建议时,系统当时看到了什么证据"这件事不需要额外开发</b>——只要接入 Langfuse 的 tracing,这是可观测性的自然副产品,而不是一个要单独实现的功能。数据主权和自托管能力（Postgres + ClickHouse）也满足金融场景的合规诉求。</div>
+  <div class="src">来源：<a href="https://langfuse.com/">Langfuse 官网</a></div>
+</div>
+<div class="proj">
+  <div class="name">LangGraph Checkpointer <span class="pill blue">框架能力</span></div>
+  <div class="desc">在每个 super-step 边界持久化完整图状态（而不仅是对话历史），天然支持 human-in-the-loop（暂停等待用户确认前提/证据状态,再从检查点恢复)和"时间旅行"式回放。与第二节的路由状态机共用同一套持久化层,一次实现,同时服务路由审计与生成过程审计两个需求。</div>
+  <div class="src">来源：<a href="https://docs.langchain.com/oss/python/langgraph/checkpointers">LangGraph Checkpointers 文档</a></div>
+</div>
+
+<h3>Alpha 推荐方案</h3>
+<div class="card">
+  <ul>
+    <li><span class="pill teal">核心实体双时态化</span> <span class="kbd">JudgmentVersion</span>、<span class="kbd">PremiseVersion</span> 在 Postgres 中采用 append-only 的双时态模式（每行带 <span class="kbd">valid_from/valid_to</span> 与 <span class="kbd">system_from/system_to</span>）：内容变化只 INSERT 新版本，不做 UPDATE，天然满足"历史不与当前视图混写"的硬约束。这是标准做法,不需要引入额外数据库,直接在现有 Postgres schema 设计中落地。</li>
+    <li><span class="pill teal">生成时证据快照自动化</span> 接入 <b>Langfuse</b> 记录每次 AI 建议判断变化时使用的检索文档、前提版本、prompt 版本——省去手工"记录当时用了什么证据"的开发工作,同时获得成本、延迟、失败率的观测能力（一份接入,多个收益）。</li>
+    <li><span class="pill amber">规模化后的进阶方案</span> 若证据快照/判断版本的比较（diff）需求变复杂（例如需要展示"这次判断相比三个版本前变了什么"的可视化差异），评估把这部分实体迁移到 <b>Dolt</b>，直接复用其原生 <span class="kbd">dolt_diff</span> 能力驱动"判断版本差异"组件，减少自研 diff 逻辑的工作量。证据原文（PDF/研报快照）本身如果体量增长，用 <b>lakeFS</b> 做对象存储层的版本化。</li>
+    <li><span class="pill blue">路由与审计共享持久化层</span> 第二节选定的 <b>LangGraph checkpointer</b> 天然覆盖"AI 生成建议 → 用户确认前 pause → 用户确认后 resume"这一 human-in-the-loop 流程，其检查点历史本身就是一份可回放的操作审计记录，与业务层的 JudgmentVersion 表形成互补（一个记录"agent 执行到哪一步"，一个记录"用户确认了什么"）。</li>
+  </ul>
+</div>
+
+<h2>五、综合参考架构</h2>
+<div class="card">
+  <p class="lead" style="margin-top:0;">四项 P0 并非孤立模块，实际数据流如下（文字流程图，非最终技术选型的唯一路径）：</p>
+  <div class="flow">用户提问 / 定时触发
+    │
+    ▼
+┌─────────────────────────┐
+│ ② 路由状态机 (LangGraph)  │──信号：对象歧义 / 来源权限 / 时间范围 / 结论风险
+│  快速核查 │ 深度研究 │ 持续监控
+└─────────────────────────┘
+    │                    │                      │
+    ▼                    ▼                      ▼
+原地组件回答      Orchestrator-Subagent      编译 MonitorRuleVersion
+(1-3个标准组件)    (参照 Anthropic 架构)         → ReviewTrigger
+    │                    │                      │
+    └──────────┬─────────┴──────────┬───────────┘
+               ▼                    ▼
+    ① 证据引用层                ③ 候选管道 (六段式)
+    (Claude Citations API /     Source→Hydrator→Filter
+     RAGFlow DeepDoc)           →Scorer→Selector→SideEffect
+               │                    │
+               └────────┬───────────┘
+                         ▼
+              ④ 审计与版本层
+    Postgres 双时态(JudgmentVersion/PremiseVersion)
+    + Langfuse(生成时证据快照trace)
+    + LangGraph checkpointer(执行过程快照)
+                         │
+                         ▼
+           首页 Hero / 复核详情 / 我的记录</div>
+</div>
+
+<h2>六、技术选型总表（Build vs Buy）</h2>
+<table>
+  <thead>
+    <tr><th>能力</th><th>方案</th><th>类型</th><th>许可证/形态</th><th>成熟度</th><th>关键风险</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>字符级不可伪造引用</td><td>Claude Citations API</td><td><span class="stack-badge b-api">API</span></td><td>商业 API（Anthropic/Vertex）</td><td>GA，生产可用</td><td>中国大陆直连需评估合规网关</td></tr>
+    <tr><td>自建文档解析+引用</td><td>RAGFlow</td><td><span class="stack-badge b-oss">OSS</span></td><td>Apache-2.0</td><td>★86.9k，活跃</td><td>需自行运维解析/召回质量调优</td></tr>
+    <tr><td>路由状态机骨架</td><td>LangGraph</td><td><span class="stack-badge b-oss">OSS</span></td><td>MIT</td><td>★39k，活跃</td><td>与 LangChain 生态耦合，迁移成本需评估</td></tr>
+    <tr><td>路由信号分类参考架构</td><td>vLLM Semantic Router</td><td><span class="stack-badge b-oss">OSS</span>参照架构</td><td>Apache-2.0</td><td>★5.1k，活跃(v0.3)</td><td>原生面向模型推理路由，需改造用于产品路由</td></tr>
+    <tr><td>路由起步方案</td><td>Aurelio semantic-router</td><td><span class="stack-badge b-oss">OSS</span></td><td>MIT</td><td>★3.8k，活跃</td><td>embedding 相似度路由精度有限，仅适合起步</td></tr>
+    <tr><td>（不推荐）模型二分路由</td><td>RouteLLM</td><td><span class="stack-badge b-oss">OSS</span></td><td>Apache-2.0</td><td>★5.3k，<b>已停止维护(2024-08起)</b></td><td>场景不符 + 无人维护，不建议采用</td></tr>
+    <tr><td>候选排序管道架构</td><td>x-algorithm 六段式抽象</td><td><span class="stack-badge b-oss">OSS</span>参照架构</td><td>Apache-2.0</td><td>工业级验证（X 生产系统）</td><td>需要自行填充业务打分逻辑，非开箱即用</td></tr>
+    <tr><td>判断/前提双时态存储</td><td>Postgres 手写 bitemporal</td><td><span class="stack-badge b-build">自建</span></td><td>—</td><td>标准做法，无额外依赖</td><td>需要团队具备事件溯源建模经验</td></tr>
+    <tr><td>版本diff进阶方案</td><td>Dolt</td><td><span class="stack-badge b-oss">OSS</span></td><td>Apache-2.0</td><td>★24k，活跃</td><td>MySQL 协议非 Postgres，引入新数据库栈</td></tr>
+    <tr><td>证据原文对象存储版本化</td><td>lakeFS</td><td><span class="stack-badge b-oss">OSS</span></td><td>Apache-2.0</td><td>★5.5k，活跃</td><td>面向数据湖场景，OLTP 场景不适用</td></tr>
+    <tr><td>生成时证据快照自动捕获</td><td>Langfuse</td><td><span class="stack-badge b-oss">OSS</span></td><td>MIT 核心</td><td>★32.6k，活跃</td><td>企业版功能边界需核实许可条款</td></tr>
+    <tr><td>财务数据统一接入层</td><td>OpenBB Platform</td><td><span class="stack-badge b-oss">OSS</span></td><td><b>AGPLv3</b></td><td>★71.4k，活跃</td><td>AGPL 具传染性，SaaS 化改动需商业法务评估</td></tr>
+  </tbody>
+</table>
+
+<h2>七、建议的实现顺序</h2>
+<div class="card">
+  <ol style="margin-left:20px;">
+    <li><b>先搭审计与持久化底座（④）</b>：Postgres 双时态 schema + LangGraph checkpointer 选型落地。这是①②③的公共基础设施，返工成本最高，应第一个确定。</li>
+    <li><b>并行推进路由骨架（②）与证据引用层（①）</b>：路由决定"走哪条路径"，证据引用层决定"路径终点怎么展示可信来源"，两者可并行开发，通过 EvidenceAssessment 接口约定对齐。</li>
+    <li><b>接入 Langfuse 做观测（④ 的自动化部分）</b>：在①②开发过程中同步接入，避免后期为"补录生成时证据快照"重复开发。</li>
+    <li><b>最后做候选管道与首页 Hero（③）</b>：因为它依赖②的持续监控路由已产出真实的 <span class="kbd">ReviewTrigger</span> 数据，过早做③容易在没有真实候选数据时被迫用假数据验证，产出误导性的设计结论。</li>
+  </ol>
+</div>
+
+<div class="warn note">
+  <b>风险与合规提示：</b>① Claude Citations API 的可用性受地区与网络策略影响，需在架构设计阶段评估是否需要合规代理网关或备选的国内厂商引用方案（智谱 GLM / Kimi / 通义千问均提供带引用标注的联网搜索工具，可作为降级路径）；② OpenBB Platform 采用 AGPLv3，若计划以 SaaS 形式对外提供服务并修改其代码，需商业法务确认是否触发开源条款的传染性义务；③ Onyx、Langfuse 等项目的 GitHub 许可证字段显示 NOASSERTION（通常因社区版与企业版条款并存），接入前需人工核实实际许可范围；④ RouteLLM 已两年无更新，仅作为路由问题的历史参照，不建议作为生产依赖；⑤ 本报告的开源项目 star 数、许可证、最近更新时间均为 2026-08-06 通过 GitHub API 实时核实，具体版本特性以各项目官方文档为准。
+</div>
+
+<h2>结论</h2>
+<div class="verdict">
+  <h3 style="margin-top:0;">一句话总结</h3>
+  <p><b>P0 四项没有一个需要"从零造轮子"：证据引用买 Anthropic 的 API 保证或自建 RAGFlow 兜底；路由用 LangGraph 的状态机骨架加信号驱动分类器（参照 vLLM Semantic Router 的架构思路，而非停止维护的 RouteLLM）；首页排序套用工业界已验证的六段式候选管道；审计轨迹用标准的双时态建模加 Langfuse 自动捕获生成过程。</b>唯一需要团队自研的是"业务打分逻辑"和"双时态 schema 设计"这两处与 Alpha 领域模型强相关的部分——把工程精力集中在这里，而不是重新发明引用系统或推荐排序框架。</p>
+</div>
+
+<div class="foot">
+  本报告聚焦《Alpha 可借鉴的产品实现方案》第三节 P0 四项的技术选型；P1/P2 项（异步委派、分发轻量化、方法模板库、研究资产导出）的技术方案建议在 P0 验证黄金路径后再单独调研，避免过早引入分发/协作类基建。
+</div>
+
+</div>
+</body>
+</html>

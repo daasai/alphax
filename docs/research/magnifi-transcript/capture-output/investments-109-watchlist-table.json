@@ -1,0 +1,598 @@
+{
+  "url": "https://magnifi.com/investments?tab=watchlist",
+  "bodyText": "X\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\nXARLES'S WATCHLIST\nTable\nHeatmap\n\nAnalysis\n\nCustom\n\nTimeline\n\n1Y\nAdd Ticker\nTICKER\nJEPQ\nJPMorgan Nasdaq Equity Premium Income ETF\nVALE\nVale S.A. Sponsored ADR\nXLK\nState Street® Technology Select Sector SPDR® ETF\nNEE\nNextEra Energy, Inc.\nHASI\nHA Sustainable Infrastructure Capital, Inc.\nPRICE\n\n$59.74\n\n$14.71\n\n$187.97\n\n$84.65\n\n$40.68\n\n1D CHANGE\n\n$0.40 (+0.67%)\n\n$0.01 (-0.07%)\n\n$2.64 (+1.42%)\n\n$0.05 (+0.06%)\n\n$2.44 (+6.38%)\n\nVOLUME\n4.99M\n1.01× avg daily\n24.28M\n1.06× avg daily\n6.36M\n0.77× avg daily\n9.33M\n1.42× avg daily\n1.85M\n2.98× avg daily\nADDED\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nRETURNS\n\n21.04%\n\n60.90%\n\n41.65%\n\n23.40%\n\n64.30%\n\nPrevious\n1\n2\n3\n4\n5\n6\nNext",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Custom",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "1Y",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Add Ticker",
+      "aria": "Add ticker to watchlist",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "JEPQ",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "JPMorgan Nasdaq Equity Premium Income ETF",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "VALE",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Vale S.A. Sponsored ADR",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "XLK",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "State Street® Technology Select Sector SPDR® ETF",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "NEE",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "NextEra Energy, Inc.",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "HASI",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "HA Sustainable Infrastructure Capital, Inc.",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "role": "button",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for JEPQ",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for VALE",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for XLK",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for NEE",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for HASI",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Previous",
+      "aria": null,
+      "placeholder": null,
+      "disabled": true
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "1",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "2",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "3",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "4",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "5",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "6",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Next",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "role": null,
+      "text": "",
+      "aria": null,
+      "placeholder": "Search your watchlist...",
+      "disabled": false
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "tabpanel",
+      "text": "XARLES'S WATCHLIST Table Heatmap Analysis Custom Timeline 1Y Add Ticker TICKER JEPQ JPMorgan Nasdaq Equity Premium Income ETF VALE Vale S.A. Sponsored ADR XLK State Street® Technology Select Sector SP",
+      "aria": null,
+      "placeholder": null,
+      "state": "active"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "JPMorgan Nasdaq Equity Premium Income ETF",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Vale S.A. Sponsored ADR",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "State Street® Technology Select Sector SPDR® ETF",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "NextEra Energy, Inc.",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "HA Sustainable Infrastructure Capital, Inc.",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for JEPQ",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for VALE",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for XLK",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for NEE",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for HASI",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "dialogs": [],
+  "headings": [
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "XARLES'S WATCHLIST",
+      "aria": null,
+      "placeholder": null
+    }
+  ]
+}

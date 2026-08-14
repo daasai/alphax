@@ -1,0 +1,3217 @@
+{
+  "title": "Wealth | TIFIN",
+  "url": "https://tifin.com/product/wealth//",
+  "viewport": {
+    "w": 1440,
+    "h": 900
+  },
+  "headings": [
+    {
+      "tag": "h1",
+      "role": null,
+      "text": "An easy way to generate investment proposals.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Hyper-personalized insights at the click of a button.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Key functionality",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Client-friendly Questionnaire",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Facts-based risk scoring",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Conversion engine",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Micro-planning Goals",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Compliance-friendly",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Archival capabilities",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Experience Wealth today.​",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Questions?",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    }
+  ],
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Customize",
+      "aria": "Customize",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Reject All",
+      "aria": "Reject All",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Accept All",
+      "aria": "Accept All",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Close",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Show more",
+      "aria": "Show more",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Necessary",
+      "aria": "Necessary",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Functional",
+      "aria": "Functional",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Analytics",
+      "aria": "Analytics",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Performance",
+      "aria": "Performance",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Advertisement",
+      "aria": "Advertisement",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Accept All",
+      "aria": "Accept All",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Save My Preferences",
+      "aria": "Save My Preferences",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Reject All",
+      "aria": "Reject All",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Menu Toggle",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Close Products Open Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Menu Toggle",
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Close Products Open Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "links": [
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Skip to content",
+      "aria": null,
+      "href": "#content",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null,
+      "href": "https://tifin.com/product/tifinai/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null,
+      "href": "https://magnifi.com/?__hstc=251908822.fe46744639038f5d1c6a3eb8ebf2705d.1742253968048.1742253968048.1742256777621.2&__hssc=251908822.16.1742256777621&__hsfp=2436917072",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "AMP",
+      "aria": null,
+      "href": "https://tifin.com/product/amp/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null,
+      "href": "https://tifin.com/product/tifinai/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null,
+      "href": "https://magnifi.com/?__hstc=251908822.fe46744639038f5d1c6a3eb8ebf2705d.1742253968048.1742253968048.1742256777621.2&__hssc=251908822.16.1742256777621&__hsfp=2436917072",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "AMP",
+      "aria": null,
+      "href": "https://tifin.com/product/amp/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Give",
+      "aria": null,
+      "href": "https://tifin.com/product/give/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "@Work",
+      "aria": null,
+      "href": "https://tifin.com/product/atwork/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Grantd",
+      "aria": null,
+      "href": "https://www.grantdequity.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null,
+      "href": "https://55-ip.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null,
+      "href": "https://www.paralel.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Give",
+      "aria": null,
+      "href": "https://tifin.com/product/give/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "@Work",
+      "aria": null,
+      "href": "https://tifin.com/product/atwork/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Grantd",
+      "aria": null,
+      "href": "https://www.grantdequity.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null,
+      "href": "https://55-ip.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null,
+      "href": "https://www.paralel.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/risk-alignment/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Integrations",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/integrations/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Resources",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/resources/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/risk-alignment/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Integrations",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/integrations/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Resources",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/resources/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": "https://app.tifingrow.com/login",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": "http://campaign.tifinwealth.com/demo",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": "/product/wealth/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null,
+      "href": "https://tifin.com/product/tifinai/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null,
+      "href": "https://magnifi.com/?__hstc=251908822.fe46744639038f5d1c6a3eb8ebf2705d.1742253968048.1742253968048.1742256777621.2&__hssc=251908822.16.1742256777621&__hsfp=2436917072",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "AMP",
+      "aria": null,
+      "href": "https://tifin.com/product/amp/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null,
+      "href": "https://tifin.com/product/tifinai/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null,
+      "href": "https://magnifi.com/?__hstc=251908822.fe46744639038f5d1c6a3eb8ebf2705d.1742253968048.1742253968048.1742256777621.2&__hssc=251908822.16.1742256777621&__hsfp=2436917072",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "AMP",
+      "aria": null,
+      "href": "https://tifin.com/product/amp/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Give",
+      "aria": null,
+      "href": "https://tifin.com/product/give/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "@Work",
+      "aria": null,
+      "href": "https://tifin.com/product/atwork/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Grantd",
+      "aria": null,
+      "href": "https://www.grantdequity.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null,
+      "href": "https://55-ip.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null,
+      "href": "https://www.paralel.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Give",
+      "aria": null,
+      "href": "https://tifin.com/product/give/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "@Work",
+      "aria": null,
+      "href": "https://tifin.com/product/atwork/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Grantd",
+      "aria": null,
+      "href": "https://www.grantdequity.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null,
+      "href": "https://55-ip.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null,
+      "href": "https://www.paralel.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/risk-alignment/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Integrations",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/integrations/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Resources",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/resources/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/risk-alignment/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Integrations",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/integrations/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Resources",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/resources/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": "https://app.tifingrow.com/login",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": "http://campaign.tifinwealth.com/demo",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": "/product/wealth/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Learn more",
+      "aria": null,
+      "href": "https://campaign.tifinwealth.com/demo",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Learn more",
+      "aria": null,
+      "href": "http://campaign.tifinwealth.com/demo",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Linkedin",
+      "aria": "Opens in a new window",
+      "href": "https://www.linkedin.com/company/tifin",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Instagram",
+      "aria": null,
+      "href": "https://www.instagram.com/tifinfintech/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "",
+      "aria": "Opens in a new window",
+      "href": "https://twitter.com/tifinfintech",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "hello@tifin.com",
+      "aria": null,
+      "href": "mailto:hello@tifin.com",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "About TIFIN",
+      "aria": null,
+      "href": "/company/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "AI Platforms",
+      "aria": null,
+      "href": "/company/#platforms",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Portfolio Companies",
+      "aria": null,
+      "href": "/company/#portfolio",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Leadership",
+      "aria": null,
+      "href": "/company/#leadership",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Board of Directors",
+      "aria": null,
+      "href": "/company/#board",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Careers",
+      "aria": null,
+      "href": "/careers/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "News",
+      "aria": null,
+      "href": "/news/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Resources",
+      "aria": null,
+      "href": "/news/?jsf=filter:articles&tax=cat:202",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Media Relations",
+      "aria": null,
+      "href": "/company/#journey",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Investor Relations",
+      "aria": null,
+      "href": "/company/#journey",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Terms & Conditions",
+      "aria": "Opens in a new window",
+      "href": "/terms-conditions/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Privacy Policy",
+      "aria": "Opens in a new window",
+      "href": "https://tifin.com/wp-content/uploads/TIFIN-Privacy-Notice-4.14.26.pdf",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Cookie Policy",
+      "aria": "Opens in a new window",
+      "href": "/cookie-policy/",
+      "type": null,
+      "placeholder": null
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "a",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null,
+      "href": "https://tifin.com/product/tifinai/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null,
+      "href": "https://magnifi.com/?__hstc=251908822.fe46744639038f5d1c6a3eb8ebf2705d.1742253968048.1742253968048.1742256777621.2&__hssc=251908822.16.1742256777621&__hsfp=2436917072",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "AMP",
+      "aria": null,
+      "href": "https://tifin.com/product/amp/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null,
+      "href": "https://tifin.com/product/tifinai/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null,
+      "href": "https://magnifi.com/?__hstc=251908822.fe46744639038f5d1c6a3eb8ebf2705d.1742253968048.1742253968048.1742256777621.2&__hssc=251908822.16.1742256777621&__hsfp=2436917072",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "AMP",
+      "aria": null,
+      "href": "https://tifin.com/product/amp/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Give",
+      "aria": null,
+      "href": "https://tifin.com/product/give/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "@Work",
+      "aria": null,
+      "href": "https://tifin.com/product/atwork/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Grantd",
+      "aria": null,
+      "href": "https://www.grantdequity.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null,
+      "href": "https://55-ip.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null,
+      "href": "https://www.paralel.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Give",
+      "aria": null,
+      "href": "https://tifin.com/product/give/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "@Work",
+      "aria": null,
+      "href": "https://tifin.com/product/atwork/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Grantd",
+      "aria": null,
+      "href": "https://www.grantdequity.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null,
+      "href": "https://55-ip.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null,
+      "href": "https://www.paralel.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/risk-alignment/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Integrations",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/integrations/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Resources",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/resources/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/risk-alignment/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Integrations",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/integrations/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Resources",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/resources/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null,
+      "href": "https://tifin.com/product/tifinai/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null,
+      "href": "https://magnifi.com/?__hstc=251908822.fe46744639038f5d1c6a3eb8ebf2705d.1742253968048.1742253968048.1742256777621.2&__hssc=251908822.16.1742256777621&__hsfp=2436917072",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "AMP",
+      "aria": null,
+      "href": "https://tifin.com/product/amp/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "TIFIN.AI",
+      "aria": null,
+      "href": "https://tifin.com/product/tifinai/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Magnifi",
+      "aria": null,
+      "href": "https://magnifi.com/?__hstc=251908822.fe46744639038f5d1c6a3eb8ebf2705d.1742253968048.1742253968048.1742256777621.2&__hssc=251908822.16.1742256777621&__hsfp=2436917072",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "AMP",
+      "aria": null,
+      "href": "https://tifin.com/product/amp/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Give",
+      "aria": null,
+      "href": "https://tifin.com/product/give/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "@Work",
+      "aria": null,
+      "href": "https://tifin.com/product/atwork/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Grantd",
+      "aria": null,
+      "href": "https://www.grantdequity.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null,
+      "href": "https://55-ip.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null,
+      "href": "https://www.paralel.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Give",
+      "aria": null,
+      "href": "https://tifin.com/product/give/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "@Work",
+      "aria": null,
+      "href": "https://tifin.com/product/atwork/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Grantd",
+      "aria": null,
+      "href": "https://www.grantdequity.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "55ip (Divested)",
+      "aria": null,
+      "href": "https://55-ip.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Paralel (Divested)",
+      "aria": null,
+      "href": "https://www.paralel.com/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/risk-alignment/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Integrations",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/integrations/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Resources",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/resources/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Risk Alignment",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/risk-alignment/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Integrations",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/integrations/",
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Resources",
+      "aria": null,
+      "href": "https://tifin.com/product/wealth/resources/",
+      "type": null,
+      "placeholder": null
+    }
+  ],
+  "inputs": [],
+  "labels": [
+    {
+      "tag": "div",
+      "role": "region",
+      "text": "We value your privacy We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies. Customize Reject All Accept All Customize Consent Preferences We use cookies to help you navigate efficie",
+      "aria": "We value your privacy",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "We value your privacy We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies. Customize Reject All Accept All",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "We value your privacy We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies. Customize Reject All Accept All",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": "heading",
+      "text": "We value your privacy",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies. Customize Reject All Accept All",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "We use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Customize Reject All Accept All",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Customize Consent Preferences We use cookies to help you navigate efficiently and perform certain functions. You will find detailed information about all cookies under each consent category below.The cookies that are categorized as \"Necessary\" are stored on your browser as they are essential for ena",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Customize Consent Preferences We use cookies to help you navigate efficiently and perform certain functions. You will find detailed information about all cookies under each consent category below.The cookies that are categorized as \"Necessary\" are stored on your browser as they are essential for ena",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Customize Consent Preferences We use cookies to help you navigate efficiently and perform certain functions. You will find detailed information about all cookies under each consent category below.The cookies that are categorized as \"Necessary\" are stored on your browser as they are essential for ena",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Customize Consent Preferences",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": "heading",
+      "text": "Customize Consent Preferences",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "We use cookies to help you navigate efficiently and perform certain functions. You will find detailed information about all cookies under each consent category below.The cookies that are categorized as \"Necessary\" are stored on your browser as they are essential for enabling the basic functionalitie",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "We use cookies to help you navigate efficiently and perform certain functions. You will find detailed information about all cookies under each consent category below.The cookies that are categorized as \"Necessary\" are stored on your browser as they are essential for enabling the basic functionalitie",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "We use cookies to help you navigate efficiently and perform certain functions. You will find detailed information about all cookies under each consent category below.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "The cookies that are categorized as \"Necessary\" are stored on your browser as they are essential for enabling the basic functionalities of the site. ... Show more",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "NecessaryAlways Active Necessary cookies are required to enable the basic features of this site, such as providing secure log-in or adjusting your consent preferences. These cookies do not store any personally identifiable data. No cookies to display. Functional Functional cookies help perform certa",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "NecessaryAlways Active Necessary cookies are required to enable the basic features of this site, such as providing secure log-in or adjusting your consent preferences. These cookies do not store any personally identifiable data. No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "NecessaryAlways Active Necessary cookies are required to enable the basic features of this site, such as providing secure log-in or adjusting your consent preferences. These cookies do not store any personally identifiable data.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "NecessaryAlways Active Necessary cookies are required to enable the basic features of this site, such as providing secure log-in or adjusting your consent preferences. These cookies do not store any personally identifiable data.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "NecessaryAlways Active",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Always Active",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Necessary cookies are required to enable the basic features of this site, such as providing secure log-in or adjusting your consent preferences. These cookies do not store any personally identifiable data.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "Necessary cookies are required to enable the basic features of this site, such as providing secure log-in or adjusting your consent preferences. These cookies do not store any personally identifiable data.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Functional Functional cookies help perform certain functionalities like sharing the content of the website on social media platforms, collecting feedback, and other third-party features. No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Functional Functional cookies help perform certain functionalities like sharing the content of the website on social media platforms, collecting feedback, and other third-party features.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Functional Functional cookies help perform certain functionalities like sharing the content of the website on social media platforms, collecting feedback, and other third-party features.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Functional",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Functional cookies help perform certain functionalities like sharing the content of the website on social media platforms, collecting feedback, and other third-party features.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "Functional cookies help perform certain functionalities like sharing the content of the website on social media platforms, collecting feedback, and other third-party features.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Analytics Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics such as the number of visitors, bounce rate, traffic source, etc. No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Analytics Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics such as the number of visitors, bounce rate, traffic source, etc.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Analytics Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics such as the number of visitors, bounce rate, traffic source, etc.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Analytics",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics such as the number of visitors, bounce rate, traffic source, etc.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics such as the number of visitors, bounce rate, traffic source, etc.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Performance Performance cookies are used to understand and analyze the key performance indexes of the website which helps in delivering a better user experience for the visitors. No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Performance Performance cookies are used to understand and analyze the key performance indexes of the website which helps in delivering a better user experience for the visitors.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Performance Performance cookies are used to understand and analyze the key performance indexes of the website which helps in delivering a better user experience for the visitors.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Performance",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Performance cookies are used to understand and analyze the key performance indexes of the website which helps in delivering a better user experience for the visitors.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "Performance cookies are used to understand and analyze the key performance indexes of the website which helps in delivering a better user experience for the visitors.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Advertisement Advertisement cookies are used to provide visitors with customized advertisements based on the pages you visited previously and to analyze the effectiveness of the ad campaigns. No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Advertisement Advertisement cookies are used to provide visitors with customized advertisements based on the pages you visited previously and to analyze the effectiveness of the ad campaigns.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Advertisement Advertisement cookies are used to provide visitors with customized advertisements based on the pages you visited previously and to analyze the effectiveness of the ad campaigns.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Advertisement",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Advertisement cookies are used to provide visitors with customized advertisements based on the pages you visited previously and to analyze the effectiveness of the ad campaigns.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "Advertisement cookies are used to provide visitors with customized advertisements based on the pages you visited previously and to analyze the effectiveness of the ad campaigns.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "No cookies to display.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Accept All Save My Preferences Reject All",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Accept All Save My Preferences Reject All",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested) Wealth Risk Alignment Integrations Resources Wealth Risk Alignment Integrations Resources Sign in Get started Weal",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested) Wealth Risk Alignment Integrations Resources Wealth Risk Alignment Integrations Resources Sign in Get started Weal",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested) Wealth Risk Alignment Integrations Resources Wealth Risk Alignment Integrations Resources",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Close Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Close Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Open Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Open Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth Risk Alignment Integrations Resources Wealth Risk Alignment Integrations Resources",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth Risk Alignment Integrations Resources Wealth Risk Alignment Integrations Resources",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Sign in Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested) Wealth Risk Alignment Integrations Resources Wealth Risk Alignment Integrations Resources Sign in Get started Weal",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested) Wealth Risk Alignment Integrations Resources Wealth Risk Alignment Integrations Resources Sign in Get started Weal",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested) Wealth Risk Alignment Integrations Resources Wealth Risk Alignment Integrations Resources",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products Close Products Open Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Close Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Close Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Open Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Open Products",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN.AI Magnifi AMP TIFIN.AI Magnifi AMP",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Give @Work Grantd 55ip (Divested) Paralel (Divested) Give @Work Grantd 55ip (Divested) Paralel (Divested)",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth Risk Alignment Integrations Resources Wealth Risk Alignment Integrations Resources",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth Risk Alignment Integrations Resources Wealth Risk Alignment Integrations Resources",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Sign in Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Sign in",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Get started",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Wealth",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "An easy way to generate investment proposals. TIFIN Wealth is a cutting edge proposal generation platform that enhances financial advisory services by delivering personalized investment solutions. It helps advisors optimize portfolio recommendations, improve client engagement, and align investments ",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "An easy way to generate investment proposals. TIFIN Wealth is a cutting edge proposal generation platform that enhances financial advisory services by delivering personalized investment solutions. It helps advisors optimize portfolio recommendations, improve client engagement, and align investments ",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "An easy way to generate investment proposals. TIFIN Wealth is a cutting edge proposal generation platform that enhances financial advisory services by delivering personalized investment solutions. It helps advisors optimize portfolio recommendations, improve client engagement, and align investments ",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "An easy way to generate investment proposals. TIFIN Wealth is a cutting edge proposal generation platform that enhances financial advisory services by delivering personalized investment solutions. It helps advisors optimize portfolio recommendations, improve client engagement, and align investments ",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "An easy way to generate investment proposals.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "An easy way to generate investment proposals.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN Wealth is a cutting edge proposal generation platform that enhances financial advisory services by delivering personalized investment solutions. It helps advisors optimize portfolio recommendations, improve client engagement, and align investments with individual risk tolerance and financial g",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN Wealth is a cutting edge proposal generation platform that enhances financial advisory services by delivering personalized investment solutions. It helps advisors optimize portfolio recommendations, improve client engagement, and align investments with individual risk tolerance and financial g",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "p",
+      "role": null,
+      "text": "TIFIN Wealth is a cutting edge proposal generation platform that enhances financial advisory services by delivering personalized investment solutions. It helps advisors optimize portfolio recommendations, improve client engagement, and align investments with individual risk tolerance and financial g",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Learn more",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Learn more",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Learn more",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Learn more",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Learn more",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Learn more",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "SELECT INTEGRATIONS",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "SELECT INTEGRATIONS",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "SELECT INTEGRATIONS",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "SELECT INTEGRATIONS",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "SELECT INTEGRATIONS",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "region",
+      "text": "",
+      "aria": "Image Carousel",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "1 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "2 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "3 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "4 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "5 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "1 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "2 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "3 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "4 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "5 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "1 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "2 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "3 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "4 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "group",
+      "text": "",
+      "aria": "5 / 5",
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Hyper-personalized insights at the click of a button.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Hyper-personalized insights at the click of a button.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Hyper-personalized insights at the click of a button.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Hyper-personalized insights at the click of a button.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Hyper-personalized insights at the click of a button.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Hyper-personalized insights at the click of a button.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN Wealth aggregates data from multiple assessments to build a broad view into a prospect or client’s wants, fears, values, and appetite for risk. Within minutes, advisors can generate personalized proposals designed to maximize returns while remaining within the client’s unique risk band. Intell",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN Wealth aggregates data from multiple assessments to build a broad view into a prospect or client’s wants, fears, values, and appetite for risk.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "TIFIN Wealth aggregates data from multiple assessments to build a broad view into a prospect or client’s wants, fears, values, and appetite for risk.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "Within minutes, advisors can generate personalized proposals designed to maximize returns while remaining within the client’s unique risk band.",
+      "aria": null,
+      "href": null,
+      "type": null,
+      "placeholder": null
+    }
+  ],
+  "allVisibleText": "We value your privacy\n\nWe use cookies to enhance your browsing experience, serve personalized ads or content, and analyze our traffic. By clicking \"Accept All\", you consent to our use of cookies.\n\nCustomize\nReject All\nAccept All\nSkip to content\nProducts\nOpen Products\nWealth\nRisk Alignment\nIntegrations\nResources\nSign in\nGet started\nAn easy way to generate investment proposals.\n\nTIFIN Wealth is a cutting edge proposal generation platform that enhances financial advisory services by delivering personalized investment solutions. It helps advisors optimize portfolio recommendations, improve client engagement, and align investments with individual risk tolerance and financial goals.\n\nLearn more\nSELECT INTEGRATIONS\nHyper-personalized insights at the click of a button.\nTIFIN Wealth aggregates data from multiple assessments to build a broad view into a prospect or client’s wants, fears, values, and appetite for risk.\n\nWithin minutes, advisors can generate personalized proposals designed to maximize returns while remaining within the client’s unique risk band.\n\nIntelligent risk alignment\n\nThe Wealth risk assessment goes beyond subjective, one-dimensional scoring to focus on fact-based risk tolerance. Our quantitative, multi-scoring approach takes into account risk preference, risk capacity and portfolio risk.\n\nSimple, goal-based micro-plans\nPersonalized proposal generation\nKey functionality\n\nWith 16 short questions, your clients can complete the survey  in less than 5 minutes.\n\nEmphasis on Risk Capacity is less likely to waver with markets as does Risk Preference alone.\n\nConvert prospects faster by showing how their current portfolio is not within their “Risk Band.”\n\nConversational AI assessment for goals based proposals.\n\nCreate unified proposals using risk and goals-driven inputs.\n\nFINRA reviewed proposals designed to support Regulation Best Interest.\n\nExperience Wealth today.​\n\nTell us about your goals, and a knowledgeable representative will prepare a demo for you.\n\nLearn more\nQuestions?\nWhat is TIFIN Wealth and how does it help financial advisors?\n\nTIFIN Wealth is an AI-powered platform that enhances financial advisory services by delivering personalized investment solutions. It helps advisors optimize portfolio recommendations, improve client engagement, and align investments with individual risk tolerance and financial goals.\n\nHow does TIFIN Wealth’s propgen capabilities work?\nWhat integrations are available with TIFIN Wealth?\nHow does TIFIN Wealth improve risk alignment for clients?\nWho can benefit from using TIFIN Wealth?\nLinkedin\n \nInstagram\n \n\nhello@tifin.com\n\nQuicklinks\nAbout TIFIN\nAI Platforms\nPortfolio Companies\nLeadership\nBoard of Directors\nCareers\nNews\nResources\nMedia Relations\nInvestor Relations\n\nBoulder\n1166 Pearl Street\nBoulder, CO 80302\n\nCharlotte\n13024 Ballantyne Corporate Place\nSuite 250\nCharlotte, NC 28277\n\nMumbai\n604 Pinnacle House\n6th Floor\n15th Rd Khar\nMumbai 400052\n\nBengaluru\nCoffee Day Square\n4th Floor\n23/2 Vittal Mallya Road\nBengaluru 560001\n\nMadrid\nC. Juan de Mariana, 15\nArganzuela\n28045\nMadrid, Spain\n\nTerms & Conditions\nPrivacy Policy\nCookie Policy\n\n© 2026 TIFIN Group LLC. All rights reserved.",
+  "styles": {
+    "body": {
+      "fontFamily": "\"Inter Tight\", sans-serif",
+      "fontSize": "18px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px"
+    },
+    "main": {
+      "fontFamily": "\"Inter Tight\", sans-serif",
+      "fontSize": "18px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px"
+    },
+    "nav": {
+      "fontFamily": "\"Inter Tight\", sans-serif",
+      "fontSize": "18px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px"
+    },
+    "button": {
+      "fontFamily": "\"Inter Tight\", sans-serif",
+      "fontSize": "18px",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px"
+    }
+  }
+}

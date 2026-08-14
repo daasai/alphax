@@ -1,0 +1,512 @@
+{
+  "url": "https://magnifi.com/investments",
+  "title": "Magnifi - Invest with intelligence",
+  "viewport": {
+    "w": 1512,
+    "h": 950
+  },
+  "bodyText": "X\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\n\nTOTAL VALUE\n\nCLOSED\n\n$2,133.88\n\nLAST SESSION\n\n$47.42\n\nTOTAL RETURN\n\n+2.22%\n\nBUYING POWER\n$0.00\n·\n10 holdings\n·\n1 account\n·\nPrices as of Aug 07 @ 4:00 PM ET\n|\nSync\nAll Accounts\nAdd Investments\nAccounts\nHoldings\nTop Positions\n\n1 institution\n\nValue\nName\nStatus\n\nMyLover\n\nLinked\n\nMyLover ····0101\n\n$2,133.88\n\n$47.42 (+2.22%)\n\nSynced 4d ago\nAdd Your Investments\n\nConnect your brokerage accounts to see all your investments in one place.\n\nSelect from 12,000+ Institutions via Plaid\n\nConnect securely to your investment accounts\n\nFidelity\n\nwww.fidelity.com\n\nPNC Bank\n\nwww.pnc.com\n\nE*TRADE\n\nus.etrade.com\n\nManually add investments\n\nSimply upload a file, statement, or create a portfolio manually\n\nContinue\nCancel\n\nYour credentials are encrypted and never stored on our servers.",
+  "headings": [
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Add Your Investments",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    }
+  ],
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Sync",
+      "aria": "Sync portfolio data",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "All Accounts",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Add Investments",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Holdings",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Top Positions",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Value",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Name",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Status",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Actions for MyLover",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Select from 12,000+ Institutions via Plaid Connect securely to your investment accounts",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Fidelity www.fidelity.com",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "PNC Bank www.pnc.com",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "E*TRADE us.etrade.com",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Manually add investments Simply upload a file, statement, or create a portfolio manually",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Continue",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "disabled": true
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Cancel",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "disabled": false
+    }
+  ],
+  "links": [],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "tabpanel",
+      "text": "TOTAL VALUE CLOSED $2,133.88 LAST SESSION $47.42 TOTAL RETURN +2.22% BUYING POWER $0.00 · 10 holdings · 1 account · Prices as of Aug 07 @ 4:00 PM ET | Sync All Accounts Add Investments Accounts Holdings Top Positions 1 institution Value Nam",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "active"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "More information about total return",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "More information about buying power",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "All Accounts",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Holdings",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Top Positions",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "tabpanel",
+      "text": "1 institution Value Name Status MyLover Linked MyLover ····0101 $2,133.88 $47.42 (+2.22%) Synced 4d ago",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "active"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Synced 4d ago",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Actions for MyLover",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "dialog",
+      "text": "Add Your Investments Connect your brokerage accounts to see all your investments in one place. Select from 12,000+ Institutions via Plaid Connect securely to your investment accounts Fidelity www.fidelity.com PNC Bank www.pnc.com E*TRADE us",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "open"
+    }
+  ],
+  "inputs": [],
+  "dialogs": [
+    {
+      "tag": "div",
+      "role": "dialog",
+      "text": "Add Your Investments Connect your brokerage accounts to see all your investments in one place. Select from 12,000+ Institutions via Plaid Connect securely to your investment accounts Fidelity www.fidelity.com PNC Bank www.pnc.com E*TRADE us",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "open"
+    }
+  ],
+  "tables": [],
+  "tokens": {
+    "body": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "sidebar": {
+      "fontFamily": "magnifi-icons-regular, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "primaryButton": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "6px",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "activeTab": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(0, 0, 0)",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "padding": "4px"
+    }
+  }
+}

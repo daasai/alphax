@@ -1,0 +1,315 @@
+{
+  "url": "https://magnifi.com/research",
+  "title": "Magnifi - Invest with intelligence",
+  "viewport": {
+    "w": 1512,
+    "h": 950
+  },
+  "bodyText": "X\nMAGNIFI PREMIUM · RESEARCH\nGo deeper on what you hold. And surface ideas you wouldn't find on your own.\nMoby\nINCLUDED WITH PREMIUM\nThe Dividend Hunter\nSEPARATE SUBSCRIPTION\nETF Income Edge\nSEPARATE SUBSCRIPTION\nZacks Research\nCOMING SOON · +$10/MO ADD-ON\n\nMoby is included with Magnifi Premium. The Dividend Hunter and ETF Income Edge are separate monthly subscriptions through Investors Alley — Magnifi Premium is included when you subscribe to either. Zacks Research from Zacks.com is coming soon as a +$10/mo add-on. Investors Alley · Zacks.com\n\nGet Premium Research\nLatest research\nUpdated This week\nORCL\n|\nMoby\nOracle Corporation\nJNJ\n|\nThe Dividend Hunter\nJohnson & Johnson\nQQQI\n|\nETF Income Edge\nNEOS Nasdaq 100 High Inco...\nAAPL\n|\nMoby\nApple Inc.\nPFE\n|\nThe Dividend Hunter\nPfizer Inc.\nMSFT\n|\nMoby\nMicrosoft Corporation\nORCL\n|\nMoby\nOracle Corporation\nJNJ\n|\nThe Dividend Hunter\nJohnson & Johnson\nQQQI\n|\nETF Income Edge\nNEOS Nasdaq 100 High Inco...\nAAPL\n|\nMoby\nApple Inc.\nPFE\n|\nThe Dividend Hunter\nPfizer Inc.\nMSFT\n|\nMoby\nMicrosoft Corporation\nQUESTIONS PREMIUM RESEARCH ANSWERS\nMoby\n\nWhat's Moby's bull / bear case on ORCL?\n\nThe Dividend Hunter\n\nWhy is JNJ on The Dividend Hunter's list this week?\n\nETF Income Edge\n\nWhat's the covered-call outlook on QQQI?\n\nFull reports included with Premium\n\nStart your Premium membership\n\nAnnual saves vs monthly. Change or cancel anytime.\n\nYEARLY PLAN\nBest Value\n$99/ year\nMONTHLY PLAN\n$14/ month\nUpgrade to Premium\n\nGet everything you love in FREE, plus deeper portfolio insights\n\nPortfolio health check with risk and diversification recommendations\n\nPortfolio scenario & impact analysis\n\nPremium Research\n\nPersonalized News Analysis\n\nCancel anytime\nSecure checkout\nWorks with linked accounts",
+  "headings": [
+    {
+      "tag": "h1",
+      "role": null,
+      "text": "Go deeper on what you hold. And surface ideas you wouldn't find on your own.",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Latest research",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Start your Premium membership",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "YEARLY PLAN",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "MONTHLY PLAN",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    }
+  ],
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "The Dividend Hunter SEPARATE SUBSCRIPTION",
+      "aria": "Learn more about The Dividend Hunter subscription at Investors Alley",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "ETF Income Edge SEPARATE SUBSCRIPTION",
+      "aria": "Learn more about ETF Income Edge subscription at Investors Alley",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Zacks Research COMING SOON · +$10/MO ADD-ON",
+      "aria": "Zacks Research coming soon — learn more at Zacks.com",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Investors Alley",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Zacks.com",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Get Premium Research",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Upgrade to Premium",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "disabled": false
+    }
+  ],
+  "links": [],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "closed"
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "NEOS Nasdaq 100 High Inco...",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Owned",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "closed"
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "NEOS Nasdaq 100 High Inco...",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Owned",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "closed"
+    }
+  ],
+  "inputs": [],
+  "dialogs": [],
+  "tables": [],
+  "tokens": {
+    "body": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "sidebar": {
+      "fontFamily": "magnifi-icons-regular, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "heading": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "36px",
+      "fontWeight": "400",
+      "color": "rgb(255, 255, 255)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "primaryButton": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "6px",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "none",
+      "padding": "0px"
+    }
+  }
+}

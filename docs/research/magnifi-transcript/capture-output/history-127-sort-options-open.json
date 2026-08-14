@@ -1,0 +1,723 @@
+{
+  "url": "https://magnifi.com/history",
+  "bodyText": "X\n\nExplore your previous conversations\n\nSort: Newest\nCreate New Virtual Portfolio\nAug 9, 2026\nTell me more about whats driving TSLA\nAug 9, 2026\nTell me more about whats driving TSLA\nAug 9, 2026\nGood Stocks\nAug 9, 2026\nShow me companies built to compound value steadily over many years\nAug 9, 2026\nTSLA\nAug 9, 2026\nTSLA\nAug 5, 2026\nCreate New Virtual Portfolio\nAug 4, 2026\nAMZN\nAug 4, 2026\nNVDA\nAug 4, 2026\nGood Stocks\nAug 4, 2026\nHow is my portfolio performing compared with the market, and what is driving the difference?\nAug 4, 2026\nShow me Gold ETFs with expense ratios and sources\nAug 4, 2026\nShow me Gold ETFs\nAug 4, 2026\nStocks benefiting from AI Boom\nAug 4, 2026\nBABA\nAug 4, 2026\nDaily Snapshot\nAug 4, 2026\nWhat is Magnifi Premium?\nAug 4, 2026\nTSLA\nAug 4, 2026\n---SAVE_MANUAL_PORTFOLIO---\nAug 4, 2026\nSort: Newest\nSort: Pinned\nSort: Oldest",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Sort: Newest",
+      "aria": null,
+      "placeholder": null,
+      "state": "open",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Create New Virtual Portfolio Aug 9, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Unpin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Tell me more about whats driving TSLA Aug 9, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Tell me more about whats driving TSLA Aug 9, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Good Stocks Aug 9, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Show me companies built to compound value steadily over many years Aug 9, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "TSLA Aug 9, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "TSLA Aug 5, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Create New Virtual Portfolio Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "AMZN Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "NVDA Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Good Stocks Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "How is my portfolio performing compared with the market, and what is driving the difference? Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Show me Gold ETFs with expense ratios and sources Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Show me Gold ETFs Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Stocks benefiting from AI Boom Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "BABA Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Daily Snapshot Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "What is Magnifi Premium? Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "TSLA Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "---SAVE_MANUAL_PORTFOLIO--- Aug 4, 2026",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Pin conversation",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "inputs": [],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Sort: Newest",
+      "aria": null,
+      "placeholder": null,
+      "state": "open",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More actions",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "menu",
+      "text": "Sort: Newest Sort: Pinned Sort: Oldest",
+      "aria": null,
+      "placeholder": null,
+      "state": "open"
+    }
+  ],
+  "dialogs": [],
+  "headings": []
+}

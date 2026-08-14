@@ -1,0 +1,124 @@
+{
+  "url": "https://magnifi.com/investments?tab=watchlist",
+  "bodyText": "X\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\nXARLES'S WATCHLIST\nTable\nHeatmap\n%\n$\nTXN\n+2.76%\nAVGO\n+1.71%\nUNH\n+0.77%\nVHT\n+1.00%\nXLK\n+1.42%\nHASI\n+6.38%\nJNJ\n+0.88%\nABBV\n+0.89%\nTDIV\n+1.23%\nXLV\n+0.75%\nOTHERS\n\nWatchlist based on returns",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "switch",
+      "text": "% $",
+      "aria": "Percentage view",
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "button",
+      "role": "switch",
+      "text": "% $",
+      "aria": "Percentage view",
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "tabpanel",
+      "text": "XARLES'S WATCHLIST Table Heatmap % $ TXN +2.76% AVGO +1.71% UNH +0.77% VHT +1.00% XLK +1.42% HASI +6.38% JNJ +0.88% ABBV +0.89% TDIV +1.23% XLV +0.75% OTHERS Watchlist based on returns",
+      "aria": null,
+      "placeholder": null,
+      "state": "active"
+    }
+  ],
+  "dialogs": [],
+  "headings": [
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "XARLES'S WATCHLIST",
+      "aria": null,
+      "placeholder": null
+    }
+  ]
+}

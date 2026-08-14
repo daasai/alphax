@@ -1,0 +1,276 @@
+{
+  "url": "https://magnifi.com/investments",
+  "bodyText": "X\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\n\nTOTAL VALUE\n\nCLOSED\n\n$2,133.88\n\nLAST SESSION\n\n$47.42\n\nTOTAL RETURN\n\n+2.22%\n\nBUYING POWER\n$0.00\n·\n10 holdings\n·\n1 account\n·\nPrices as of Aug 07 @ 4:00 PM ET\n|\nSync\nAll Accounts\nAdd Investments\nAccounts\nHoldings\nTop Positions\nTable\nHeatmap\nToday's Return\nTop Holdings\nTop Sectors\nTop Regions\n%\n$\nTreeMapData\n+0.00%\nTSLA\n+2.83%\nAAPL\n+0.29%\nAMZN\n+0.82%\nNVDA\n+2.27%\nPLTR\n+10.32%\nSKHY\n-3.92%\nSPCX\n+15.83%\nBABA\n+1.26%\n*% Return for mutual funds is for the previous Trading day",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Sync",
+      "aria": "Sync portfolio data",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "All Accounts",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Add Investments",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Top Positions",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Table",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Heatmap",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Today's Return",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Top Holdings",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Top Sectors",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Top Regions",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "switch",
+      "text": "% $",
+      "aria": "Percentage view",
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "button",
+      "role": "switch",
+      "text": "% $",
+      "aria": "Percentage view",
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "tabpanel",
+      "text": "TOTAL VALUE CLOSED $2,133.88 LAST SESSION $47.42 TOTAL RETURN +2.22% BUYING POWER $0.00 · 10 holdings · 1 account · Prices as of Aug 07 @ 4:00 PM ET | Sync All Accounts Add Investments Accounts Holdin",
+      "aria": null,
+      "placeholder": null,
+      "state": "active"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "More information about total return",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "More information about buying power",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "All Accounts",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Top Positions",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "tabpanel",
+      "text": "Today's Return Top Holdings Top Sectors Top Regions % $ TreeMapData +0.00% TSLA +2.83% AAPL +0.29% AMZN +0.82% NVDA +2.27% PLTR +10.32% SKHY -3.92% SPCX +15.83% BABA +1.26% *% Return for mutual funds ",
+      "aria": null,
+      "placeholder": null,
+      "state": "active"
+    }
+  ],
+  "dialogs": [],
+  "headings": []
+}

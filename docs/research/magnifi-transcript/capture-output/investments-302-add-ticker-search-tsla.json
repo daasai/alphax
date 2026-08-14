@@ -1,0 +1,621 @@
+{
+  "url": "https://magnifi.com/investments?tab=watchlist",
+  "bodyText": "Upgrade to Premium?\nNew Conversation\nHome\nNotifications\nInvestments\nResearch\nSearch\nTrade\nHistory\nHow is my portfolio performing compared with the market, and what is driving the difference?\nTSLA\nGold ETFs with expense ratios and sources\nCreate New Virtual Portfolio\nTell me more about whats driving TSLA\nTell me more about whats driving TSLA\nGood Stocks\nShow me companies built to compound value steadily over many years\nTSLA\nTSLA\nCreate New Virtual Portfolio\nAMZN\nNVDA\nGood Stocks\nHow is my portfolio performing compared with the market, and what is driving the difference?\nShow me Gold ETFs with expense ratios and sources\nShow me Gold ETFs\nStocks benefiting from AI Boom\nBABA\nDaily Snapshot\nWhat is Magnifi Premium?\nTSLA\nManually add investments\nManually add investments\n低市盈率高现金流的公司\nHow would I be impacted if rates rose 50bps?\nManually add investments\nYou have reached the end of your chat history.\nX\nxarles ma\n•\n(+2.22%)\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\nXARLES'S WATCHLIST\nTable\nHeatmap\n\nAnalysis\n\nCustom\n\nTimeline\n\n1Y\nAdd Ticker\nTICKER\nJEPQ\nJPMorgan Nasdaq Equity Premium Income ETF\nVALE\nVale S.A. Sponsored ADR\nXLK\nState Street® Technology Select Sector SPDR® ETF\nNEE\nNextEra Energy, Inc.\nHASI\nHA Sustainable Infrastructure Capital, Inc.\nPRICE\n\n$59.74\n\n$14.71\n\n$187.97\n\n$84.65\n\n$40.68\n\n1D CHANGE\n\n$0.40 (+0.67%)\n\n$0.01 (-0.07%)\n\n$2.64 (+1.42%)\n\n$0.05 (+0.06%)\n\n$2.44 (+6.38%)\n\nVOLUME\n4.99M\n1.01× avg daily\n24.28M\n1.06× avg daily\n6.36M\n0.77× avg daily\n9.33M\n1.42× avg daily\n1.85M\n2.98× avg daily\nADDED\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nRETURNS\n\n21.04%\n\n60.90%\n\n41.65%\n\n23.40%\n\n64.30%\n\nPrevious\n1\n2\n3\n4\n5\n6\nNext\nAdd Ticker\nTICKER NAME\nTSLAX (Transamerica Small Cap Value - A Class)\nTSLA (Tesla, Inc.)\nTSII (REX TSLA Growth & Income)\nTESC (Corgi TSLA 2x Daily)\nTYYY (xETFs TSLA Daily Income)\nTSIB (Direxion TSLA Defined Income Boost)\nTSLY (YieldMax TSLA Option Income Strategy)\nTEST (YieldMax TSLA Perf & Dis Trgt 25)\nTSLW (Roundhill TSLA WeeklyPay)\nTESL (Simplify Volt TSLA Revolution)\nTSLS (Direxion Daily TSLA Bear 1X Shares)\nTSLL (Direxion Daily TSLA Bull 2X Shares)\nTSLQ (Tradr 2X Short TSLA Daily)\nCRSH (YieldMax Short TSLA Option Inc Strgy)\nTSLI (Proshares Ultra TSLA)\nELOL (Leverage Shares 100% TslAnd100%SpcDlyETF)\nTSLR (GraniteShares 2x Long TSLA Daily)\nTSDD (GraniteShares 2x Short TSLA Daily)\nTSLG (Leverage Shares 2X Long TSLA Daily)\nTSL (GraniteShares 1.25x Long Tsla Daily)\nTSYY (GraniteShares YieldBOOST TSLA)\nTLA (GraniteShares Autocallable TSLA)\nCancel\nAdd to Watchlist",
+  "buttons": [
+    {
+      "tag": "button",
+      "text": "Upgrade to Premium?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "How is my portfolio performing compared with the market, and what is driving the difference?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Gold ETFs with expense ratios and sources",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Create New Virtual Portfolio",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Tell me more about whats driving TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Tell me more about whats driving TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Good Stocks",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Show me companies built to compound value steadily over many years",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Create New Virtual Portfolio",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "AMZN",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "NVDA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Good Stocks",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "How is my portfolio performing compared with the market, and what is driving the difference?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Show me Gold ETFs with expense ratios and sources",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Show me Gold ETFs",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Stocks benefiting from AI Boom",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "BABA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Daily Snapshot",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "What is Magnifi Premium?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Manually add investments",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Manually add investments",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "低市盈率高现金流的公司",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "How would I be impacted if rates rose 50bps?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Manually add investments",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "X xarles ma • (+2.22%)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Custom",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "1Y",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Add Ticker",
+      "aria": "Add ticker to watchlist",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "JEPQ",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "JPMorgan Nasdaq Equity Premium Income ETF",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "VALE",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Vale S.A. Sponsored ADR",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "XLK",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "State Street® Technology Select Sector SPDR® ETF",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "NEE",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "NextEra Energy, Inc.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "HASI",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "HA Sustainable Infrastructure Capital, Inc.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for JEPQ",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for VALE",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for XLK",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for NEE",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for HASI",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Previous",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "1",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "2",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "3",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "4",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "5",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "6",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Next",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Close",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLAX (Transamerica Small Cap Value - A Class)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA (Tesla, Inc.)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSII (REX TSLA Growth & Income)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TESC (Corgi TSLA 2x Daily)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TYYY (xETFs TSLA Daily Income)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSIB (Direxion TSLA Defined Income Boost)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLY (YieldMax TSLA Option Income Strategy)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TEST (YieldMax TSLA Perf & Dis Trgt 25)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLW (Roundhill TSLA WeeklyPay)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TESL (Simplify Volt TSLA Revolution)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLS (Direxion Daily TSLA Bear 1X Shares)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLL (Direxion Daily TSLA Bull 2X Shares)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLQ (Tradr 2X Short TSLA Daily)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "CRSH (YieldMax Short TSLA Option Inc Strgy)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLI (Proshares Ultra TSLA)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "ELOL (Leverage Shares 100% TslAnd100%SpcDlyETF)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLR (GraniteShares 2x Long TSLA Daily)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSDD (GraniteShares 2x Short TSLA Daily)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLG (Leverage Shares 2X Long TSLA Daily)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSL (GraniteShares 1.25x Long Tsla Daily)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSYY (GraniteShares YieldBOOST TSLA)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TLA (GraniteShares Autocallable TSLA)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Cancel",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Add to Watchlist",
+      "aria": null,
+      "placeholder": null
+    }
+  ],
+  "headings": [
+    {
+      "tag": "h3",
+      "text": "XARLES'S WATCHLIST",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "text": "Add Ticker",
+      "aria": null,
+      "placeholder": null
+    }
+  ],
+  "tables": []
+}

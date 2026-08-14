@@ -1,0 +1,30 @@
+{
+  "title": "TIFIN Wealth",
+  "url": "https://app.tifingrow.com/login",
+  "texts": [
+    {
+      "tag": "H2",
+      "role": null,
+      "text": "登录",
+      "aria": null
+    },
+    {
+      "tag": "LABEL",
+      "role": null,
+      "text": "用户名",
+      "aria": null
+    },
+    {
+      "tag": "LABEL",
+      "role": null,
+      "text": "保持登录",
+      "aria": null
+    },
+    {
+      "tag": "A",
+      "role": null,
+      "text": "帮助",
+      "aria": null
+    }
+  ]
+}

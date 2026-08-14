@@ -1,0 +1,28 @@
+{
+  "url": "https://magnifi.com/conversations/495ee3ee-f731-44bd-ad44-fd724e06ff5a",
+  "bodyText": "X\nTSLA\nUnderstanding your question\nDiving into the details...",
+  "buttons": [
+    {
+      "tag": "button",
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "text": "",
+      "aria": null,
+      "placeholder": "How can I help?"
+    }
+  ],
+  "headings": []
+}

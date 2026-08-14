@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnifi（magnifi.com）AI 投资辅助平台调研报告</title>
+<style>
+  :root{
+    --bg:#f7f8fa;
+    --card:#ffffff;
+    --ink:#1a1d21;
+    --ink-2:#4a5158;
+    --ink-3:#7b838c;
+    --line:#e5e8ec;
+    --accent:#1f5fd6;
+    --accent-soft:#eaf1fd;
+    --up:#d62828;
+    --down:#128a54;
+    --warn:#b7791f;
+    --warn-soft:#fdf6e7;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    font-size:15px;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:48px 28px 80px;}
+  header.hero{
+    background:linear-gradient(135deg,#12233f 0%,#1f5fd6 100%);
+    color:#fff;border-radius:16px;padding:38px 36px;margin-bottom:32px;
+  }
+  header.hero .tag{
+    display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px;margin-bottom:16px;
+  }
+  header.hero h1{margin:0 0 10px;font-size:30px;line-height:1.35;font-weight:700;}
+  header.hero p{margin:0;opacity:.86;font-size:14px;}
+  h2{
+    font-size:21px;margin:44px 0 16px;padding-bottom:10px;
+    border-bottom:2px solid var(--line);letter-spacing:-.01em;
+  }
+  h2 .num{color:var(--accent);font-weight:700;margin-right:10px;}
+  h3{font-size:16px;margin:28px 0 10px;color:var(--ink);}
+  p{margin:10px 0;color:var(--ink-2);}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:16px 0;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0 8px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;}
+  .kpi .label{font-size:12px;color:var(--ink-3);margin-bottom:6px;}
+  .kpi .val{font-size:22px;font-weight:700;color:var(--ink);line-height:1.2;}
+  .kpi .sub{font-size:11px;color:var(--ink-3);margin-top:5px;}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--card);border-radius:10px;overflow:hidden;}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#f0f3f7;font-weight:600;color:var(--ink);font-size:13px;}
+  tr:last-child td{border-bottom:none;}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .note{background:var(--warn-soft);border-left:3px solid var(--warn);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14px;color:#6b5316;}
+  .note strong{color:#8a6512;}
+  .hl{background:var(--accent-soft);border-left:3px solid var(--accent);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14px;color:#1c3f7d;}
+  ul{margin:10px 0 10px 0;padding-left:20px;color:var(--ink-2);}
+  li{margin:6px 0;}
+  .tl{position:relative;margin:20px 0 8px;padding-left:26px;}
+  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line);}
+  .tl-item{position:relative;margin-bottom:16px;}
+  .tl-item::before{content:"";position:absolute;left:-24px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--accent);border:2px solid #fff;box-shadow:0 0 0 2px var(--accent-soft);}
+  .tl-item .yr{font-weight:700;font-size:13px;color:var(--accent);}
+  .tl-item .txt{font-size:14px;color:var(--ink-2);}
+  .badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle;}
+  .b-official{background:#e7f4ec;color:#128a54;}
+  .b-third{background:#fdf0e7;color:#b7791f;}
+  .b-est{background:#f1eef8;color:#6b4fa8;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .src{font-size:12.5px;color:var(--ink-3);}
+  .src a{color:var(--accent);text-decoration:none;word-break:break-all;}
+  footer{margin-top:50px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-3);}
+  @media(max-width:760px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr);}
+    .two{grid-template-columns:1fr;}
+    .wrap{padding:28px 16px 60px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="tag">Company Research · 2026.08</div>
+  <h1>Magnifi（magnifi.com）AI 投资辅助平台调研</h1>
+  <p>面向个人投资者的 AI 投资副驾 · 隶属 TIFIN Group · 用户 / 收入 / 融资全景</p>
+</header>
+
+<div class="hl">
+<strong>一句话结论：</strong>Magnifi 是美国 AI 投资助手赛道最早、品牌认知度最高的 C 端产品之一，母公司 TIFIN 累计融资约 2.19 亿美元、峰值估值 8.42 亿美元。但 Magnifi 自身收入体量很小（第三方估算年收入约 500 万美元级别），母公司战略重心已在 2026 年明显转向 B2B 的 TIFIN.AI；Magnifi 未被纳入本次 AI 业务整合，正从纯 C 端订阅转向 <strong>Enterprise 嵌入式（B2B2C）</strong>寻找第二增长曲线。
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="label">平台连接资产</div><div class="val" style="color:var(--up)">$50 亿</div><div class="sub">官网现值 · 2023.11 为 $5 亿</div></div>
+  <div class="kpi"><div class="label">订阅用户（官方最新披露）</div><div class="val">45,000+</div><div class="sub">2023 年 11 月口径</div></div>
+  <div class="kpi"><div class="label">TIFIN 累计融资</div><div class="val">$2.19 亿</div><div class="sub">峰值估值 $8.42 亿（2022）</div></div>
+  <div class="kpi"><div class="label">Magnifi 年收入（估）</div><div class="val">~$520 万</div><div class="sub">第三方估算，非官方</div></div>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2><span class="num">01</span>公司定位与股权结构</h2>
+
+<div class="card">
+<table>
+<tr><th style="width:150px">项目</th><th>内容</th></tr>
+<tr><td>产品定位</td><td>"AI-powered financial co-pilot for individual investors" —— 面向个人投资者的 AI 投资副驾，支持自然语言选股/选基、跨券商账户聚合分析、组合诊断与零佣金交易</td></tr>
+<tr><td>运营主体</td><td><strong>Magnifi LLC</strong>（SEC 注册投资顾问 RIA，CRD #309397）；控股主体 <strong>Magnifi Holdings Inc.</strong></td></tr>
+<tr><td>母公司</td><td><strong>TIFIN Group LLC</strong>（创始人兼 CEO：Dr. Vinay Nair），总部 Boulder, CO</td></tr>
+<tr><td>办公地</td><td>纽约 1 Pennsylvania Plaza 39F + 科罗拉多 Boulder；TIFIN 集团另有 Charlotte、孟买、班加罗尔、马德里</td></tr>
+<tr><td>团队规模</td><td>Magnifi 主体约 <strong>21–50 人</strong>（第三方数据库口径）；TIFIN 集团 201–500 人</td></tr>
+<tr><td>技术资产</td><td>美国专利 US 11,954,099（语义化投资搜索）；自然语言搜索引擎基于"语义理解而非关键词匹配"自研</td></tr>
+</table>
+</div>
+
+<div class="note">
+<strong>⚠️ 重要辨析：</strong>网上流传的"Magnifi 年收入 $15.4M / 140 员工 / 成立于 2016"数据（如 GetLatka 的 magnifi.ai 词条）指的是<strong>另一家同名公司</strong>——VideoVerse 旗下做体育赛事 AI 剪辑的 Magnifi，与本报告的投资平台 magnifi.com <strong>毫无关系</strong>。这是本次调研中最常见的数据污染点。
+</div>
+
+<!-- ============ 2 ============ -->
+<h2><span class="num">02</span>产品矩阵与商业模式</h2>
+
+<p>Magnifi 的收入结构比表面看到的"一个 App"更复杂，实际由三条线构成：</p>
+
+<h3>① C 端订阅（主力）</h3>
+<table>
+<tr><th style="width:110px">档位</th><th style="width:150px">价格</th><th>核心权益</th></tr>
+<tr><td><strong>Free</strong></td><td class="num">$0</td><td>多账户聚合（401k / IRA / 券商）、AI 自然语言投资搜索、基础组合分析（持仓、费用、风险）、24/7 AI 对话、目标跟踪、<strong>零佣金股票 & ETF 交易</strong></td></tr>
+<tr><td><strong>Premium</strong></td><td class="num">$99 / 年<br><span style="color:var(--ink-3);font-size:12.5px">（$8.25/月）或 $14/月</span></td><td>组合前瞻预测（Portfolio Forecast）、情景压力测试（Scenario Testing）、进阶风险与分红拆解、决策建议、每周健康分跟进、授权第三方研报接入</td></tr>
+</table>
+
+<div class="hl">
+<strong>关键商业模式声明（官方原话）：</strong>"While users can trade directly on Magnifi, the firm does not generate revenues from commissions or order flows. Instead, users pay a monthly or annual subscription fee."<br>
+—— 即<strong>不吃佣金、不卖订单流（无 PFOF）、不收管理费</strong>，纯订阅制。这在美国零售券商中属于少数派，也意味着它的收入天花板完全由付费用户数 × $99 决定。
+</div>
+
+<h3>② Magnifi Enterprise（2025 年推出，B2B2C）</h3>
+<p>把 Magnifi 的 AI 能力白标嵌入第三方平台，目标客户分三类：</p>
+<ul>
+  <li><strong>理财顾问（Advisors）</strong>：客户组合深度洞察、即时问答、流失风险账户识别与增量机会提示</li>
+  <li><strong>数字券商（Digital Brokers）</strong>：账户连接 + 组合洞察 + "从想法到执行"的交易闭环，目标是提升 AUM 与用户黏性</li>
+  <li><strong>技术服务商（Tech Providers）</strong>：以低集成成本为既有平台增加 AI 分析层</li>
+</ul>
+<p>目前采取"预约演示"销售模式，<strong>未公开定价、未披露签约客户名单及数量</strong>。这是当前最重要但透明度最低的一块。</p>
+
+<h3>③ Magnifi Communities（付费投研订阅）</h3>
+<p>旗下 <strong>Magnifi Communities LLC</strong> 运营 <em>Investors Alley</em> 等付费投研通讯服务（与 Magnifi LLC 共同所有），售卖选股策略、教育内容与投研简报。这是一条被外界普遍忽视、但现金流较稳定的传统订阅业务。</p>
+
+<!-- ============ 3 ============ -->
+<h2><span class="num">03</span>用户与规模数据</h2>
+
+<table>
+<tr><th style="width:200px">指标</th><th style="width:150px">数值</th><th style="width:110px">时点</th><th>口径与说明</th></tr>
+<tr><td>订阅用户数</td><td class="num"><strong>45,000+</strong></td><td class="num">2023-11</td><td>官方新闻稿 <span class="badge b-official">官方</span>。此后<strong>再未更新过用户数</strong>——通常是增长不及预期的信号</td></tr>
+<tr><td>平台连接资产</td><td class="num">$5 亿 → <strong>$50 亿</strong></td><td class="num">2023-11 → 现值</td><td>官网首页现称 "over $5 BILLION in linked assets" <span class="badge b-official">官方</span>。约 2.7 年增长 10 倍</td></tr>
+<tr><td>官网用户表述</td><td>"Thousands of investors"</td><td class="num">2026-08</td><td>措辞从"45,000 订阅用户"退回到模糊的"数千投资者"，值得注意</td></tr>
+<tr><td>Android 安装量</td><td class="num">50,000+</td><td class="num">2026-07-29</td><td>Google Play 公开数据 <span class="badge b-official">官方</span></td></tr>
+<tr><td>iOS 评分 / 评分数</td><td class="num">3.92 分 / 391 条</td><td class="num">2026-07-30</td><td>美区 App Store <span class="badge b-official">官方</span>。评分数偏少，说明 iOS 活跃盘子不大</td></tr>
+<tr><td>专业投资者社区</td><td class="num">15,000+</td><td class="num">2022-07</td><td>并购 SharingAlpha 带来的欧洲/英国基金分析师社区</td></tr>
+<tr><td>TIFIN.AI 企业客户</td><td class="num">10+ 家</td><td class="num">2026-04</td><td>集团 B2B 侧，非 Magnifi <span class="badge b-official">官方</span></td></tr>
+</table>
+
+<div class="note">
+<strong>关于"$50 亿连接资产"的正确解读：</strong>这是<strong>用户授权 Magnifi 读取的第三方账户总资产</strong>（通过 Plaid 类聚合连接 Fidelity / Robinhood / Schwab / E*TRADE 等），<strong>不是 AUM，不产生管理费</strong>。它只是一个"可见资产"规模指标，衡量的是数据触达而非变现能力。用它对标 Betterment / Wealthfront 的 AUM 是错误的类比。
+</div>
+
+<h3>用户经济性推算</h3>
+<p>按官方唯一披露的 45,000 订阅用户 × $99/年 ARPU ≈ <strong>445 万美元</strong>，与第三方数据库对 Magnifi 的收入估算（约 520 万美元）高度吻合。这从侧面交叉验证了：</p>
+<ul>
+  <li>Magnifi 的 C 端收入大概率处在 <strong>年化 400–800 万美元</strong>区间</li>
+  <li>ARPU 仅 $99/年，属于消费级订阅定价，<strong>必须做到百万级付费用户才能撑起独角兽估值</strong>，目前差两个数量级</li>
+  <li>50,000+ Android 安装 + 391 条 iOS 评分的量级，也不支持"数十万活跃付费用户"的假设</li>
+</ul>
+
+<!-- ============ 4 ============ -->
+<h2><span class="num">04</span>收入规模</h2>
+
+<table>
+<tr><th style="width:230px">来源</th><th style="width:150px">收入估算</th><th style="width:120px">口径</th><th>可信度评估</th></tr>
+<tr><td>Magnifi / TIFIN 官方</td><td><strong>从未披露</strong></td><td>—</td><td>私有公司，无强制披露义务</td></tr>
+<tr><td>Prospeo（B2B 数据库）</td><td class="num">$5.2M / 年</td><td>Magnifi by TIFIN</td><td><span class="badge b-est">中低</span> 主体正确，但为算法估算；同时给出人效 $137K/人、估值 $16.7M（按行业收入倍数机械推算，参考价值低）</td></tr>
+<tr><td>本报告交叉推算</td><td class="num">$4.5M–$8M / 年</td><td>C 端订阅</td><td><span class="badge b-est">推算</span> 基于 45,000 订阅用户 × $99 及后续增长假设</td></tr>
+<tr><td>GetLatka（$15.4M ARR）</td><td colspan="3" style="color:var(--up)"><strong>❌ 不可用</strong>——该词条对应 VideoVerse 旗下体育 AI 视频公司 Magnifi，与本主体无关</td></tr>
+</table>
+
+<p>另需注意：Magnifi Enterprise（B2B）与 Magnifi Communities（投研订阅）的收入均<strong>未被上述任何第三方估算覆盖</strong>。若这两条线已有规模，实际集团口径收入会高于 520 万美元，但缺乏任何公开数据支撑，无法量化。</p>
+
+<div class="note">
+<strong>反向验证信号：</strong>TIFIN 集团在 2026 年 4 月的 AI 业务整合新闻中，列举旗下公司时只提到 TIFIN.AI、TIFIN @Work、TIFIN AMP、TIFIN Give，<strong>完全没有提及 Magnifi</strong>。对于一个成立最早、品牌最响的产品，在集团级战略稿中被"省略"，通常意味着它在集团营收结构中的权重已经不高。
+</div>
+
+<!-- ============ 5 ============ -->
+<h2><span class="num">05</span>融资情况</h2>
+
+<p>Magnifi 本身<strong>没有独立的机构股权融资历史</strong>，融资全部发生在母公司 TIFIN 层面。</p>
+
+<h3>TIFIN Group 融资全景</h3>
+<table>
+<tr><th style="width:110px">时间</th><th style="width:100px">轮次</th><th style="width:110px">金额</th><th style="width:110px">投后估值</th><th>投资方</th></tr>
+<tr><td class="num">2021-04</td><td>Series B</td><td class="num">未单独披露</td><td class="num">$1.84 亿</td><td>J.P. Morgan Asset Management、Morningstar、Broadridge</td></tr>
+<tr><td class="num">2021-10</td><td>Series C</td><td class="num">未单独披露</td><td class="num">$4.47 亿</td><td>Hamilton Lane（NASDAQ: HLNE）领投</td></tr>
+<tr><td class="num">2022-05</td><td><strong>Series D</strong></td><td class="num"><strong>$1.09 亿</strong></td><td class="num"><strong>$8.42 亿</strong></td><td>新增 Franklin Resources（富兰克林邓普顿）、Motive Partners（创始人 Rob Heyvaert 进入董事会）；J.P. Morgan AM、Hamilton Lane 加注</td></tr>
+<tr><td class="num">2023-11</td><td>债权融资</td><td class="num">$2,110 万</td><td>—</td><td>Crunchbase 记录在 Magnifi 主体名下 <span class="badge b-third">第三方</span></td></tr>
+<tr><td class="num">2024-04</td><td>战略投资</td><td class="num">$1,000 万</td><td>未披露</td><td><strong>SEI Investments</strong></td></tr>
+<tr><td class="num">2026-06</td><td>战略投资</td><td class="num">未披露</td><td>未披露</td><td><strong>FactSet</strong> 对 TIFIN.AI 战略投资（伴随产品合作）</td></tr>
+<tr style="background:#f0f3f7"><td colspan="2"><strong>累计</strong></td><td class="num"><strong>约 $2.19 亿</strong></td><td class="num">峰值 $8.42 亿</td><td>A–D 轮在 18 个月内累计约 $2.04 亿（官方口径）</td></tr>
+</table>
+
+<h3>融资节奏解读</h3>
+<ul>
+  <li><strong>2021–2022 是绝对高峰：</strong>13 个月内估值从 $1.84 亿飙到 $8.42 亿（4.6 倍），踩中了 fintech + 大模型前夜的双重风口</li>
+  <li><strong>2022 年 5 月至今没有新的股权融资轮次：</strong>已超过 4 年。期间只有 SEI（$1000 万）和 FactSet 两笔战略投资，且均未披露估值——这在一级市场通常意味着<strong>估值未能提升，甚至可能平轮/下调</strong></li>
+  <li><strong>投资人结构高度"产业化"：</strong>J.P. Morgan、Morningstar、Broadridge、Franklin Templeton、Hamilton Lane、SEI、FactSet 全是资管/财富科技产业方，几乎没有纯财务 VC。好处是渠道与背书，代价是退出路径高度依赖产业并购</li>
+  <li><strong>已验证的退出能力：</strong>55ip 卖给 J.P. Morgan、Paralel 成功退出——TIFIN 的孵化器打法本质是"孵化—做大—卖掉"，这也提示 <strong>Magnifi 本身存在被单独出售的可能性</strong></li>
+</ul>
+
+<!-- ============ 6 ============ -->
+<h2><span class="num">06</span>发展时间线</h2>
+
+<div class="tl">
+  <div class="tl-item"><div class="yr">2020</div><div class="txt">Magnifi 起步（Origins），以"投资的自然语言搜索引擎"切入，主打用大白话搜 ETF / 基金</div></div>
+  <div class="tl-item"><div class="yr">2021</div><div class="txt">上线 Magnifi Brokerage，从"搜索工具"变成"可交易平台"；同年 TIFIN 完成 B、C 两轮，估值冲到 $4.47 亿</div></div>
+  <div class="tl-item"><div class="yr">2022-05</div><div class="txt">TIFIN Series D $1.09 亿 @ $8.42 亿估值，明确将资金投向"Magnifi 的消费者平台"扩张</div></div>
+  <div class="tl-item"><div class="yr">2022-07</div><div class="txt">收购 <strong>SharingAlpha</strong>（15,000+ 全球专业基金投资者社区，英国/欧洲为主），启动国际化</div></div>
+  <div class="tl-item"><div class="yr">2022</div><div class="txt">发布个性化 AI 助手 + 多元化组合 + 实时市场洞察（<strong>早于 ChatGPT 发布</strong>，这是 TIFIN 反复强调的先发叙事）</div></div>
+  <div class="tl-item"><div class="yr">2023-07</div><div class="txt">上线外部券商账户整合能力，可跨 Fidelity / Robinhood / Schwab / E*TRADE 聚合分析</div></div>
+  <div class="tl-item"><div class="yr">2023-11</div><div class="txt"><strong>里程碑发布：45,000+ 订阅用户，连接资产突破 $5 亿</strong>。这是官方最后一次公布用户数</div></div>
+  <div class="tl-item"><div class="yr">2024</div><div class="txt">上线风险情景分析（Risk Scenarios）；获 FinTech Breakthrough "Best Fintech Startup"；SEI 战略投资 $1000 万</div></div>
+  <div class="tl-item"><div class="yr">2025-03</div><div class="txt">获 FinTech Breakthrough <strong>"Best Retail Investment Company 2025"</strong>（连续第二年获奖）</div></div>
+  <div class="tl-item"><div class="yr">2025</div><div class="txt">推出 <strong>Magnifi Enterprise</strong>，正式向 B2B2C 转型</div></div>
+  <div class="tl-item"><div class="yr">2026-04-14</div><div class="txt">TIFIN 集团整合旗下 AI 业务，发布 <strong>TIFIN.AI</strong>（宣称行业首个 agentic OS，60+ 人团队、10+ 企业客户）。<strong>Magnifi 未被纳入整合名单</strong></div></div>
+  <div class="tl-item"><div class="yr">2026-05-26</div><div class="txt">成立 TIFIN Australia 合资公司（前 Iress / PEXA CEO Marcus Price 任执行董事长）</div></div>
+  <div class="tl-item"><div class="yr">2026-06-29</div><div class="txt"><strong>FactSet 与 TIFIN.AI 达成合作并战略投资</strong>，Agent 将嵌入 FactSet Workstation（Meeting Prep Agent / Book Intelligence Agent）</div></div>
+</div>
+
+<!-- ============ 7 ============ -->
+<h2><span class="num">07</span>核心判断：三个结构性问题</h2>
+
+<h3>① C 端 AI 投顾的变现天花板极低</h3>
+<p>$99/年的 ARPU 决定了这是一门"消费订阅"生意而非"金融"生意。对比：Betterment / Wealthfront 按 AUM 收 0.25%，$50 亿资产对应 1,250 万美元年收入；而 Magnifi 连接了 $50 亿资产却<strong>一分管理费都不收</strong>，只能靠 $99 订阅。这是主动的商业模式选择（避免利益冲突、无 PFOF），但也主动放弃了金融业最肥的变现层。</p>
+
+<h3>② 官方数据披露的"静默"是最强的负面信号</h3>
+<p>2023 年 11 月高调发布 45,000 用户后，接下来 2 年 9 个月<strong>没有任何一次用户数更新</strong>，官网表述反而从具体数字退回到"thousands of investors"。同期发布的全是奖项类软性新闻。连接资产从 $5 亿涨到 $50 亿是真实增长，但资产规模增长可以来自少数高净值用户接入大账户，与用户数增长不是一回事。</p>
+
+<h3>③ 母公司战略重心已明确转移</h3>
+<p>2026 年 TIFIN 的三件大事——TIFIN.AI 发布、TIFIN Australia、FactSet 合作 —— <strong>全部是 B2B</strong>，且新闻稿中 Magnifi 均未被提及。TIFIN 官网导航已把 TIFIN.AI 放在首位，Magnifi 只在 Products 下拉里作为外链存在。结合 TIFIN "孵化—做大—卖掉"（55ip → JPMorgan、Paralel 已退出）的一贯打法，<strong>Magnifi 未来 12–24 个月被剥离或出售的概率不低</strong>。</p>
+
+<h3>竞争格局压力</h3>
+<table>
+<tr><th style="width:180px">竞争层</th><th>代表玩家</th><th>对 Magnifi 的威胁</th></tr>
+<tr><td>券商原生 AI</td><td>Robinhood Cortex、Schwab、Fidelity、Interactive Brokers</td><td style="color:var(--up)"><strong>最高</strong>——用户已在券商内，原生 AI 免费且直接触达持仓，Magnifi 的"聚合"价值被釜底抽薪</td></tr>
+<tr><td>通用大模型</td><td>ChatGPT / Claude / Gemini + 联网与数据插件</td><td style="color:var(--up)"><strong>高</strong>——投研问答的门槛被通用模型迅速拉平，$14/月的独立订阅越来越难卖</td></tr>
+<tr><td>垂直投研 AI</td><td>Finchat / Fintool / AlphaSense</td><td>中——多主攻专业机构，与 Magnifi 的零售定位错位</td></tr>
+<tr><td>传统 Robo-advisor</td><td>Betterment、Wealthfront</td><td>中——AUM 模式变现能力更强，但产品智能化程度不及</td></tr>
+</table>
+
+<!-- ============ 8 ============ -->
+<h2><span class="num">08</span>数据可信度说明</h2>
+<table>
+<tr><th style="width:230px">数据项</th><th style="width:100px">可信度</th><th>依据</th></tr>
+<tr><td>45,000 订阅用户 / $5 亿连接资产</td><td><span class="badge b-official">高</span></td><td>TIFIN 官方新闻稿（2023-11-28），PR Newswire 同步发布</td></tr>
+<tr><td>$50 亿连接资产</td><td><span class="badge b-official">高</span></td><td>magnifi.com 官网首页现值（未标注具体时点）</td></tr>
+<tr><td>定价 $99/年、$14/月</td><td><span class="badge b-official">高</span></td><td>官网 Premium 页 + App Store / Google Play 应用描述，多方一致</td></tr>
+<tr><td>TIFIN 各轮估值与金额</td><td><span class="badge b-official">高</span></td><td>TIFIN 官方 Series D 新闻稿明确列出 B 轮 $1.84 亿、C 轮 $4.47 亿、D 轮 $1.09 亿 @ $8.42 亿</td></tr>
+<tr><td>累计融资 $2.19 亿 / SEI $1000 万</td><td><span class="badge b-third">中</span></td><td>第三方数据库（AIFI Map）汇总，与官方 $2.04 亿（A–D 轮）可交叉印证</td></tr>
+<tr><td>Magnifi 年收入 $520 万</td><td><span class="badge b-est">中低</span></td><td>Prospeo 算法估算，但与"用户数 × ARPU"独立推算结果吻合</td></tr>
+<tr><td>Magnifi $2110 万债权融资</td><td><span class="badge b-est">低</span></td><td>仅 Crunchbase 单一来源，未见官方或媒体佐证</td></tr>
+<tr><td>Magnifi Enterprise 客户数 / 收入</td><td>—</td><td><strong>完全无公开数据</strong></td></tr>
+</table>
+
+<h3>主要信息源</h3>
+<p class="src">
+· TIFIN 官网新闻稿 —— <a href="https://tifin.com/news">tifin.com/news</a>（Series D、45,000 用户里程碑、TIFIN.AI 发布、TIFIN Australia、FactSet 合作、Fintech Breakthrough 获奖）<br>
+· Magnifi 官网 —— <a href="https://magnifi.com">magnifi.com</a>（首页、Premium、Enterprise、Company 时间线、法律披露）<br>
+· Apple App Store / Google Play —— 应用评分、安装量、订阅定价、更新时间<br>
+· PR Newswire / GlobeNewswire —— 官方稿件二次发布源<br>
+· Prospeo、AIFI Map、Crunchbase —— 第三方公司数据库（收入、员工、融资汇总，仅作参考）<br>
+· SEC IAPD —— Magnifi LLC 注册投资顾问信息（CRD #309397）
+</p>
+
+<footer>
+调研完成时间：2026 年 8 月 4 日 · 本报告基于公开信息整理，第三方估算数据已明确标注，不构成投资建议。<br>
+Magnifi 为私有公司，用户与收入数据未经审计，官方最后一次披露用户数为 2023 年 11 月。
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,119 @@
+{
+  "coverage": [
+    {
+      "name": "investments-301-top-position-row-click-result",
+      "module": "investments",
+      "label": "top-position-row-click-result",
+      "url": "https://magnifi.com/investments",
+      "ok": true
+    },
+    {
+      "name": "investments-302-add-ticker-search-tsla",
+      "module": "investments",
+      "label": "add-ticker-search-tsla",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "investments-303-add-ticker-selected",
+      "module": "investments",
+      "label": "add-ticker-selected",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "investments-304-watchlist-after-add-tsla",
+      "module": "investments",
+      "label": "watchlist-after-add-tsla",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "company-305-tsla-owned-tab-01-the-bottom-line",
+      "module": "company",
+      "label": "tsla-owned-tab-01-the-bottom-line",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "company-306-tsla-owned-tab-02-position",
+      "module": "company",
+      "label": "tsla-owned-tab-02-position",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "company-307-tsla-owned-tab-03-performance",
+      "module": "company",
+      "label": "tsla-owned-tab-03-performance",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "company-308-tsla-owned-tab-04-basics",
+      "module": "company",
+      "label": "tsla-owned-tab-04-basics",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "company-309-tsla-owned-tab-05-news",
+      "module": "company",
+      "label": "tsla-owned-tab-05-news",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "company-310-tsla-owned-tab-06-financials",
+      "module": "company",
+      "label": "tsla-owned-tab-06-financials",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "company-311-tsla-owned-tab-07-ratings",
+      "module": "company",
+      "label": "tsla-owned-tab-07-ratings",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "company-312-tsla-owned-tab-08-estimates",
+      "module": "company",
+      "label": "tsla-owned-tab-08-estimates",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "company-313-tsla-owned-tab-09-ownership",
+      "module": "company",
+      "label": "tsla-owned-tab-09-ownership",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "company-314-tsla-owned-tab-10-health",
+      "module": "company",
+      "label": "tsla-owned-tab-10-health",
+      "url": "https://magnifi.com/investments?tab=watchlist",
+      "ok": true
+    },
+    {
+      "name": "company-315-tsla-inline-ask-panel",
+      "module": "company",
+      "label": "tsla-inline-ask-panel",
+      "url": "https://magnifi.com/conversations/c42cf520-f805-494d-ab0e-8bc1d8445b51",
+      "ok": true
+    }
+  ],
+  "ledger": [
+    {
+      "action": "add TSLA to watchlist",
+      "at": "2026-08-09T00:17:35.380Z"
+    },
+    {
+      "check": "TSLA still in watchlist?",
+      "value": true
+    }
+  ]
+}
