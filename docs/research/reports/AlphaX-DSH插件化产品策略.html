@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AlphaX 与 DeepSeek Harness 插件生态的产品架构说明">
+  <title>AlphaX × DSH｜Plugin-native, not Plugin-dependent</title>
+  <style>
+    :root {
+      --page: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef3f9;
+      --surface-3: #e5edf7;
+      --ink: #102033;
+      --muted: #5e6e82;
+      --faint: #8a98aa;
+      --line: #dce4ee;
+      --line-strong: #c8d4e2;
+      --navy: #081425;
+      --navy-2: #102640;
+      --blue: #2969dc;
+      --blue-soft: #e7efff;
+      --cyan: #0c7c8c;
+      --cyan-soft: #ddf3f5;
+      --green: #167252;
+      --green-soft: #e0f3ea;
+      --amber: #99601a;
+      --amber-soft: #fbefd7;
+      --red: #a83c3c;
+      --red-soft: #fbe6e6;
+      --purple: #6651bb;
+      --purple-soft: #eee9ff;
+      --shadow: 0 18px 54px rgba(22, 41, 67, 0.08);
+      --radius: 22px;
+      --radius-sm: 13px;
+    }
+
+    [data-theme="dark"] {
+      --page: #09111d;
+      --surface: #101b2a;
+      --surface-2: #142235;
+      --surface-3: #1a2b42;
+      --ink: #eaf1fa;
+      --muted: #a7b5c8;
+      --faint: #71839a;
+      --line: #243750;
+      --line-strong: #35506e;
+      --navy: #050b13;
+      --navy-2: #102640;
+      --blue: #76a3ff;
+      --blue-soft: #172d52;
+      --cyan: #63c5d1;
+      --cyan-soft: #15363e;
+      --green: #6bc79f;
+      --green-soft: #173a2e;
+      --amber: #f0bc70;
+      --amber-soft: #3a2b16;
+      --red: #ef9898;
+      --red-soft: #412226;
+      --purple: #b3a3ff;
+      --purple-soft: #2b2450;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: 64px;
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+      background: color-mix(in srgb, var(--page) 88%, transparent);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 760;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      letter-spacing: -0.04em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    nav a {
+      padding: 8px 11px;
+      border-radius: 9px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 28px 90px;
+    }
+
+    section {
+      scroll-margin-top: 86px;
+      margin-top: 94px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-top: 28px;
+      padding: 72px 60px 54px;
+      border: 1px solid #1d3452;
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(62, 128, 244, 0.24), transparent 26%),
+        radial-gradient(circle at 18% 82%, rgba(23, 158, 148, 0.16), transparent 28%),
+        var(--navy);
+      color: #f5f8fc;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.26;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 830px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 99px;
+      color: #c4d5ea;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #79dab4;
+      box-shadow: 0 0 0 5px rgba(121, 218, 180, 0.12);
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 24px 0 18px;
+      font-size: clamp(42px, 6vw, 74px);
+      line-height: 1.03;
+      letter-spacing: -0.055em;
+      font-weight: 790;
+    }
+
+    .hero-lead {
+      max-width: 720px;
+      margin: 0;
+      color: #b8c8da;
+      font-size: clamp(17px, 2vw, 21px);
+      line-height: 1.65;
+    }
+
+    .hero-callout {
+      max-width: 840px;
+      margin-top: 34px;
+      padding: 22px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 17px;
+    }
+
+    .hero-callout strong {
+      color: #ffffff;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+
+    .hero-tag {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #c9d8e9;
+      font-size: 12px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 430px);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .section-index {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--blue);
+      font: 700 12px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.12em;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 8px 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .g2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .g3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .g4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 8px 28px rgba(22, 41, 67, 0.035);
+    }
+
+    .card.compact {
+      padding: 19px;
+      border-radius: var(--radius-sm);
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin: 12px 0 0;
+    }
+
+    .card li {
+      margin: 7px 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .b-blue { color: var(--blue); background: var(--blue-soft); }
+    .b-green { color: var(--green); background: var(--green-soft); }
+    .b-amber { color: var(--amber); background: var(--amber-soft); }
+    .b-red { color: var(--red); background: var(--red-soft); }
+    .b-purple { color: var(--purple); background: var(--purple-soft); }
+    .b-cyan { color: var(--cyan); background: var(--cyan-soft); }
+
+    .signal-strip {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--line);
+    }
+
+    .signal {
+      min-height: 160px;
+      padding: 25px;
+      background: var(--surface);
+    }
+
+    .signal .number {
+      margin-bottom: 7px;
+      color: var(--blue);
+      font-size: 40px;
+      font-weight: 770;
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .signal .label {
+      font-weight: 700;
+    }
+
+    .signal .desc {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .reality-check {
+      margin-top: 14px;
+      padding: 16px 18px;
+      border: 1px solid color-mix(in srgb, var(--amber) 24%, var(--line));
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-size: 14px;
+    }
+
+    .ecosystem-card {
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ecosystem-card a {
+      text-decoration: none;
+    }
+
+    .ecosystem-card .repo {
+      margin: 10px 0 5px;
+      font-size: 15px;
+      font-weight: 730;
+    }
+
+    .ecosystem-card .desc {
+      flex: 1;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .ecosystem-card .lesson {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .option {
+      position: relative;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .option.recommended {
+      border: 2px solid var(--blue);
+      transform: translateY(-8px);
+    }
+
+    .option-letter {
+      width: 36px;
+      height: 36px;
+      margin-bottom: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .option.recommended .option-letter {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .option h3 {
+      font-size: 22px;
+    }
+
+    .option .summary {
+      min-height: 76px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 10px;
+      align-items: center;
+      margin: 10px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .bar {
+      height: 7px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--surface-3);
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--blue);
+    }
+
+    .option .verdict {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .architecture {
+      padding: 30px;
+      border: 1px solid var(--line-strong);
+      border-radius: 28px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .view-switch {
+      display: inline-flex;
+      margin-bottom: 24px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface-2);
+    }
+
+    .view-switch button {
+      padding: 8px 13px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font: 650 12px/1.2 inherit;
+    }
+
+    .view-switch button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 3px 12px rgba(20, 40, 70, 0.08);
+    }
+
+    .architecture-view[hidden] {
+      display: none;
+    }
+
+    .surface-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .surface-box {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-2);
+      text-align: center;
+    }
+
+    .surface-box strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 17px;
+    }
+
+    .surface-box span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .down {
+      display: grid;
+      place-items: center;
+      height: 54px;
+      color: var(--faint);
+      font-size: 20px;
+    }
+
+    .layer {
+      position: relative;
+      margin: 0 auto;
+      padding: 24px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .layer + .layer {
+      margin-top: 12px;
+    }
+
+    .layer.alpha {
+      border: 2px solid var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .layer.dsh {
+      width: 86%;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+    }
+
+    .layer.base {
+      width: 72%;
+      border: 2px solid var(--green);
+      background: var(--green-soft);
+    }
+
+    .layer-title {
+      font-size: 19px;
+      font-weight: 760;
+    }
+
+    .layer-sub {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .layer-items {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 15px;
+    }
+
+    .layer-items span {
+      padding: 6px 9px;
+      border: 1px solid color-mix(in srgb, var(--line-strong) 70%, transparent);
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--surface) 72%, transparent);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .plugin-boundary {
+      display: grid;
+      grid-template-columns: 1fr 72px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .boundary-arrow {
+      display: grid;
+      place-items: center;
+      color: var(--faint);
+      font-size: 26px;
+    }
+
+    .checklist {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      position: relative;
+      margin: 9px 0;
+      padding-left: 23px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .checklist.good li::before,
+    .checklist.bad li::before {
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .checklist.good li::before {
+      content: "✓";
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .checklist.bad li::before {
+      content: "×";
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .tradeoff {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .tradeoff-head {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 760;
+    }
+
+    .tradeoff-item {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 10px;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tradeoff-item:last-child {
+      border-bottom: 0;
+    }
+
+    .tradeoff-icon {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .tradeoff.good .tradeoff-icon {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .tradeoff.bad .tradeoff-icon {
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .tradeoff-title {
+      font-size: 14px;
+      font-weight: 720;
+    }
+
+    .tradeoff-copy {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .edition {
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .edition-number {
+      color: var(--faint);
+      font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .edition h3 {
+      margin-top: 18px;
+      font-size: 23px;
+    }
+
+    .edition .audience {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .edition .body {
+      flex: 1;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .edition .rule {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .governance {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--line);
+      gap: 1px;
+    }
+
+    .gate {
+      min-height: 156px;
+      padding: 22px;
+      background: var(--surface);
+    }
+
+    .gate-no {
+      margin-bottom: 12px;
+      color: var(--blue);
+      font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .gate-title {
+      font-weight: 730;
+    }
+
+    .gate-copy {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .roadmap {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .roadmap::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 20px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    .phase {
+      position: relative;
+      padding-top: 48px;
+    }
+
+    .phase::before {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: 18px;
+      width: 14px;
+      height: 14px;
+      border: 4px solid var(--page);
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 0 1px var(--line-strong);
+    }
+
+    .phase-card {
+      min-height: 190px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+    }
+
+    .phase-label {
+      color: var(--blue);
+      font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .phase-title {
+      margin-top: 10px;
+      font-weight: 750;
+    }
+
+    .phase-copy {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .final {
+      padding: 52px;
+      border-radius: 28px;
+      background: var(--navy);
+      color: #f4f8fc;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .final .small {
+      color: #8ea5bf;
+      font: 700 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: 0.12em;
+    }
+
+    .final blockquote {
+      max-width: 880px;
+      margin: 24px auto 16px;
+      font-size: clamp(28px, 4vw, 49px);
+      font-weight: 770;
+      line-height: 1.18;
+      letter-spacing: -0.045em;
+    }
+
+    .final p {
+      max-width: 780px;
+      margin: 0 auto;
+      color: #afc0d3;
+      font-size: 15px;
+    }
+
+    footer {
+      margin-top: 54px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 22px;
+      color: var(--faint);
+      font-size: 12px;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--blue);
+    }
+
+    @media (max-width: 980px) {
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+      .g3,
+      .g4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .signal-strip {
+        grid-template-columns: 1fr;
+      }
+      .plugin-boundary {
+        grid-template-columns: 1fr;
+      }
+      .boundary-arrow {
+        height: 34px;
+        transform: rotate(90deg);
+      }
+      .governance {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .roadmap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .roadmap::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        height: auto;
+      }
+      .topbar-inner {
+        min-height: 62px;
+        padding: 10px 16px;
+        flex-wrap: wrap;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+      }
+      .wrap {
+        padding: 0 16px 64px;
+      }
+      .hero {
+        padding: 48px 24px 34px;
+        border-radius: 22px;
+      }
+      h1 {
+        font-size: 43px;
+      }
+      section {
+        margin-top: 68px;
+      }
+      .g2,
+      .g3,
+      .g4,
+      .surface-row,
+      .governance,
+      .roadmap {
+        grid-template-columns: 1fr;
+      }
+      .option.recommended {
+        transform: none;
+      }
+      .architecture {
+        padding: 20px 14px;
+      }
+      .layer.dsh,
+      .layer.base {
+        width: 100%;
+      }
+      .roadmap .phase {
+        padding-top: 18px;
+      }
+      .roadmap .phase::before {
+        display: none;
+      }
+      .final {
+        padding: 38px 20px;
+      }
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    @media print {
+      .topbar,
+      .view-switch {
+        display: none;
+      }
+      body {
+        background: #fff;
+      }
+      .wrap {
+        max-width: none;
+        padding: 0;
+      }
+      section {
+        break-inside: avoid;
+        margin-top: 48px;
+      }
+      .hero,
+      .card,
+      .architecture,
+      .final {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">AX</div>
+        <span>AlphaX × DSH</span>
+      </div>
+      <nav aria-label="页面目录">
+        <a href="#signal">生态信号</a>
+        <a href="#options">三种形态</a>
+        <a href="#architecture">推荐架构</a>
+        <a href="#boundary">插件边界</a>
+        <a href="#tradeoffs">产品得失</a>
+        <a href="#strategy">产品策略</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换明暗主题" title="切换明暗主题">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="top">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse"></span> Product Architecture Brief · 2026.08.14</div>
+        <h1>Plugin-native,<br>not Plugin-dependent.</h1>
+        <p class="hero-lead">
+          AlphaX 应充分利用 DeepSeek Harness 的 Runtime、插件生态与分发能力，
+          但不能把用户 Agent、金融事实和产品主权交给宿主。
+        </p>
+        <div class="hero-callout">
+          <strong>推荐：</strong>保留独立 AlphaX 产品，同时发布官方 DSH Companion Plugin。
+          插件是第二入口和生态桥梁；AlphaX Control Plane 仍是用户、记忆、议程、判断与权限的唯一权威。
+        </div>
+        <div class="hero-tags">
+          <span class="hero-tag">独立产品体验</span>
+          <span class="hero-tag">DSH 生态分发</span>
+          <span class="hero-tag">薄插件 · 厚平台</span>
+          <span class="hero-tag">AlphaBase 确定性</span>
+          <span class="hero-tag">受控第三方扩展</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="signal">
+      <div class="section-head">
+        <div>
+          <span class="section-index">01 / ECOSYSTEM SIGNAL</span>
+          <h2>生态是真的，成熟度还不是</h2>
+        </div>
+        <p class="section-intro">
+          DSH 的 Cordis、Profile、Bundle、插件 CLI、Web 配置与 Plugin Inventory
+          共同表明“万物皆插件”是产品方向。但 GitHub Topic 数量不能直接等同于成熟插件数量。
+        </p>
+      </div>
+
+      <div class="signal-strip">
+        <div class="signal">
+          <div class="number">1,030</div>
+          <div class="label">GitHub Topic 仓库</div>
+          <div class="desc">截至 2026-08-14，`topic:dsh-plugin` 搜索结果。包含 DSH 本体、完整应用、Skill、MCP、教程和非插件仓库。</div>
+        </div>
+        <div class="signal">
+          <div class="number">&lt; 48h</div>
+          <div class="label">大量插件的公开时间</div>
+          <div class="desc">许多代表性插件在 8 月 13–14 日创建或集中发布，迭代速度极快，但缺少长周期用户与兼容性验证。</div>
+        </div>
+        <div class="signal">
+          <div class="number">5 类</div>
+          <div class="label">已出现产品级扩展</div>
+          <div class="desc">完整产品桥、长期记忆、定时自动化、持久 Workflow、Generative UI，已经超过“几个工具函数”的阶段。</div>
+        </div>
+      </div>
+
+      <div class="reality-check">
+        <strong>正确解读：</strong>这是一个强烈的生态方向和开发者热度信号，不是“已有上千个可直接用于金融生产的成熟插件”。
+      </div>
+
+      <div class="grid g3" style="margin-top:16px">
+        <article class="card compact ecosystem-card">
+          <span class="badge b-blue">完整产品桥</span>
+          <a class="repo" href="https://github.com/whiteguo233/dsh-openbiliclaw" target="_blank" rel="noreferrer">OpenBiliClaw Plugin</a>
+          <div class="desc">把推荐面板、22 个 Agent 工具和 Skill 带入 DSH，但画像、调度、SQLite 和爬取后端仍属于主产品。</div>
+          <div class="lesson">给 AlphaX 的启示：薄插件、厚后端。</div>
+        </article>
+        <article class="card compact ecosystem-card">
+          <span class="badge b-purple">长期记忆</span>
+          <a class="repo" href="https://github.com/csyangwen/dsh-memory-evolve" target="_blank" rel="noreferrer">dsh-memory-evolve</a>
+          <div class="desc">跨会话记忆、待办、技能进化、会话协作和评审，说明插件可以长成一层 Agent OS。</div>
+          <div class="lesson">给 AlphaX 的警告：多套记忆会争夺权威。</div>
+        </article>
+        <article class="card compact ecosystem-card">
+          <span class="badge b-cyan">定时任务</span>
+          <a class="repo" href="https://github.com/titanwings/dsh-automation" target="_blank" rel="noreferrer">dsh-automation</a>
+          <div class="desc">Fresh Session、durable run history、权限边界和 at-most-once 调度，展示了 Plugin 承载完整产品模块的可能。</div>
+          <div class="lesson">给 AlphaX 的启示：DSH 能补运行能力，但不是业务 Scheduler。</div>
+        </article>
+        <article class="card compact ecosystem-card">
+          <span class="badge b-green">持久工作流</span>
+          <a class="repo" href="https://github.com/icetomoyo/dsh_workflow" target="_blank" rel="noreferrer">DSH Workflow</a>
+          <div class="desc">版本化 Capsule、Run Graph、续跑、证据、预算与治理，把一次性多 Agent 变成可复用工作流产品。</div>
+          <div class="lesson">给 AlphaX 的启示：可借执行原语，不借金融权威。</div>
+        </article>
+        <article class="card compact ecosystem-card">
+          <span class="badge b-amber">Generative UI</span>
+          <a class="repo" href="https://github.com/omdsh-dev/dsh-genui" target="_blank" rel="noreferrer">dsh-genui</a>
+          <div class="desc">在会话中渲染交互式图表、表单与事件回路，同时通过 Registry/DOM 双通道适配不同宿主版本。</div>
+          <div class="lesson">给 AlphaX 的警告：UI 扩展兼容面会快速膨胀。</div>
+        </article>
+        <article class="card compact ecosystem-card">
+          <span class="badge b-red">供应链现实</span>
+          <div class="repo">Snapshot / Patch / DOM Fallback</div>
+          <div class="desc">社区项目已经出现固定 DSH Snapshot、宿主源码路径、旧版 Patch、手工重启和不同构建方式。</div>
+          <div class="lesson">给 AlphaX 的结论：必须有审核 Profile 与版本锁。</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="options">
+      <div class="section-head">
+        <div>
+          <span class="section-index">02 / THREE PRODUCT FORMS</span>
+          <h2>“做成插件”其实有三种答案</h2>
+        </div>
+        <p class="section-intro">
+          关键不是是否使用 Plugin 技术，而是谁拥有用户关系、核心状态、产品体验和最终结果。
+        </p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card option">
+          <div class="option-letter">A</div>
+          <span class="badge b-amber" style="align-self:flex-start">Plugin-only</span>
+          <h3>AlphaX 完全成为 DSH 插件</h3>
+          <p class="summary">用户先进入 DSH，再安装 AlphaX。DSH Shell 就是产品，AlphaX 是金融能力包和工作台面板。</p>
+          <div class="score-row"><span>上线速度</span><div class="bar"><span style="width:92%"></span></div></div>
+          <div class="score-row"><span>生态杠杆</span><div class="bar"><span style="width:94%"></span></div></div>
+          <div class="score-row"><span>产品主权</span><div class="bar"><span style="width:30%"></span></div></div>
+          <div class="score-row"><span>金融可信</span><div class="bar"><span style="width:38%"></span></div></div>
+          <div class="verdict" style="color:var(--amber)">适合开发者工具，不适合作为个人投资者主产品。</div>
+        </article>
+
+        <article class="card option recommended">
+          <div class="option-letter">C</div>
+          <span class="badge b-blue" style="align-self:flex-start">Recommended</span>
+          <h3>独立 AlphaX + DSH Companion</h3>
+          <p class="summary">AlphaX 保留完整产品和 Control Plane，同时发布官方 DSH Plugin，作为第二客户端、生态入口和高级用户工作面。</p>
+          <div class="score-row"><span>上线速度</span><div class="bar"><span style="width:74%"></span></div></div>
+          <div class="score-row"><span>生态杠杆</span><div class="bar"><span style="width:86%"></span></div></div>
+          <div class="score-row"><span>产品主权</span><div class="bar"><span style="width:90%"></span></div></div>
+          <div class="score-row"><span>金融可信</span><div class="bar"><span style="width:91%"></span></div></div>
+          <div class="verdict" style="color:var(--blue)">兼得生态分发、独立体验与金融控制。</div>
+        </article>
+
+        <article class="card option">
+          <div class="option-letter">B</div>
+          <span class="badge b-green" style="align-self:flex-start">Runtime-only</span>
+          <h3>AlphaX 仅内部使用 DSH</h3>
+          <p class="summary">普通用户完全看不到 DSH。AlphaX 使用固定 Runtime Profile，但不向 DSH 生态发布产品入口。</p>
+          <div class="score-row"><span>上线速度</span><div class="bar"><span style="width:62%"></span></div></div>
+          <div class="score-row"><span>生态杠杆</span><div class="bar"><span style="width:30%"></span></div></div>
+          <div class="score-row"><span>产品主权</span><div class="bar"><span style="width:98%"></span></div></div>
+          <div class="score-row"><span>金融可信</span><div class="bar"><span style="width:94%"></span></div></div>
+          <div class="verdict" style="color:var(--green)">最稳妥，但放弃 DSH 的分发与组合红利。</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="section-head">
+        <div>
+          <span class="section-index">03 / RECOMMENDED ARCHITECTURE</span>
+          <h2>双入口，一个 Agent 权威</h2>
+        </div>
+        <p class="section-intro">
+          AlphaX Web 与 DSH Companion Plugin 都只是入口。它们连接同一个 UserAgent、同一份记忆、同一条研究议程和同一套金融验证。
+        </p>
+      </div>
+
+      <div class="architecture">
+        <div class="view-switch" role="tablist" aria-label="架构视角">
+          <button class="active" data-view="product" role="tab">产品视角</button>
+          <button data-view="system" role="tab">系统视角</button>
+        </div>
+
+        <div class="architecture-view" data-panel="product">
+          <div class="surface-row">
+            <div class="surface-box">
+              <strong>AlphaX Web / App</strong>
+              <span>面向普通个人投资者的完整产品体验</span>
+            </div>
+            <div class="surface-box">
+              <strong>AlphaX for DSH</strong>
+              <span>面向开发者、高级用户与小机构的 Companion Plugin</span>
+            </div>
+          </div>
+          <div class="down">↓</div>
+          <div class="layer alpha">
+            <div class="layer-title">AlphaX Personal Investment Agent OS</div>
+            <div class="layer-sub">一个用户 · 一个 Agent · 一份长期状态</div>
+            <div class="layer-items">
+              <span>Identity</span><span>Two-tier Memory</span><span>AgentAgenda</span>
+              <span>Workspace</span><span>Judgment</span><span>Policy</span>
+              <span>Advisory</span><span>Audit</span>
+            </div>
+          </div>
+          <div class="down">↓</div>
+          <div class="layer dsh">
+            <div class="layer-title">DSH Runtime Worker</div>
+            <div class="layer-sub">多轮推理、Tool loop、短期 Session、Subagent 与 Streaming</div>
+          </div>
+          <div class="down">↓</div>
+          <div class="layer base">
+            <div class="layer-title">AlphaBase</div>
+            <div class="layer-sub">金融事实、数据许可、确定性计算与 Evidence</div>
+          </div>
+        </div>
+
+        <div class="architecture-view" data-panel="system" hidden>
+          <div class="surface-row">
+            <div class="surface-box">
+              <strong>AlphaX First-party Client</strong>
+              <span>直接调用 Alpha API，完整拥有 UI 与 onboarding</span>
+            </div>
+            <div class="surface-box">
+              <strong>@alpha/dsh-plugin</strong>
+              <span>Aside Panel + Skills + Remote Tools + Agent Event Bridge</span>
+            </div>
+          </div>
+          <div class="down">↓ OAuth / Pairing / Capability Token ↓</div>
+          <div class="layer alpha">
+            <div class="layer-title">AlphaX Agent Control Plane</div>
+            <div class="layer-sub">用户、记忆、Agenda、Scheduler、权限、预算、Product Store、Final Gate</div>
+            <div class="layer-items">
+              <span>ContextAssembler</span><span>Financial Tool Gateway</span>
+              <span>Runtime Interface</span><span>Evidence Ledger</span><span>Eval Store</span>
+            </div>
+          </div>
+          <div class="down">↓ RunEnvelope / AgentEvent ↓</div>
+          <div class="layer dsh">
+            <div class="layer-title">Curated DSH Profile</div>
+            <div class="layer-sub">固定 Commit、审核插件、最小 Tool 面；不允许任意社区插件进入金融 Session</div>
+          </div>
+          <div class="down">↓ Authenticated coarse-grained tools ↓</div>
+          <div class="layer base">
+            <div class="layer-title">AlphaBase Service</div>
+            <div class="layer-sub">ResearchEngine · MarketData · Analytics · Fact · Source · CalculationSnapshot</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="boundary">
+      <div class="section-head">
+        <div>
+          <span class="section-index">04 / PLUGIN BOUNDARY</span>
+          <h2>薄插件，厚平台</h2>
+        </div>
+        <p class="section-intro">
+          插件负责“让 DSH 看见并使用 AlphaX”，而不是把 AlphaX 的用户状态和金融控制搬进 DSH 进程。
+        </p>
+      </div>
+
+      <div class="plugin-boundary">
+        <article class="card">
+          <span class="badge b-blue">Plugin Owns</span>
+          <h3 style="margin-top:14px">AlphaX DSH Plugin</h3>
+          <ul class="checklist good">
+            <li>AlphaX 侧边工作台与运行进度</li>
+            <li>研究、组合、复核等 Skills</li>
+            <li>少量 Remote Tool 注册</li>
+            <li>OAuth / Device Pairing</li>
+            <li>AgentEvent 与用户反馈桥接</li>
+            <li>宿主版本与 Capability 探测</li>
+            <li>本地缓存的非敏感 UI 状态</li>
+          </ul>
+        </article>
+
+        <div class="boundary-arrow">→</div>
+
+        <article class="card">
+          <span class="badge b-green">Platform Owns</span>
+          <h3 style="margin-top:14px">AlphaX / AlphaBase</h3>
+          <ul class="checklist bad">
+            <li>用户身份与长期 Agent 身份</li>
+            <li>权威记忆、Portfolio 和 Judgment</li>
+            <li>Agenda、Scheduler 和后台任务</li>
+            <li>数据权限、适当性和 Advisory</li>
+            <li>AlphaBase 凭据与 Tushare</li>
+            <li>Evidence、Audit 和 Final Gate</li>
+            <li>计费、通知与产品数据库</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <span class="badge b-purple">Remote Tool Surface</span>
+        <div class="grid g4" style="margin-top:16px">
+          <div class="card compact"><strong>alpha_start_research</strong><p>创建可追踪研究任务，而非在插件中直接跑完整业务。</p></div>
+          <div class="card compact"><strong>alpha_get_workspace</strong><p>按权限读取最小 Workspace 投影。</p></div>
+          <div class="card compact"><strong>alpha_review_premise</strong><p>生成结构化复核提案，不直接覆盖判断。</p></div>
+          <div class="card compact"><strong>alpha_get_evidence</strong><p>返回通过许可和时效检查的 Evidence。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tradeoffs">
+      <div class="section-head">
+        <div>
+          <span class="section-index">05 / PRODUCT TRADE-OFFS</span>
+          <h2>得到生态，也引入组合风险</h2>
+        </div>
+        <p class="section-intro">
+          对金融产品而言，插件化最大的价值是分发和组合；最大的代价是失去一致性、可解释性与安全边界。
+        </p>
+      </div>
+
+      <div class="grid g2">
+        <article class="card tradeoff good">
+          <div class="tradeoff-head">产品收益</div>
+          <div class="tradeoff-item">
+            <div class="tradeoff-icon">01</div>
+            <div><div class="tradeoff-title">生态分发</div><div class="tradeoff-copy">触达 DSH 开发者、高级个人投资者和小机构，降低早期获客与安装教育成本。</div></div>
+          </div>
+          <div class="tradeoff-item">
+            <div class="tradeoff-icon">02</div>
+            <div><div class="tradeoff-title">外围能力复用</div><div class="tradeoff-copy">选择性借用 Browser、Vision、Workflow、Automation、Notification 与 GenUI。</div></div>
+          </div>
+          <div class="tradeoff-item">
+            <div class="tradeoff-icon">03</div>
+            <div><div class="tradeoff-title">专业工作流</div><div class="tradeoff-copy">高级用户可把 AlphaX 与代码、文档、浏览器、内部数据和自有模型组合。</div></div>
+          </div>
+          <div class="tradeoff-item">
+            <div class="tradeoff-icon">04</div>
+            <div><div class="tradeoff-title">形成金融插件合同</div><div class="tradeoff-copy">以 Fact、Source、Artifact、MemoryDelta 和 AdvisoryDraft 约束第三方能力。</div></div>
+          </div>
+        </article>
+
+        <article class="card tradeoff bad">
+          <div class="tradeoff-head">产品代价</div>
+          <div class="tradeoff-item">
+            <div class="tradeoff-icon">01</div>
+            <div><div class="tradeoff-title">产品主权下降</div><div class="tradeoff-copy">Plugin-only 会让用户心智、导航、注册与品牌归属于 DSH，而不是 AlphaX。</div></div>
+          </div>
+          <div class="tradeoff-item">
+            <div class="tradeoff-icon">02</div>
+            <div><div class="tradeoff-title">权威冲突</div><div class="tradeoff-copy">多套记忆、Scheduler、Workflow、GenUI 和 Prompt 插件会改变同一任务的行为。</div></div>
+          </div>
+          <div class="tradeoff-item">
+            <div class="tradeoff-icon">03</div>
+            <div><div class="tradeoff-title">金融数据暴露</div><div class="tradeoff-copy">共享 Context、Tool Registry、Session Event 和进程权限，不等于强隔离 Sandbox。</div></div>
+          </div>
+          <div class="tradeoff-item">
+            <div class="tradeoff-icon">04</div>
+            <div><div class="tradeoff-title">QA 组合爆炸</div><div class="tradeoff-copy">DSH RC、Profile、Web/TUI/Desktop、OS、模型与第三方插件形成巨大支持矩阵。</div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="strategy">
+      <div class="section-head">
+        <div>
+          <span class="section-index">06 / PRODUCT STRATEGY</span>
+          <h2>一个核心，三种产品版本</h2>
+        </div>
+        <p class="section-intro">
+          用不同开放程度服务不同用户，而不是让普通个人投资者承担开发者插件生态的复杂度。
+        </p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card edition">
+          <div class="edition-number">01</div>
+          <h3>AlphaX Cloud</h3>
+          <div class="audience">普通个人投资者</div>
+          <div class="body">
+            完整专属 Agent 工作台。内部使用固定 DSH Runtime 和审核 Profile，用户无须理解 DSH，也不能安装任意插件。
+          </div>
+          <div class="rule">优先目标：信任、一致性、低认知负担。</div>
+        </article>
+        <article class="card edition" style="border:2px solid var(--blue)">
+          <div class="edition-number">02</div>
+          <h3>AlphaX for DSH</h3>
+          <div class="audience">开发者、高级用户、小机构</div>
+          <div class="body">
+            官方 Companion Plugin。连接用户已有 AlphaX Agent，提供侧边面板、Skills、Remote Tools 和事件桥。
+          </div>
+          <div class="rule">优先目标：生态分发、组合能力、专业工作流。</div>
+        </article>
+        <article class="card edition">
+          <div class="edition-number">03</div>
+          <h3>AlphaX Local</h3>
+          <div class="audience">机构与私有部署</div>
+          <div class="body">
+            自托管 Control Plane、固定 DSH Distribution、客户数据 Adapter 和经过审核的私有插件仓库。
+          </div>
+          <div class="rule">优先目标：私有数据、部署控制、治理。</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="governance">
+      <div class="section-head">
+        <div>
+          <span class="section-index">07 / PLUGIN GOVERNANCE</span>
+          <h2>插件能进入金融 Profile 前，要过九道门</h2>
+        </div>
+        <p class="section-intro">
+          社区插件默认不可信。托管 AlphaX 不开放自由安装；审核、固定、隔离和退出机制是产品能力的一部分。
+        </p>
+      </div>
+
+      <div class="governance">
+        <div class="gate"><div class="gate-no">GATE 01</div><div class="gate-title">版本锁</div><div class="gate-copy">固定 Commit/Tag、DSH 兼容快照与升级窗口。</div></div>
+        <div class="gate"><div class="gate-no">GATE 02</div><div class="gate-title">License / SBOM</div><div class="gate-copy">许可证、依赖、构建脚本和供应链检查。</div></div>
+        <div class="gate"><div class="gate-no">GATE 03</div><div class="gate-title">Capability Manifest</div><div class="gate-copy">声明 Tool、Session、UI、文件、网络和模型权限。</div></div>
+        <div class="gate"><div class="gate-no">GATE 04</div><div class="gate-title">数据分类</div><div class="gate-copy">验证 PII、持仓、判断、Evidence 和许可数据处理。</div></div>
+        <div class="gate"><div class="gate-no">GATE 05</div><div class="gate-title">隔离测试</div><div class="gate-copy">独立 Profile、无真实用户数据、故障与越权注入。</div></div>
+        <div class="gate"><div class="gate-no">GATE 06</div><div class="gate-title">金融门禁</div><div class="gate-copy">正式输出必须继续经过 Alpha Final Answer Gate。</div></div>
+        <div class="gate"><div class="gate-no">GATE 07</div><div class="gate-title">兼容矩阵</div><div class="gate-copy">DSH、OS、UI、Provider 和其他审核插件组合。</div></div>
+        <div class="gate"><div class="gate-no">GATE 08</div><div class="gate-title">可观测性</div><div class="gate-copy">运行事件、错误、资源、数据访问和版本可追踪。</div></div>
+        <div class="gate"><div class="gate-no">GATE 09</div><div class="gate-title">Kill Switch</div><div class="gate-copy">可远程禁用、回滚并停止插件继续读取金融数据。</div></div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="section-head">
+        <div>
+          <span class="section-index">08 / ADOPTION PATH</span>
+          <h2>先验证入口价值，再开放生态</h2>
+        </div>
+        <p class="section-intro">
+          不从“做插件市场”开始。先证明 DSH 用户真的需要在现有 Agent 工作区中调用 AlphaX。
+        </p>
+      </div>
+
+      <div class="roadmap">
+        <div class="phase">
+          <div class="phase-card">
+            <div class="phase-label">PHASE 0</div>
+            <div class="phase-title">Bridge Prototype</div>
+            <div class="phase-copy">只做身份配对、4 个只读 Remote Tools 和运行状态面板；不接真实持仓和长期记忆。</div>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-card">
+            <div class="phase-label">PHASE 1</div>
+            <div class="phase-title">Official Companion</div>
+            <div class="phase-copy">发布 Skills、Aside 工作台、Evidence 查看和 AgentEvent 桥；固定 DSH 兼容版本。</div>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-card">
+            <div class="phase-label">PHASE 2</div>
+            <div class="phase-title">Curated Profile</div>
+            <div class="phase-copy">审核少量 Browser、Vision、Workflow 和 Notification 插件，形成 Alpha 官方 Distribution。</div>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-card">
+            <div class="phase-label">PHASE 3</div>
+            <div class="phase-title">Partner Platform</div>
+            <div class="phase-copy">开放金融插件合同、测试套件和合作方接入；不开放未经审核的生产插件市场。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="small">FINAL DECISION</div>
+      <blockquote>AlphaX 应该是 Plugin-native，<br>但不能是 Plugin-dependent。</blockquote>
+      <p>
+        让 DSH 成为 AlphaX 的 Runtime、生态入口和高级用户工作面；
+        让 AlphaX 继续拥有用户 Agent、长期记忆、产品状态与金融控制；
+        让 AlphaBase 始终拥有事实与确定性。
+      </p>
+    </section>
+
+    <footer>
+      <div>AlphaX × DeepSeek Harness · 产品插件化策略单页 · 2026-08-14</div>
+      <div>
+        Sources:
+        <a href="https://github.com/topics/dsh-plugin" target="_blank" rel="noreferrer">GitHub Topic</a> ·
+        <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noreferrer">DSH</a> ·
+        <a href="../18-agent-harness-comparison-2026-08-14.md">Alpha Harness Report</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById("themeToggle");
+    const storedTheme = localStorage.getItem("alphax-dsh-theme");
+    if (storedTheme) root.dataset.theme = storedTheme;
+
+    toggle.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      localStorage.setItem("alphax-dsh-theme", next);
+    });
+
+    const viewButtons = document.querySelectorAll("[data-view]");
+    const viewPanels = document.querySelectorAll("[data-panel]");
+    viewButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const view = button.dataset.view;
+        viewButtons.forEach((item) => item.classList.toggle("active", item === button));
+        viewPanels.forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== view;
+        });
+      });
+    });
+
+    const navLinks = [...document.querySelectorAll("nav a")];
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        navLinks.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+        });
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: [0.05, 0.25, 0.6] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+  </script>
+</body>
+</html>

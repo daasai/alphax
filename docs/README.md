@@ -5,9 +5,12 @@
 | 文档 | 说明 |
 |---|---|
 | [c4.md](architecture/c4.md) | 现状 C4（Context / Container）；目标态见 Spec §9 |
+| [agent-os-target.md](architecture/agent-os-target.md) | AlphaX Personal Investment Agent OS + DSH Runtime Worker 目标架构 |
 | [architecture-audit.md](architecture-audit.md) | Sprint 5 实现核对（非 C4） |
 | [ADR 0004](adr/0004-nextjs-sqlite-tushare-baseline.md) | Next.js 单体 + SQLite + Tushare 适配器 |
 | [ADR 0005](adr/0005-limit-pre-v1-data-service-boundary.md) | V1.0 前仅限个人/种子试用；Tushare 只服务 AlphaX |
+| [ADR 0006](adr/0006-alphax-agent-control-plane-dsh-runtime.md) | Accepted：AlphaX Agent Control Plane + DSH Runtime Worker |
+| [ADR 0007](adr/0007-independent-alphax-dsh-companion.md) | Accepted：独立 AlphaX + 薄客户端 DSH Companion；Managed DSH 是唯一深研究执行面 |
 
 领域用语在仓库根 [CONTEXT.md](../CONTEXT.md)，不要另造同义词。
 
@@ -67,6 +70,8 @@
 | [17-alphabase-data-source-feasibility-2026-08-13.md](research/17-alphabase-data-source-feasibility-2026-08-13.md) | AlphaBase 数据源覆盖、成本与 MCP/CLI 授权风险评估 |
 | [17-deepseek-harness-feasibility-2026-08-14.md](research/17-deepseek-harness-feasibility-2026-08-14.md) | DeepSeek Harness 作为 Alphax 金融 Agent Harness 基础的可行性评估 |
 | [18-agent-harness-comparison-2026-08-14.md](research/18-agent-harness-comparison-2026-08-14.md) | Alphax 自研、Pi 与 DeepSeek Harness 对比及选型建议 |
+| [AlphaX-DSH插件化产品策略.html](research/reports/AlphaX-DSH插件化产品策略.html) | AlphaX 独立产品与 DSH Companion Plugin 的可视化产品策略单页 |
+| [AlphaX-DSH-Companion详细目标架构.html](research/reports/AlphaX-DSH-Companion详细目标架构.html) | AlphaX 双入口、Public Edge、Managed DSH Runtime Plane 与信任边界的详细目标架构图（待 Task 3 创建） |
 | [_magnifi-official-feature-inventory.md](research/_magnifi-official-feature-inventory.md) | Magnifi 官方功能清单 |
 
 子目录：
