@@ -1,0 +1,342 @@
+{
+  "url": "https://magnifi.com/investments",
+  "bodyText": "X\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\n\nTOTAL VALUE\n\nCLOSED\n\n$2,133.88\n\nLAST SESSION\n\n$47.42\n\nTOTAL RETURN\n\n+2.22%\n\nBUYING POWER\n$0.00\n·\n10 holdings\n·\n1 account\n·\nPrices as of Aug 07 @ 4:00 PM ET\n|\nSync\nAll Accounts\nAdd Investments\nAccounts\nHoldings\nTop Positions\n\n1 institution\n\nValue\nName\nStatus\n\nMyLover\n\nLinked\n\nMyLover ····0101\n\n$2,133.88\n\n$47.42 (+2.22%)\n\nSynced 4d ago\nAdd Your Investments\n\nConnect your brokerage accounts to see all your investments in one place.\n\nSelect from 12,000+ Institutions via Plaid\n\nConnect securely to your investment accounts\n\nFidelity\n\nwww.fidelity.com\n\nPNC Bank\n\nwww.pnc.com\n\nE*TRADE\n\nus.etrade.com\n\nManually add investments\n\nSimply upload a file, statement, or create a portfolio manually\n\nContinue\nCancel\n\nYour credentials are encrypted and never stored on our servers.",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Sync",
+      "aria": "Sync portfolio data",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "All Accounts",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Add Investments",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Top Positions",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Value",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Name",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Status",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Actions for MyLover",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Select from 12,000+ Institutions via Plaid Connect securely to your investment accounts",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Fidelity www.fidelity.com",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "PNC Bank www.pnc.com",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "E*TRADE us.etrade.com",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Manually add investments Simply upload a file, statement, or create a portfolio manually",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Continue",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Cancel",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "inputs": [],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "tabpanel",
+      "text": "TOTAL VALUE CLOSED $2,133.88 LAST SESSION $47.42 TOTAL RETURN +2.22% BUYING POWER $0.00 · 10 holdings · 1 account · Prices as of Aug 07 @ 4:00 PM ET | Sync All Accounts Add Investments Accounts Holdin",
+      "aria": null,
+      "placeholder": null,
+      "state": "active"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "More information about total return",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "More information about buying power",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "All Accounts",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts",
+      "aria": null,
+      "placeholder": null,
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Top Positions",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "tabpanel",
+      "text": "1 institution Value Name Status MyLover Linked MyLover ····0101 $2,133.88 $47.42 (+2.22%) Synced 4d ago",
+      "aria": null,
+      "placeholder": null,
+      "state": "active"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "Synced 4d ago",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Actions for MyLover",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "dialog",
+      "text": "Add Your Investments Connect your brokerage accounts to see all your investments in one place. Select from 12,000+ Institutions via Plaid Connect securely to your investment accounts Fidelity www.fide",
+      "aria": null,
+      "placeholder": null,
+      "state": "open"
+    }
+  ],
+  "dialogs": [
+    {
+      "tag": "div",
+      "role": "dialog",
+      "text": "Add Your Investments Connect your brokerage accounts to see all your investments in one place. Select from 12,000+ Institutions via Plaid Connect securely to your investment accounts Fidelity www.fide",
+      "aria": null,
+      "placeholder": null,
+      "state": "open"
+    }
+  ],
+  "headings": [
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Add Your Investments",
+      "aria": null,
+      "placeholder": null
+    }
+  ]
+}

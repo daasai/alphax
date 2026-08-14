@@ -1,0 +1,112 @@
+{
+  "url": "https://magnifi.com/notifications/settings",
+  "bodyText": "X\nAlerts\nSettings\nDaily Alerts\nEmail\nPush\nBoth\nNeither\nHoldings Alerts\nGet notified when something big happens with the stocks or funds you own.\nSector Alerts\nStay in the loop when entire industries (like tech or energy) make big moves.\nAsset Class Alerts\nSee which types of investments are making the biggest impact on your portfolio.\nMomentum Alerts\nTrack changes in stock price trends.\nVolatility Alerts\nUnderstand which holdings are seeing larger price changes.",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Email",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Push",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Both",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Neither",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Holdings Alerts Get notified when something big happens with the stocks or funds you own.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Sector Alerts Stay in the loop when entire industries (like tech or energy) make big moves.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Asset Class Alerts See which types of investments are making the biggest impact on your portfolio.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Momentum Alerts Track changes in stock price trends.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Volatility Alerts Understand which holdings are seeing larger price changes.",
+      "aria": null,
+      "placeholder": null
+    }
+  ],
+  "inputs": [],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "dialogs": [],
+  "headings": [
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Daily Alerts",
+      "aria": null,
+      "placeholder": null
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "url": "https://magnifi.com/notifications/alerts",
+  "title": "Magnifi - Invest with intelligence",
+  "viewport": {
+    "w": 1512,
+    "h": 950
+  },
+  "bodyText": "X\nAlerts\nSettings\n\nYou’re all caught up!\n\nYou do not have any new alerts.\nExplore opportunities with Magnifi!\n\nWhich large cap ETFs have the best 5 year risk-adjusted return?",
+  "headings": [],
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Which large cap ETFs have the best 5 year risk-adjusted return?",
+      "aria": "Send prompt: Which large cap ETFs have the best 5 year risk-adjusted return?",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "disabled": false
+    }
+  ],
+  "links": [
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Alerts",
+      "aria": null,
+      "href": "/notifications/alerts",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Settings",
+      "aria": null,
+      "href": "/notifications/settings",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "inputs": [],
+  "dialogs": [],
+  "tables": [],
+  "tokens": {
+    "body": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "sidebar": {
+      "fontFamily": "magnifi-icons-regular, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "primaryButton": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "6px",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "none",
+      "padding": "0px"
+    }
+  }
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 投资辅助平台竞品分析 · 同赛道更出色的产品与公司</title>
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#f7f8fa; --bg3:#eef1f5;
+    --txt:#1b2733; --txt2:#5b6776; --txt3:#8a95a3;
+    --line:#e3e8ef; --line2:#d3dae3;
+    --blue:#185fa5; --teal:#0f6e56; --purple:#534ab7;
+    --coral:#993c1d; --amber:#854f0b; --green:#3b6d11; --red:#a32d2d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg2); color:var(--txt); line-height:1.7; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1080px; margin:0 auto; padding:48px 28px 80px;}
+  header{border-bottom:2px solid var(--line2); padding-bottom:24px; margin-bottom:36px;}
+  h1{font-size:28px; font-weight:600; letter-spacing:-0.3px;}
+  .sub{color:var(--txt2); font-size:15px; margin-top:10px;}
+  .meta{color:var(--txt3); font-size:13px; margin-top:14px;}
+  h2{font-size:21px; font-weight:600; margin:48px 0 18px; padding-left:12px; border-left:4px solid var(--blue);}
+  h3{font-size:16px; font-weight:600; margin:26px 0 10px; color:var(--txt);}
+  p{margin:12px 0; color:var(--txt);}
+  .lead{font-size:15px; color:var(--txt2);}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin:18px 0;}
+  .grid{display:grid; gap:16px;}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  @media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+  .kpi{background:var(--bg3); border-radius:10px; padding:14px 16px;}
+  .kpi .l{font-size:12px; color:var(--txt2);}
+  .kpi .v{font-size:22px; font-weight:600; margin-top:4px;}
+  .kpi .v small{font-size:13px; font-weight:400; color:var(--txt2);}
+  table{width:100%; border-collapse:collapse; margin:18px 0; background:var(--bg); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:13.5px;}
+  th,td{padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:var(--bg3); font-weight:600; color:var(--txt); font-size:13px;}
+  tr:last-child td{border-bottom:none;}
+  td .seg{display:inline-block; font-size:11px; padding:2px 8px; border-radius:99px; background:var(--bg3); color:var(--txt2); white-space:nowrap;}
+  .tag-b2b{background:#e6f1fb; color:var(--blue);}
+  .tag-c{background:#eaf3de; color:var(--green);}
+  .tag-cn{background:#fbeaf0; color:var(--purple);}
+  .tag-lead{background:#E1F5EE; color:var(--teal); font-weight:600;}
+  .bar{height:8px; border-radius:4px; background:var(--bg3); overflow:hidden; margin-top:6px;}
+  .bar>i{display:block; height:100%; background:var(--blue);}
+  .note{background:#fff8ec; border:1px solid #f3e0bd; border-radius:10px; padding:14px 18px; font-size:13.5px; color:#7a5a14; margin:18px 0;}
+  .warn{background:#fdecea; border:1px solid #f3c4bf; color:#8a2b1d;}
+  .pill{display:inline-block; font-size:11px; padding:2px 8px; border-radius:99px; background:var(--bg3); color:var(--txt2); margin-right:6px;}
+  .hl{background:#fff6e0; padding:1px 5px; border-radius:4px;}
+  ul{margin:12px 0 12px 22px;} li{margin:6px 0;}
+  .verdict{border:1px solid var(--line2); border-radius:14px; padding:22px 24px; background:linear-gradient(0deg,#fbfcfe,#fff);}
+  .foot{margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--txt3); font-size:12.5px;}
+  .src{font-size:12px; color:var(--txt3); margin-top:8px;}
+  a{color:var(--blue); text-decoration:none;} a:hover{text-decoration:underline;}
+  .chip{font-weight:600; color:var(--teal);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>AI 投资辅助平台 · 同赛道竞品分析</h1>
+  <div class="sub">以 Magnifi（TIFIN）为基准，梳理 AI 投顾 / 财富科技赛道中规模与产品力更出色的玩家，并按服务客群分层对比。</div>
+  <div class="meta">整理日期：2026-08-04 ｜ 数据截至 2026 Q2 ｜ 货币单位：美元（人民币单独标注）</div>
+</header>
+
+<div class="card">
+  <h3 style="margin-top:0;">怎么理解"同赛道"</h3>
+  <p class="lead">Magnifi 的本体是 <b>面向个人投资者（C 端）的对话式 AI 投顾助手</b>：用户用自然语言问市场、查持仓，平台通过 Plaid 类接口聚合账户（linked assets）。但"Ai 投资辅助"实际横跨三条不同的客户链，规模相差可达百倍：</p>
+  <ul>
+    <li><span class="pill tag-c">零售端 C 端</span> 直接服务个人投资者 —— 最贴近 Magnifi 的本体（Robinhood Cortex、Public Alpha、同花顺问财、东方财富妙想、蚂蚁支小宝）。</li>
+    <li><span class="pill tag-b2b">专业 / 研究 AI</span> 服务机构、分析师、投行的企业级 SaaS（AlphaSense、Rogo、Finchat、Hebbia）。</li>
+    <li><span class="pill tag-b2b">投顾工作流 AI</span> 服务持牌理财顾问的 B2B 工具（Jump、Zocks）。</li>
+  </ul>
+  <p class="lead">结论先行：<b>真正在规模上"碾压"Magnifi 的，几乎都来自 B2B / 券商原生两条线</b>；而在"个人对话式投顾"这个最窄的赛道里，Magnifi 的国内同类（问财、妙想、支小宝）才是它的直接对手。</p>
+</div>
+
+<h2>一、规模上明显更出色的玩家（百倍级差距）</h2>
+
+<div class="grid g3">
+  <div class="kpi"><div class="l">AlphaSense · 估值</div><div class="v">$7.5B</div></div>
+  <div class="kpi"><div class="l">Rogo · 估值</div><div class="v">$2.0B</div></div>
+  <div class="kpi"><div class="l">TIFIN / Magnifi · 峰值估值</div><div class="v">$0.84B</div></div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">1. AlphaSense —— 金融研究 AI 的龙头</h3>
+  <p><span class="seg tag-b2b">专业研究 AI · B2B SaaS</span></p>
+  <ul>
+    <li><b>ARR $600M</b>（2026，2025 为 $500M），是 Magnifi 估算收入（约 $5.2M）的 <b>约 115 倍</b>。</li>
+    <li><b>估值 $7.5B</b>，2026 年 6 月完成 <b>$350M</b> 增长轮，累计融资约 <b>$1.7B</b>。</li>
+    <li>产品：面向投行 / 基金 / 企业的市场情报与文档语义检索，训练语料含研报、财报、新闻、券商纪要。</li>
+    <li>为什么更出色：客单价高（企业席位制）、留存强、且踩中"AI 替代分析师检索"的刚需。</li>
+  </ul>
+  <div class="src">来源：AlphaSense 官方新闻稿（2026-06-03）、Nasdaq、GetLatka。</div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">2. Rogo —— "华尔街的 AI 操作系统"</h3>
+  <p><span class="seg tag-b2b">金融 Agentic AI · B2B</span></p>
+  <ul>
+    <li><b>Series D $160M</b>（2026-04，由 Kleiner Perkins 领投），<b>估值 $2.0B</b>，累计融资超 <b>$300M</b>。</li>
+    <li>已部署于全球顶级投行、资管机构，公开口径覆盖 <b>250+ 机构、35,000+ 用户</b>，约 <b>$3,300 / 席位 / 年</b>。</li>
+    <li>产品：面向金融服务的生成式 / Agentic 平台，AI 助手 Felix 自动化尽调、建模、研报撰写。</li>
+    <li>为什么更出色：把" agent 直接干活"而非"问答"作为卖点，单价与壁垒远高于 C 端问答助手。</li>
+  </ul>
+  <div class="src">来源：Rogo 官方公告、PRNewswire、Fintech.global（2026-04-29）。</div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">3. Robinhood Cortex —— 券商原生的 AI 助理</h3>
+  <p><span class="seg tag-c">零售端 · 券商原生</span></p>
+  <ul>
+    <li>Robinhood 于 2025-12 发布新一代 Cortex，<b>2026 Q1 向 Gold 会员推送</b>，作为 Gold 会员权益的一部分（非独立收费）。</li>
+    <li>Robinhood <b>Gold 订阅用户达 480 万</b>（2026 Q2 财报，2026-07-29），即 Cortex 的潜在触达面远超任何独立 C 端 AI 投顾。</li>
+    <li>公司 2026 Q2 营收 <b>$1.31B</b>（同比 +32%），整体资金资产规模与净入金创新高。</li>
+    <li>为什么更出色：<b>零边际获客成本 + 千万级用户底座</b>。独立 AI 投顾 App 最难的是获客，券商把它变成会员权益即可。Cortex 的"使用人数"官方未单列（外界估算约百万级），但其分发能力是 Magnifi 无法比拟的。</li>
+  </ul>
+  <div class="src">来源：Robinhood 2026 Q2 财报（2026-07-29）、官方 Newsroom（2025-12-16）。</div>
+</div>
+
+<h2>二、投顾工作流 AI（B2B，规模可观但不直接竞争 C 端）</h2>
+
+<div class="grid g2">
+  <div class="card">
+    <h3 style="margin-top:0;">Jump</h3>
+    <p><span class="seg tag-b2b">投顾 AI 操作系统 · B2B</span></p>
+    <ul>
+      <li><b>$80M Series B</b>（2026-02，Insight Partners 领投），累计融资约 <b>$105M</b>。</li>
+      <li>服务 <b>27,000+ 名理财顾问</b>（约占美国持牌顾问的 1/10）。</li>
+      <li>产品：为顾问打造的 AI 操作系统，自动化客户沟通、笔记、合规。属"卖铲子给投顾"的模式。</li>
+    </ul>
+    <div class="src">来源：Jump 官方公告、BusinessWire、MarketWatch（2026-02）。</div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">Zocks</h3>
+    <p><span class="seg tag-b2b">隐私优先的投顾 AI · B2B</span></p>
+    <ul>
+      <li><b>$45M Series B</b>（2026-01，Lightspeed 与 QED 联合领投）。</li>
+      <li>产品：隐私优先的 Agentic AI，自动化顾问的行政、洞察与合规工作，并主动识别客户规划机会。</li>
+      <li>与 Jump 同处"顾问工作流"赛道，但更强调数据隐私与合规。</li>
+    </ul>
+    <div class="src">来源：Zocks 官方公告（2026-01-26）、NatLawReview。</div>
+  </div>
+</div>
+
+<h2>三、中国市场的直接同类（最贴近 Magnifi 本体）</h2>
+<p class="lead">Magnifi 的"中文语境直接竞品"其实是下面三家——它们同样做的是面向个人投资者的自然语言投研 / 问答，且背靠巨型流量生态。</p>
+
+<div class="grid g3">
+  <div class="card">
+    <h3 style="margin-top:0;">同花顺 · 问财（HithinkGPT）</h3>
+    <p><span class="seg tag-cn">中国 · 零售 AI 投顾</span></p>
+    <ul>
+      <li>2024 年 1 月上线大模型版问财，免费每日 5 次，超出约 <b>¥40 / 月</b>。</li>
+      <li>背靠同花顺（A 股上市公司，月活超 3000 万），天然拥有行情、资讯、选股语料。</li>
+      <li>与 Magnifi 形态最接近：自然语言选股、诊股、问市场。</li>
+    </ul>
+    <div class="src">来源：知乎、雪球测评（2024–2026）。</div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">东方财富 · 妙想</h3>
+    <p><span class="seg tag-cn">中国 · 零售 / 研究 AI</span></p>
+    <ul>
+      <li>2024 年 1 月发布"妙想金融大模型"，覆盖深度投研、股票分析、智能选股、资讯、陪伴六大模块。</li>
+      <li>官方披露已有 <b>"5000 万次服务验证"</b>，嵌入东方财富 App 生态。</li>
+      <li>同样具备行情 + 社区 + 交易闭环，分发能力远强于独立 App。</li>
+    </ul>
+    <div class="src">来源：东方财富官方、今日头条测评（2026-04）。</div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">蚂蚁 · 支小宝</h3>
+    <p><span class="seg tag-cn">中国 · 国民级金融 AI</span></p>
+    <ul>
+      <li>蚂蚁集团推出的金融理财 AI 助理，内嵌支付宝（用户超 10 亿）。</li>
+      <li>提供行情解读、基金 / 理财问答、投教陪伴。</li>
+      <li>分发量级是欧美独立 AI 投顾难以企及的——也是"大厂做小赛道"的典型打法。</li>
+    </ul>
+    <div class="src">来源：蚂蚁集团公开信息。</div>
+  </div>
+</div>
+
+<div class="note">
+  <b>补充提及（同一主题但形态不同）：</b> Public.com 的 <b>Alpha</b>（社交化券商的 AI 助手，面向散户）、<b>Finchat</b>（面向投资者的 AI 金融数据对话）、<b>Hebbia</b>（面向机构的文档 Agentic 分析）也常被归入"AI 投资辅助"，但客群或用法的差异使其不构成 Magnifi 的头对头竞品。
+</div>
+
+<h2>四、关键指标横向对比</h2>
+<table>
+  <thead>
+    <tr>
+      <th>公司 / 产品</th><th>赛道分层</th><th>用户 / 客户规模</th><th>收入 / ARR</th><th>估值</th><th>累计融资</th><th>商业模式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>AlphaSense</b> <span class="seg tag-lead">标杆</span></td>
+      <td><span class="seg tag-b2b">研究 AI · B2B</span></td>
+      <td>全球金融机构（未披露具体数）</td>
+      <td><b>~$600M ARR</b></td>
+      <td><b>$7.5B</b></td>
+      <td>~$1.7B</td>
+      <td>企业席位订阅</td>
+    </tr>
+    <tr>
+      <td><b>Rogo</b> <span class="seg tag-lead">标杆</span></td>
+      <td><span class="seg tag-b2b">金融 Agentic · B2B</span></td>
+      <td>250+ 机构 / 35,000+ 用户</td>
+      <td>未披露（约 $3,300/席/年）</td>
+      <td><b>$2.0B</b></td>
+      <td>~$300M+</td>
+      <td>企业席位订阅</td>
+    </tr>
+    <tr>
+      <td><b>Robinhood Cortex</b> <span class="seg tag-lead">标杆</span></td>
+      <td><span class="seg tag-c">零售端 · 券商原生</span></td>
+      <td>Gold 会员 480 万（潜在触达）</td>
+      <td>内嵌于 Gold（公司 Q2 营收 $1.31B）</td>
+      <td>上市公司（HOOD）</td>
+      <td>已上市</td>
+      <td>会员权益（捆绑）</td>
+    </tr>
+    <tr>
+      <td><b>Jump</b></td>
+      <td><span class="seg tag-b2b">投顾工作流 · B2B</span></td>
+      <td>27,000+ 顾问</td>
+      <td>未披露</td>
+      <td>未披露</td>
+      <td>~$105M</td>
+      <td>顾问 SaaS 订阅</td>
+    </tr>
+    <tr>
+      <td><b>Zocks</b></td>
+      <td><span class="seg tag-b2b">投顾工作流 · B2B</span></td>
+      <td>未披露</td>
+      <td>未披露</td>
+      <td>未披露</td>
+      <td>$45M+（B 轮）</td>
+      <td>顾问 SaaS 订阅</td>
+    </tr>
+    <tr>
+      <td><b>同花顺问财</b></td>
+      <td><span class="seg tag-cn">中国 · 零售 AI</span></td>
+      <td>同花顺 MAU 3000 万+ 生态</td>
+      <td>¥40/月（超额）</td>
+      <td>上市公司（300033）</td>
+      <td>已上市</td>
+      <td>免费 + 增值订阅</td>
+    </tr>
+    <tr>
+      <td><b>东方财富妙想</b></td>
+      <td><span class="seg tag-cn">中国 · 零售 / 研究</span></td>
+      <td>5000 万次服务验证</td>
+      <td>内嵌生态</td>
+      <td>上市公司（300059）</td>
+      <td>已上市</td>
+      <td>免费 + 生态闭环</td>
+    </tr>
+    <tr>
+      <td><b>蚂蚁支小宝</b></td>
+      <td><span class="seg tag-cn">中国 · 国民级</span></td>
+      <td>支付宝 10 亿+ 用户生态</td>
+      <td>内嵌生态</td>
+      <td>蚂蚁集团（未上市）</td>
+      <td>—</td>
+      <td>生态引流</td>
+    </tr>
+    <tr style="background:#f4f8fc;">
+      <td><b>Magnifi（基准）</b></td>
+      <td><span class="seg tag-c">零售端 · C 端</span></td>
+      <td>45,000+ 订阅用户</td>
+      <td>~$5.2M（估算）</td>
+      <td>$0.84B（TIFIN 峰值）</td>
+      <td>TIFIN ~$219M</td>
+      <td>C 端订阅 $99/年</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+  注：标"未披露"的指标为官方未公开；Magnifi 收入为第三方估算（45,000 用户 × $99 ARPU ≈ $4.45M，与 Prospeo 估算 $5.2M 量级一致）。Robinhood / 同花顺 / 东方财富 / 蚂蚁为上市公司或上市集团，采用集团口径。
+</div>
+
+<h2>五、结论：谁更出色，以及为什么</h2>
+<div class="verdict">
+  <h3 style="margin-top:0;">三个维度看"更出色"</h3>
+  <ul>
+    <li><span class="chip">规模碾压</span>　<b>AlphaSense（$600M ARR / $7.5B）</b> 与 <b>Rogo（$2B）</b> 在收入、估值、融资体量上是 Magnifi 的百倍级，但它们的客户是机构而非个人——属于"同一主题、不同客群"。</li>
+    <li><span class="chip">分发碾压</span>　<b>Robinhood Cortex</b> 把 AI 做成 480 万 Gold 会员的权益，<b>零边际获客成本</b>；中国三家（问财 / 妙想 / 支小宝）背靠亿级流量生态，分发能力是 Magnifi 这类独立 App 的天花板级差距。</li>
+    <li><span class="chip">模式对标</span>　若严格限定"个人对话式 AI 投顾"这一最窄赛道，Magnifi 的真正对手是 <b>同花顺问财、东方财富妙想、蚂蚁支小宝、Public Alpha</b>；其中大厂系产品凭借生态与免费策略，对 Magnifi 的独立订阅模式构成降维打击。</li>
+  </ul>
+  <p style="margin-top:16px;"><b>一句话总结：</b>Magnifi 所在的"独立 C 端 AI 投顾"是个被两头夹击的缝隙市场——向上打不过机构级 SaaS 的单价与规模，向下拼不过大厂 / 券商的免费分发。<b>赛道里"更出色"的玩家，几乎都选择了 B2B 或"嵌入巨头生态"的路线。</b></p>
+</div>
+
+<div class="warn note">
+  <b>数据可信度提示：</b>① Robinhood Cortex 的"使用人数"官方未单列，文中百万级为外界估算；② Magnifi 收入、Rogo 用户数为第三方 / 媒体口径，非官方审计数据；③ 同名干扰仍在——"Magnifi"亦指 VideoVerse 的体育 AI 视频公司（融资 $15.4M ARR 口径），与本研究无关，勿混淆。
+</div>
+
+<div class="foot">
+  本报告与《Magnifi AI 投资辅助平台调研报告》互为配套。竞品数据来自各公司官方公告、财报、PRNewswire / BusinessWire 新闻稿及 GetLatka / Fintech.global 等第三方口径，截至 2026-08-04。投资研究仅供参考，不构成投资建议。
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+[
+  {
+    "name": "company-201-tsla-owned-01-the-bottom-line",
+    "module": "company",
+    "label": "tsla-owned-01-the-bottom-line",
+    "url": "https://magnifi.com/conversations/495ee3ee-f731-44bd-ad44-fd724e06ff5a",
+    "ok": true
+  },
+  {
+    "name": "company-202-vale-basics",
+    "module": "company",
+    "label": "vale-basics",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "company-203-vale-news",
+    "module": "company",
+    "label": "vale-news",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "company-204-vale-financials",
+    "module": "company",
+    "label": "vale-financials",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "company-205-vale-ratings",
+    "module": "company",
+    "label": "vale-ratings",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "company-206-vale-estimates",
+    "module": "company",
+    "label": "vale-estimates",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "company-207-vale-ownership",
+    "module": "company",
+    "label": "vale-ownership",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "composer-208-context-picker-holdings",
+    "module": "composer",
+    "label": "context-picker-holdings",
+    "url": "https://magnifi.com/dashboard",
+    "ok": true
+  },
+  {
+    "name": "composer-209-context-picker-watchlist",
+    "module": "composer",
+    "label": "context-picker-watchlist",
+    "url": "https://magnifi.com/dashboard",
+    "ok": true
+  },
+  {
+    "name": "composer-210-my-asks-popular",
+    "module": "composer",
+    "label": "my-asks-popular",
+    "url": "https://magnifi.com/dashboard",
+    "ok": true
+  },
+  {
+    "name": "composer-211-my-asks-portfolio",
+    "module": "composer",
+    "label": "my-asks-portfolio",
+    "url": "https://magnifi.com/dashboard",
+    "ok": true
+  },
+  {
+    "name": "composer-212-my-asks-research",
+    "module": "composer",
+    "label": "my-asks-research",
+    "url": "https://magnifi.com/dashboard",
+    "ok": true
+  },
+  {
+    "name": "composer-213-my-asks-ideas",
+    "module": "composer",
+    "label": "my-asks-ideas",
+    "url": "https://magnifi.com/dashboard",
+    "ok": true
+  },
+  {
+    "name": "composer-214-my-asks-fast-actions",
+    "module": "composer",
+    "label": "my-asks-fast-actions",
+    "url": "https://magnifi.com/dashboard",
+    "ok": true
+  },
+  {
+    "name": "composer-215-my-asks-trade",
+    "module": "composer",
+    "label": "my-asks-trade",
+    "url": "https://magnifi.com/dashboard",
+    "ok": true
+  },
+  {
+    "name": "composer-216-my-asks-education",
+    "module": "composer",
+    "label": "my-asks-education",
+    "url": "https://magnifi.com/dashboard",
+    "ok": true
+  },
+  {
+    "name": "investments-217-holdings-filter-dropdown",
+    "module": "investments",
+    "label": "holdings-filter-dropdown",
+    "url": "https://magnifi.com/investments",
+    "ok": true
+  },
+  {
+    "name": "investments-218-account-selector-dropdown",
+    "module": "investments",
+    "label": "account-selector-dropdown",
+    "url": "https://magnifi.com/investments",
+    "ok": true
+  },
+  {
+    "name": "investments-219-watchlist-view-dropdown",
+    "module": "investments",
+    "label": "watchlist-view-dropdown",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "investments-220-watchlist-timeframe-dropdown",
+    "module": "investments",
+    "label": "watchlist-timeframe-dropdown",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "ok": true
+  },
+  {
+    "name": "answer-221-portfolio-analysis-mid",
+    "module": "answer",
+    "label": "portfolio-analysis-mid",
+    "url": "https://magnifi.com/conversations/535a0e2e-7e4b-4d88-866e-6246220eb875",
+    "ok": true
+  },
+  {
+    "name": "answer-222-portfolio-analysis-final",
+    "module": "answer",
+    "label": "portfolio-analysis-final",
+    "url": "https://magnifi.com/conversations/535a0e2e-7e4b-4d88-866e-6246220eb875",
+    "ok": true
+  }
+]

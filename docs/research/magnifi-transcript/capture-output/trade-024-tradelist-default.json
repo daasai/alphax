@@ -1,0 +1,197 @@
+{
+  "url": "https://magnifi.com/trade/tradelist",
+  "title": "Magnifi - Invest with intelligence",
+  "viewport": {
+    "w": 1512,
+    "h": 950
+  },
+  "bodyText": "X\nTradelist\nPending\nTransaction History\nCash & Transfers\nClosed\n· Opens in 37h 25m\nNEW TRADE\nConnect an account to start trading\n\nOn-platform trading supported with E*TRADE and Magnifi Brokerages.\n\nConnect an Account\nCreate New Brokerage Account",
+  "headings": [
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Connect an account to start trading",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    }
+  ],
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Closed · Opens in 37h 25m",
+      "aria": "Market status and session times",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "NEW TRADE",
+      "aria": "New trade",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Connect an Account",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Create New Brokerage Account",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    }
+  ],
+  "links": [
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Tradelist",
+      "aria": null,
+      "href": "/trade/tradelist",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Pending",
+      "aria": null,
+      "href": "/trade/pending",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Transaction History",
+      "aria": null,
+      "href": "/trade/activity",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Cash & Transfers",
+      "aria": null,
+      "href": "/trade/cashflow",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Closed · Opens in 37h 25m",
+      "aria": "Market status and session times",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "inputs": [],
+  "dialogs": [],
+  "tables": [],
+  "tokens": {
+    "body": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "sidebar": {
+      "fontFamily": "magnifi-icons-regular, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "primaryButton": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "6px",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "none",
+      "padding": "0px"
+    }
+  }
+}

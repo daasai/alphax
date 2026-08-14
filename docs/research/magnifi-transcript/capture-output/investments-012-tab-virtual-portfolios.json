@@ -1,0 +1,258 @@
+{
+  "url": "https://magnifi.com/investments?tab=virtual-portfolios",
+  "title": "Magnifi - Invest with intelligence",
+  "viewport": {
+    "w": 1512,
+    "h": 950
+  },
+  "bodyText": "X\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\n\nMarket Closed\n\nPrices as of Aug 07 @ 4:00 PM ET\n\nSync now\nCreate New Virtual Portfolio\nPORTFOLIO\n\t\nHOLDINGS\n\t\nMKT VALUE\n\t\nTODAY\n\t\n\nTech Investments\n\t\n\n3\n\n\t\n\n$10,021.78\n\n\t\n$21.78\n\t",
+  "headings": [],
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Sync now",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Create New Virtual Portfolio",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Edit tech investments",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Delete Portfolio",
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "disabled": false
+    }
+  ],
+  "links": [],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "active",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": "tab",
+      "text": "Watchlist",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "inactive",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "tabpanel",
+      "text": "Market Closed Prices as of Aug 07 @ 4:00 PM ET Sync now Create New Virtual Portfolio PORTFOLIO HOLDINGS MKT VALUE TODAY Tech Investments 3 $10,021.78 $21.78",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "state": "active"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "role": null,
+      "text": "",
+      "aria": null,
+      "href": null,
+      "placeholder": "Search for a Virtual Portfolio...",
+      "name": null,
+      "type": null,
+      "value": "",
+      "disabled": false
+    }
+  ],
+  "dialogs": [],
+  "tables": [
+    {
+      "headers": [
+        "PORTFOLIO",
+        "HOLDINGS",
+        "MKT VALUE",
+        "TODAY",
+        ""
+      ],
+      "firstRows": [
+        [
+          "Tech Investments",
+          "3",
+          "$10,021.78",
+          "$21.78",
+          ""
+        ]
+      ]
+    }
+  ],
+  "tokens": {
+    "body": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "sidebar": {
+      "fontFamily": "magnifi-icons-regular, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "primaryButton": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "6px",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "activeTab": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(0, 0, 0)",
+      "boxShadow": "rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px",
+      "padding": "4px"
+    }
+  }
+}

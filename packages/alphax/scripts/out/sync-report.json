@@ -1,0 +1,18 @@
+{
+  "status": "ok",
+  "provider": "fixture",
+  "mode": "fixture-files",
+  "datasets": [
+    "securities",
+    "trade_cal",
+    "daily",
+    "daily_basic",
+    "adj_factor",
+    "fina_indicator",
+    "anns",
+    "forecasts",
+    "index_daily"
+  ],
+  "note": "Slice 1 reads fixtures directly via FixtureAdapter. Prisma schema ready for later DB projection.",
+  "syncedAt": "2026-08-08T13:34:25.665Z"
+}

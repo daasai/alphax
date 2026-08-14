@@ -1,0 +1,23 @@
+[
+  {
+    "step": "initial",
+    "found": true,
+    "added": false,
+    "snippet": "Upgrade to Premium?\nNew Conversation\nHome\nNotifications\nInvestments\nResearch\nSearch\nTrade\nHistory\nExplain TSLA's financial health score in plain terms — what's helping, what's hurting, and how material it is. Keep it practical for how I actually invest.\nHow is my portfolio performing compared with t"
+  },
+  {
+    "step": "rowBox",
+    "box": {
+      "x": 37,
+      "y": 581,
+      "width": 194,
+      "height": 32
+    }
+  },
+  {
+    "step": "final",
+    "found": true,
+    "added": true,
+    "snippet": "Upgrade to Premium?\nNew Conversation\nHome\nNotifications\nInvestments\nResearch\nSearch\nTrade\nHistory\nExplain TSLA's financial health score in plain terms — what's helping, what's hurting, and how material it is. Keep it practical for how I actually invest.\nHow is my portfolio performing compared with t"
+  }
+]

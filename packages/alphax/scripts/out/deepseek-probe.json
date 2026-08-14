@@ -1,0 +1,5 @@
+{
+  "status": "skipped",
+  "reason": "DEEPSEEK_API_KEY not set",
+  "fallback": "deterministic planner"
+}

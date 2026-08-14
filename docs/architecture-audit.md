@@ -1,7 +1,7 @@
 # Architecture Audit — Sprint 5 (Final)
 
 **Date:** 2026-08-10  
-**Scope:** `alpha/reference-magnifi`  
+**Scope:** `alpha/`（仓库根，原 `reference-magnifi` 已扁平化至此）  
 **Standards:** `CONTEXT.md`, `docs/spec/Alpha-产品Spec-v0.1.md` §5/§8.2/§9, ADR-0001/0002/0003
 
 ## Summary

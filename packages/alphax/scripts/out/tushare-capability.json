@@ -1,0 +1,144 @@
+{
+  "status": "completed",
+  "probedAt": "2026-08-08T15:16:02.190Z",
+  "results": [
+    {
+      "api": "stock_basic",
+      "ok": true,
+      "rowCount": 5539,
+      "sampleFields": [
+        "ts_code",
+        "symbol",
+        "name",
+        "area",
+        "industry",
+        "cnspell",
+        "market",
+        "list_date",
+        "act_name",
+        "act_ent_type"
+      ]
+    },
+    {
+      "api": "trade_cal",
+      "ok": true,
+      "rowCount": 31,
+      "sampleFields": [
+        "exchange",
+        "cal_date",
+        "is_open",
+        "pretrade_date"
+      ]
+    },
+    {
+      "api": "daily",
+      "ok": true,
+      "rowCount": 5535,
+      "sampleFields": [
+        "ts_code",
+        "trade_date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "pre_close",
+        "change",
+        "pct_chg",
+        "vol",
+        "amount"
+      ]
+    },
+    {
+      "api": "daily_basic",
+      "ok": true,
+      "rowCount": 5535,
+      "sampleFields": [
+        "ts_code",
+        "trade_date",
+        "close",
+        "turnover_rate",
+        "turnover_rate_f",
+        "volume_ratio",
+        "pe",
+        "pe_ttm",
+        "pb",
+        "ps",
+        "ps_ttm",
+        "dv_ratio"
+      ]
+    },
+    {
+      "api": "adj_factor",
+      "ok": true,
+      "rowCount": 5553,
+      "sampleFields": [
+        "ts_code",
+        "trade_date",
+        "adj_factor"
+      ]
+    },
+    {
+      "api": "fina_indicator",
+      "ok": true,
+      "rowCount": 10,
+      "sampleFields": [
+        "ts_code",
+        "ann_date",
+        "end_date",
+        "eps",
+        "dt_eps",
+        "total_revenue_ps",
+        "revenue_ps",
+        "capital_rese_ps",
+        "surplus_rese_ps",
+        "undist_profit_ps",
+        "extra_item",
+        "profit_dedt"
+      ]
+    },
+    {
+      "api": "forecast",
+      "ok": true,
+      "rowCount": 2,
+      "sampleFields": [
+        "ts_code",
+        "ann_date",
+        "end_date",
+        "type",
+        "p_change_min",
+        "p_change_max",
+        "net_profit_min",
+        "net_profit_max",
+        "last_parent_net",
+        "first_ann_date",
+        "summary",
+        "change_reason"
+      ]
+    },
+    {
+      "api": "anns_d",
+      "ok": false,
+      "error": "Tushare 调用失败: anns_d code=40203 抱歉，您没有接口(anns_d)访问权限，权限的具体详情访问：https://tushare.pro/document/1?doc_id=108。",
+      "code": 40203
+    },
+    {
+      "api": "index_daily",
+      "ok": true,
+      "rowCount": 5,
+      "sampleFields": [
+        "ts_code",
+        "trade_date",
+        "close",
+        "open",
+        "high",
+        "low",
+        "pre_close",
+        "change",
+        "pct_chg",
+        "vol",
+        "amount"
+      ]
+    }
+  ],
+  "coreOk": true
+}

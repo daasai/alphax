@@ -1,0 +1,351 @@
+{
+  "url": "https://magnifi.com/research",
+  "bodyText": "X\nMAGNIFI PREMIUM · RESEARCH\nGo deeper on what you hold. And surface ideas you wouldn't find on your own.\nMoby\nINCLUDED WITH PREMIUM\nThe Dividend Hunter\nSEPARATE SUBSCRIPTION\nETF Income Edge\nSEPARATE SUBSCRIPTION\nZacks Research\nCOMING SOON · +$10/MO ADD-ON\n\nMoby is included with Magnifi Premium. The Dividend Hunter and ETF Income Edge are separate monthly subscriptions through Investors Alley — Magnifi Premium is included when you subscribe to either. Zacks Research from Zacks.com is coming soon as a +$10/mo add-on. Investors Alley · Zacks.com\n\nGet Premium Research\nLatest research\nUpdated This week\nORCL\n|\nMoby\nOracle Corporation\nJNJ\n|\nThe Dividend Hunter\nJohnson & Johnson\nQQQI\n|\nETF Income Edge\nNEOS Nasdaq 100 High Inco...\nAAPL\n|\nMoby\nApple Inc.\nPFE\n|\nThe Dividend Hunter\nPfizer Inc.\nMSFT\n|\nMoby\nMicrosoft Corporation\nORCL\n|\nMoby\nOracle Corporation\nJNJ\n|\nThe Dividend Hunter\nJohnson & Johnson\nQQQI\n|\nETF Income Edge\nNEOS Nasdaq 100 High Inco...\nAAPL\n|\nMoby\nApple Inc.\nPFE\n|\nThe Dividend Hunter\nPfizer Inc.\nMSFT\n|\nMoby\nMicrosoft Corporation\nQUESTIONS PREMIUM RESEARCH ANSWERS\nMoby\n\nWhat's Moby's bull / bear case on ORCL?\n\nThe Dividend Hunter\n\nWhy is JNJ on The Dividend Hunter's list this week?\n\nETF Income Edge\n\nWhat's the covered-call outlook on QQQI?\n\nFull reports included with Premium\n\nStart your Premium membership\n\nAnnual saves vs monthly. Change or cancel anytime.\n\nYEARLY PLAN\nBest Value\n$99/ year\nMONTHLY PLAN\n$14/ month\nUpgrade to Premium\n\nGet everything you love in FREE, plus deeper portfolio insights\n\nPortfolio health check with risk and diversification recommendations\n\nPortfolio scenario & impact analysis\n\nPremium Research\n\nPersonalized News Analysis\n\nCancel anytime\nSecure checkout\nWorks with linked accounts\nORCL\n\nOracle Corporation\n\nTechnology · Software - Infrastructure\n\nMarket Closed · Updated Aug 07 2026 @ 04:00 PM EST · Mkt cap $413.26B · As of Aug 9, 2026\n\n$147.02\n\n+$3.55 (+2.47%)\n\nThe Bottom Line\nPerformance\nBasics\nNews\nFinancials\nRatings\nEstimates\nOwnership\nHealth\n\nTHE BOTTOM LINE\n\nAsk\n\nQUICK READ\n\n01 THE TAKE\n\nANALYST\n\n—\n\nNEWS\n\n—\n\nHEALTH\n\n—\n\nSMART $\n\n—\n\nAs of Aug 8, 2026 · Sources: Financial Modeling Prep\n\nNarrative summaries on this tab may be generated with artificial intelligence from structured data and third-party sources. AI output may be incomplete, outdated, or inaccurate and has not been reviewed by Magnifi for factual accuracy. It is not investment advice, not Magnifi research, and should be verified against primary sources before making decisions.\n\nSummary signals, scores, and thematic tags are model- or rules-based summaries of third-party data for education and context only. They have not been validated by Magnifi as research, are not a credit rating or guarantee, and do not constitute a recommendation to buy, sell, or hold any security.\n\nAdvisory services are offered through Magnifi LLC, an SEC-registered investment adviser. Registration does not imply a certain level of skill or training. The information on this page has not been approved or verified by the SEC or any state securities authority. Content is for general information and education only; it is not tax or legal advice and should not be the sole basis for investment decisions. Data are derived from third-party sources believed to be reliable but are not guaranteed as to accuracy or completeness and do not purport to be a complete analysis of any security. Unless expressly stated, nothing here is a personalized recommendation or a solicitation to buy, sell, or hold any security or advisory service. Investing involves risk, including possible loss of principal. Consider your objectives, risk tolerance, and time horizon before investing.\n\nMore disclosures\n\nForm CRS · Firm Brochure (Form ADV Part 2A) · SEC IAPD\n\n1 / 9\n\nPerformance",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "The Dividend Hunter SEPARATE SUBSCRIPTION",
+      "aria": "Learn more about The Dividend Hunter subscription at Investors Alley",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "ETF Income Edge SEPARATE SUBSCRIPTION",
+      "aria": "Learn more about ETF Income Edge subscription at Investors Alley",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Zacks Research COMING SOON · +$10/MO ADD-ON",
+      "aria": "Zacks Research coming soon — learn more at Zacks.com",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Investors Alley",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Zacks.com",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Get Premium Research",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Upgrade to Premium",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Close product details",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Change ticker from ORCL",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for ORCL",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Close",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "The Bottom Line",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Performance",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Basics",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "News",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Financials",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Ratings",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Estimates",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Ownership",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Health",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Ask",
+      "aria": "Ask: Walk me through ORCL's bottom-line thesis — what's the bull case, bear case, and what would change your mind? Keep it practical for how I actually invest.",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "More disclosures",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Performance",
+      "aria": "Next: Performance",
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "inputs": [],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "NEOS Nasdaq 100 High Inco...",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Owned",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "div",
+      "role": null,
+      "text": "NEOS Nasdaq 100 High Inco...",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Owned",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "span",
+      "role": null,
+      "text": "",
+      "aria": "Following",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "Change ticker from ORCL",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "",
+      "aria": "More options for ORCL",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Ask",
+      "aria": "Ask: Walk me through ORCL's bottom-line thesis — what's the bull case, bear case, and what would change your mind? Keep it practical for how I actually invest.",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "dialogs": [],
+  "headings": [
+    {
+      "tag": "h1",
+      "role": null,
+      "text": "Go deeper on what you hold. And surface ideas you wouldn't find on your own.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Latest research",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Start your Premium membership",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "YEARLY PLAN",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "MONTHLY PLAN",
+      "aria": null,
+      "placeholder": null
+    }
+  ]
+}

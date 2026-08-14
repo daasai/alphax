@@ -1,0 +1,87 @@
+{
+  "url": "https://magnifi.com/trade/tradelist",
+  "bodyText": "X\nTradelist\nPending\nTransaction History\nCash & Transfers\nClosed\n· Opens in 37h 19m\nNEW TRADE\nConnect an account to start trading\n\nOn-platform trading supported with E*TRADE and Magnifi Brokerages.\n\nConnect an Account\nCreate New Brokerage Account",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Closed · Opens in 37h 19m",
+      "aria": "Market status and session times",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "NEW TRADE",
+      "aria": "New trade",
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Connect an Account",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Create New Brokerage Account",
+      "aria": null,
+      "placeholder": null,
+      "disabled": false
+    }
+  ],
+  "inputs": [],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Closed · Opens in 37h 19m",
+      "aria": "Market status and session times",
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "dialogs": [],
+  "headings": [
+    {
+      "tag": "h2",
+      "role": null,
+      "text": "Connect an account to start trading",
+      "aria": null,
+      "placeholder": null
+    }
+  ]
+}

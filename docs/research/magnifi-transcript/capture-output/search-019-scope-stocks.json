@@ -1,0 +1,503 @@
+{
+  "url": "https://magnifi.com/search/search",
+  "title": "Magnifi - Invest with intelligence",
+  "viewport": {
+    "w": 1512,
+    "h": 950
+  },
+  "bodyText": "X\nSearch\nSaved Search\nWHAT INVESTMENTS ARE YOU SEARCHING FOR?\nWhat do you want to invest in?\nTrending Searches\n\nHealthy Energy Stocks\n\nShow me Gold ETFs\n\nShow me dividend ETFs\n\nShow me ETFs for Cryptocurrency\n\nNeed some new ideas?\nFor You\nStocks\nFunds\nINVESTING MOTIVATIONS\nStocks\nFor Long-Term Wealth\n\nCompanies built to compound value steadily over many years\n\n99\n\nResults\n\nFor Income\n\nStocks designed to generate consistent cash flow and dividends\n\n387\n\nResults\n\nFor Values Alignment\n\nBusinesses aligned with sustainability, ethics, or social impact\n\n19\n\nResults\n\nFor Stability\n\nEstablished companies focused on resilience and capital preservation\n\n132\n\nResults\n\nMAJOR EVENTS\nStocks\nMajor Geo-political Events\n\nCompanies impacted by recent geo-political events\n\n13\n\nResults\n\nRising Rate Beneficiaries\n\nStocks that tend to do well in a higher interest rate world\n\n4\n\nResults\n\nReshoring & Domestic Growth\n\nFirms gaining from on-shore manufacturing and supply relocation\n\n28\n\nResults\n\nDefense Growth Playbook\n\nDefense and security stocks poised to benefit from rising budgets\n\n39\n\nResults\n\nGlobal Supply Chain Winners\n\nStocks advantaged by supply bottlenecks and rerouted trade flows\n\n20\n\nResults\n\nCybersecurity Protectors\n\nLeading stocks positioned to defend and profit in a digital threat era\n\n19\n\nResults\n\nMARKET THEMES\nStocks\nEnergy Winners\n\nEnergy companies benefiting from strong prices and demand\n\n285\n\nResults\n\nAI & Semiconductors\n\nThe backbone companies powering AI and advanced computing\n\n45\n\nResults\n\nFinancial Powerhouses\n\nBanks and financial firms benefiting from scale and interest rates\n\n1762\n\nResults\n\nHealthcare Innovators\n\nCompanies advancing treatments, devices, and care delivery\n\n50\n\nResults\n\nConsumer Staples Leaders\n\nEveryday brands with durable demand across cycles\n\n154\n\nResults\n\nIndustrial Backbone\n\nCompanies driving infrastructure, manufacturing, and logistics\n\n778\n\nResults\n\nPOPULAR\nStocks\nOracle of Omaha Favorites\n\nA quick look at Warren Buffett's go-to stock picks\n\n5\n\nResults\n\nGrowing Tech Companies\n\nSmall Technology companies with increasing growth signals\n\n31\n\nResults\n\nAI Boom Leaders\n\nStocks positioned to benefit from the ongoing AI revolution\n\n20\n\nResults\n\nHigh-Quality Growth Stocks\n\nGrowth names with proven performance and strong fundamentals\n\n36\n\nResults\n\nUndervalued with Strong Balance Sheets\n\nStocks trading at discounts and backed by financial strength\n\n423\n\nResults\n\nFavorable Tech\n\nTech stocks with Buy Ratings from Analysts\n\n497\n\nResults\n\nSTRONG FUNDAMENTALS\nStocks\nProfit Machines\n\nCompanies generating exceptional returns on capital and margins\n\n321\n\nResults\n\nFinancially Healthy\n\nBusinesses with strong balance sheets and low financial stress\n\n1249\n\nResults\n\nCash Flow Reliability\n\nStocks producing consistent, high-quality cash flow\n\n1085\n\nResults\n\nDiscounted Blue Chips\n\nEstablished leaders trading below intrinsic value\n\n103\n\nResults\n\nBalance Sheet Strength\n\nCompanies with high liquidity, low leverage, and strong coverage ratios\n\n1595\n\nResults\n\nEarnings Consistency\n\nBusinesses delivering predictable and repeatable earnings over time\n\n1170\n\nResults",
+  "headings": [
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "WHAT INVESTMENTS ARE YOU SEARCHING FOR?",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Trending Searches",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h3",
+      "role": null,
+      "text": "Need some new ideas?",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "INVESTING MOTIVATIONS",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "For Long-Term Wealth",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "For Income",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "For Values Alignment",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "For Stability",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "MAJOR EVENTS",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Major Geo-political Events",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Rising Rate Beneficiaries",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Reshoring & Domestic Growth",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Defense Growth Playbook",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Global Supply Chain Winners",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Cybersecurity Protectors",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "MARKET THEMES",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Energy Winners",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "AI & Semiconductors",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Financial Powerhouses",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Healthcare Innovators",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Consumer Staples Leaders",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Industrial Backbone",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "POPULAR",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Oracle of Omaha Favorites",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Growing Tech Companies",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "AI Boom Leaders",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "High-Quality Growth Stocks",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Undervalued with Strong Balance Sheets",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Favorable Tech",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "STRONG FUNDAMENTALS",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Profit Machines",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Financially Healthy",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Cash Flow Reliability",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Discounted Blue Chips",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Balance Sheet Strength",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "h4",
+      "role": null,
+      "text": "Earnings Consistency",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null
+    }
+  ],
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "For You",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Stocks",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "disabled": false
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "Funds",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": null,
+      "disabled": false
+    }
+  ],
+  "links": [
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Search",
+      "aria": null,
+      "href": "/search/search",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    },
+    {
+      "tag": "a",
+      "role": null,
+      "text": "Saved Search",
+      "aria": null,
+      "href": "/search/saved-search",
+      "placeholder": null,
+      "name": null,
+      "type": null
+    }
+  ],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "href": null,
+      "placeholder": null,
+      "name": null,
+      "type": "button",
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "inputs": [],
+  "dialogs": [],
+  "tables": [],
+  "tokens": {
+    "body": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "sidebar": {
+      "fontFamily": "magnifi-icons-regular, sans-serif",
+      "fontSize": "20px",
+      "fontWeight": "400",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "0px",
+      "borderColor": "rgb(222, 222, 222)",
+      "boxShadow": "none",
+      "padding": "0px"
+    },
+    "primaryButton": {
+      "fontFamily": "Inter, sans-serif",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "color": "rgb(0, 0, 0)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderRadius": "6px",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "boxShadow": "none",
+      "padding": "0px"
+    }
+  }
+}

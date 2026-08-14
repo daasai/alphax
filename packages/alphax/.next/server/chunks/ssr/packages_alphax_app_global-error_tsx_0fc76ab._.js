@@ -1,0 +1,3 @@
+module.exports=[73798,a=>{"use strict";a.s(["default",()=>b]);let b=(0,a.i(11857).registerClientReference)(function(){throw Error("Attempted to call the default export of [project]/packages/alphax/app/global-error.tsx from the server, but it's on the client. It's not possible to invoke a client function from the server, it can only be rendered as a Component or passed to props of a Client Component.")},"[project]/packages/alphax/app/global-error.tsx","default")},8049,a=>{"use strict";var b=a.i(73798);a.n(b)},36747,function(a){a.n(a.i(8049))}];
+
+//# sourceMappingURL=packages_alphax_app_global-error_tsx_0fc76ab._.js.map

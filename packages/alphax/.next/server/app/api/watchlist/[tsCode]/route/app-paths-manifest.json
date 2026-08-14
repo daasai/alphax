@@ -1,0 +1,3 @@
+{
+  "/api/watchlist/[tsCode]/route": "app/api/watchlist/[tsCode]/route.js"
+}

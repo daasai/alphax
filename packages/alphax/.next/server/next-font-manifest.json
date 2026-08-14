@@ -1,0 +1,63 @@
+{
+  "app": {
+    "[project]/packages/alphax/app/_not-found/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/auth/login/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/conversations/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/dashboard/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/history/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/investments/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/notifications/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/research/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/search/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/settings/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/stock/[code]/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/trade/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ],
+    "[project]/packages/alphax/app/upgrade/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

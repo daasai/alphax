@@ -1,0 +1,268 @@
+{
+  "url": "https://magnifi.com/investments",
+  "bodyText": "Upgrade to Premium?\nNew Conversation\nHome\nNotifications\nInvestments\nResearch\nSearch\nTrade\nHistory\nTSLA\nGold ETFs with expense ratios and sources\nCreate New Virtual Portfolio\nTell me more about whats driving TSLA\nTell me more about whats driving TSLA\nGood Stocks\nShow me companies built to compound value steadily over many years\nTSLA\nTSLA\nShow my virtual portfolios\nAMZN\nNVDA\nGood Stocks\nHow is my portfolio performing compared with the market, and what is driving the difference?\nShow me Gold ETFs with expense ratios and sources\nShow me Gold ETFs\nStocks benefiting from AI Boom\nBABA\nDaily Snapshot\nWhat is Magnifi Premium?\nTSLA\nManually add investments\nManually add investments\n低市盈率高现金流的公司\nHow would I be impacted if rates rose 50bps?\nManually add investments\nYou have reached the end of your chat history.\nX\nxarles ma\n•\n(+2.22%)\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\n\nTOTAL VALUE\n\nCLOSED\n\n$2,133.88\n\nLAST SESSION\n\n$47.42\n\nTOTAL RETURN\n\n+2.22%\n\nBUYING POWER\n$0.00\n·\n10 holdings\n·\n1 account\n·\nPrices as of Aug 07 @ 4:00 PM ET\n|\nSync\nAll Accounts\nAdd Investments\nAccounts\nHoldings\nTop Positions\n\n1 institution\n\nValue\nName\nStatus\n\nMyLover\n\nLinked\n\nMyLover ····0101\n\n$2,133.88\n\n$47.42 (+2.22%)\n\nSynced 4d ago\nSelect All\nMyLover\n0101\nApply",
+  "buttons": [
+    {
+      "tag": "button",
+      "text": "Upgrade to Premium?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Gold ETFs with expense ratios and sources",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Create New Virtual Portfolio",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Tell me more about whats driving TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Tell me more about whats driving TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Good Stocks",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Show me companies built to compound value steadily over many years",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Show my virtual portfolios",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "AMZN",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "NVDA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Good Stocks",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "How is my portfolio performing compared with the market, and what is driving the difference?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Show me Gold ETFs with expense ratios and sources",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Show me Gold ETFs",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Stocks benefiting from AI Boom",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "BABA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Daily Snapshot",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "What is Magnifi Premium?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "TSLA",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Manually add investments",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Manually add investments",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "低市盈率高现金流的公司",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "How would I be impacted if rates rose 50bps?",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Manually add investments",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "X xarles ma • (+2.22%)",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "active"
+    },
+    {
+      "tag": "button",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive"
+    },
+    {
+      "tag": "button",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive"
+    },
+    {
+      "tag": "button",
+      "text": "Sync",
+      "aria": "Sync portfolio data",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "All Accounts",
+      "aria": null,
+      "placeholder": null,
+      "state": "open"
+    },
+    {
+      "tag": "button",
+      "text": "Add Investments",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Accounts",
+      "aria": null,
+      "placeholder": null,
+      "state": "active"
+    },
+    {
+      "tag": "button",
+      "text": "Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive"
+    },
+    {
+      "tag": "button",
+      "text": "Top Positions",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive"
+    },
+    {
+      "tag": "button",
+      "text": "Value",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Name",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Status",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Actions for MyLover",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "Apply",
+      "aria": null,
+      "placeholder": null
+    }
+  ],
+  "inputs": [],
+  "headings": []
+}

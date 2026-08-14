@@ -1,0 +1,97 @@
+[
+  {
+    "id": "dashboard",
+    "url": "https://tifin.com/product/wealth//",
+    "screenshot": "001-dashboard.png",
+    "ok": true
+  },
+  {
+    "id": "notifications-alerts",
+    "url": "https://tifin.com/product/wealth//",
+    "screenshot": "002-notifications-alerts.png",
+    "ok": true
+  },
+  {
+    "id": "notifications-settings",
+    "url": "https://tifin.com/product/wealth//",
+    "screenshot": "003-notifications-settings.png",
+    "ok": true
+  },
+  {
+    "id": "investments",
+    "url": "https://tifin.com/product/wealth//",
+    "screenshot": "004-investments.png",
+    "ok": true
+  },
+  {
+    "id": "research",
+    "url": "https://tifin.com/product/wealth//",
+    "screenshot": "005-research.png",
+    "ok": true
+  },
+  {
+    "id": "search",
+    "url": "https://tifin.com/product/wealth//",
+    "screenshot": "006-search.png",
+    "ok": true
+  },
+  {
+    "id": "search-saved",
+    "url": "https://tifin.com/product/wealth//",
+    "screenshot": "007-search-saved.png",
+    "ok": true
+  },
+  {
+    "id": "trade",
+    "url": "https://tifin.com/product/wealth//",
+    "screenshot": "008-trade.png",
+    "ok": true
+  },
+  {
+    "id": "history",
+    "url": "https://tifin.com/product/wealth//",
+    "screenshot": "009-history.png",
+    "ok": true
+  },
+  {
+    "id": "dashboard-watchlist",
+    "screenshot": "010-dashboard-watchlist.png"
+  },
+  {
+    "id": "stock-from-treemap",
+    "url": "https://tifin.com/product/wealth//",
+    "screenshot": "011-stock-page.png"
+  },
+  {
+    "id": "notifications-settings-full",
+    "screenshot": "012-notifications-settings.png"
+  },
+  {
+    "id": "trade-Pending",
+    "screenshot": "013-trade-pending.png"
+  },
+  {
+    "id": "trade-Transaction History",
+    "screenshot": "014-trade-transaction-history.png"
+  },
+  {
+    "id": "trade-Cash & Transfers",
+    "screenshot": "015-trade-cash-&-transfers.png"
+  },
+  {
+    "id": "trade-Tradelist",
+    "screenshot": "016-trade-tradelist.png"
+  },
+  {
+    "id": "stock-tsla",
+    "screenshot": "017-stock-tsla-bottom-line.png"
+  },
+  {
+    "id": "stock-tsla",
+    "error": "Error: locator.click: Element is not visible\nCall log:\n  - waiting for getByRole('button', { name: /Performance/i }).or(getByRole('link', { name: /Performance/i })).or(getByText(/^Performance$/i)).or(locator('text=Performance').first()).first()\n    - locator resolved to <button aria-expanded=\"false\" aria-label=\"Performance\" class=\"cky-accordion-btn\" data-cky-tag=\"detail-category-title\" aria-controls=\"ckyDetailCategoryperformanceBody\">Performance</button>\n  - attempting click action\n    - scrolling into view if needed\n"
+  },
+  {
+    "id": "search-guide-me",
+    "screenshot": "018-search-guide-me.png"
+  }
+]

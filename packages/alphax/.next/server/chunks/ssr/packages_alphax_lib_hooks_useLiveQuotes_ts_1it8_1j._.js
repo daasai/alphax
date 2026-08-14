@@ -1,0 +1,3 @@
+module.exports=[33875,a=>{"use strict";var b=a.i(72131);a.s(["useLiveQuotes",0,function(a){let[c,d]=(0,b.useState)([]),[e,f]=(0,b.useState)(!1),g=a.filter(Boolean).map(a=>a.toUpperCase()).sort().join(","),h=(0,b.useCallback)(()=>g?(f(!0),fetch(`/api/market/quote?codes=${encodeURIComponent(g)}`).then(a=>a.ok?a.json():Promise.reject()).then(a=>d(a.quotes??[])).catch(()=>d([])).finally(()=>f(!1))):(d([]),Promise.resolve()),[g]);return(0,b.useEffect)(()=>{h()},[h]),{quotes:c,loading:e,refresh:h}}])}];
+
+//# sourceMappingURL=packages_alphax_lib_hooks_useLiveQuotes_ts_1it8_1j._.js.map

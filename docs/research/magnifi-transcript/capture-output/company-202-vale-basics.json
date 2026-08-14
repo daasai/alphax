@@ -1,0 +1,434 @@
+{
+  "url": "https://magnifi.com/investments?tab=watchlist",
+  "bodyText": "X\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\nXARLES'S WATCHLIST\nTable\nHeatmap\n\nAnalysis\n\nCustom\n\nTimeline\n\n1Y\nAdd Ticker\nTICKER\nJEPQ\nJPMorgan Nasdaq Equity Premium Income ETF\nVALE\nVale S.A. Sponsored ADR\nXLK\nState Street® Technology Select Sector SPDR® ETF\nNEE\nNextEra Energy, Inc.\nHASI\nHA Sustainable Infrastructure Capital, Inc.\nPRICE\n\n$59.74\n\n$14.71\n\n$187.97\n\n$84.65\n\n$40.68\n\n1D CHANGE\n\n$0.40 (+0.67%)\n\n$0.01 (-0.07%)\n\n$2.64 (+1.42%)\n\n$0.05 (+0.06%)\n\n$2.44 (+6.38%)\n\nVOLUME\n4.99M\n1.01× avg daily\n24.28M\n1.06× avg daily\n6.36M\n0.77× avg daily\n9.33M\n1.42× avg daily\n1.85M\n2.98× avg daily\nADDED\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nRETURNS\n\n21.04%\n\n60.90%\n\n41.65%\n\n23.40%\n\n64.30%\n\nPrevious\n1\n2\n3\n4\n5\n6\nNext\nVALE\nFollowing\n\nVale S.A.\n\nBasic Materials · Steel\n\nMarket Closed · Updated Aug 07 2026 @ 04:00 PM EST · Mkt cap $62.64B · As of Aug 9, 2026\n\n$14.71\n\n-$0.01 (-0.07%)\n\nThe Bottom Line\nPerformance\nBasics\nNews\nFinancials\nRatings\nEstimates\nOwnership\nHealth\n\nWHO THEY ARE\n\nAsk\n\nBusiness, leadership, and how the company fits in the market\n\nQUICK READ\n\nTHE COMPANY IN CONTEXT\n\nVale S.A. operates at $62.73B large cap with roughly 65,805 people — a large organization.\n\nPublic since Mar 2002 — about 24 years on the public markets (New York Stock Exchange).\n\nLeadership centers on Gustavo Duarte Pimenta (Chief Executive Officer) with 5 other named executives in the filing set.\n\nWHAT THEY DO\n\nOperating globally and within Brazil, Vale S.A. is a major producer and seller of essential raw materials, including iron ore, iron ore pellets, nickel, and copper. Its operations are organized into two primary segments. The Iron Solutions segment is dedicated to the extraction and production of iron ore, pellets, and various other ferrous products, also providing crucial logistics services. Meanwhile, the Energy Tra…\n\nRead more\n\nLEADERSHIP TEAM\n\nNamed executives from public filings; compensation where disclosed.\n\nGustavo Duarte Pimenta\n\nChief Executive Officer\n\nPay not disclosed\n\nRogério Tavares Nogueira\n\nExecutive Vice President of Commercial & Development\n\nPay not disclosed\n\nGrazielle Tallia Parenti\n\nExecutive Vice President of Sustainability\n\nPay not disclosed\n\nSamanta Pillar\n\nExecutive Vice President of people\n\nPay not disclosed\n\nMarcelo Feriozzi Bacci\n\nExecutive Vice President of Finance & Investor Relations\n\nPay not disclosed\n\nCarlos Henrique Senna Medeiros\n\nExecutive Vice President of Operations\n\nPay not disclosed\n\nAT A GLANCE\n\nMARKET CAP\n\n$62.73B\n\nEMPLOYEES\n\n65,805\n\nHEADQUARTERS\n\nRio De Janeiro, RJ, BR\n\nPUBLIC LISTING\n\nPublic since Mar 2002\n\nEXCHANGE\n\nNew York Stock Exchange\n\nBasic Materials\nSteel\nvale.com\nAs of 2026-08-09 · Sources: Financial Modeling Prep\n\nCompany descriptions, leadership, and factual fields are provided by third parties, may be incomplete or outdated, and have not been independently verified by Magnifi. Corporate actions, filings, and business lines can change without notice.\n\nAdvisory services are offered through Magnifi LLC, an SEC-registered investment adviser. Registration does not imply a certain level of skill or training. The information on this page has not been approved or verified by the SEC or any state securities authority. Content is for general information and education only; it is not tax or legal advice and should not be the sole basis for investment decisions. Data are derived from third-party sources believed to be reliable but are not guaranteed as to accuracy or completeness and do not purport to be a complete analysis of any security. Unless expressly stated, nothing here is a personalized recommendation or a solicitation to buy, sell, or hold any security or advisory service. Investing involves risk, including possible loss of principal. Consider your objectives, risk tolerance, and time horizon before investing.\n\nMore disclosures\n\nForm CRS · Firm Brochure (Form ADV Part 2A) · SEC IAPD\n\nPerformance\n\n3 / 9\n\nNews",
+  "buttons": [
+    {
+      "tag": "button",
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive"
+    },
+    {
+      "tag": "button",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive"
+    },
+    {
+      "tag": "button",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "active"
+    },
+    {
+      "tag": "button",
+      "text": "Custom",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "1Y",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Add Ticker",
+      "aria": "Add ticker to watchlist",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "JEPQ",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "JPMorgan Nasdaq Equity Premium Income ETF",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "VALE",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Vale S.A. Sponsored ADR",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "XLK",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "State Street® Technology Select Sector SPDR® ETF",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "NEE",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "NextEra Energy, Inc.",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "HASI",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "HA Sustainable Infrastructure Capital, Inc.",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for JEPQ",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for VALE",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for XLK",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for NEE",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for HASI",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "Previous",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "1",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "2",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "3",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "4",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "5",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "6",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Next",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Close product details",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Change ticker from VALE",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for VALE",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Close",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "The Bottom Line",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Performance",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Basics",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "News",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Financials",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Ratings",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Estimates",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Ownership",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Health",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Ask",
+      "aria": "Ask: Give me a clear picture of what VALE does, who it competes with, and why it matters for risk and fit in my portfolio. Keep it practical for how I actually invest.",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "Read more",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "More disclosures",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Performance",
+      "aria": "Previous: Performance",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "News",
+      "aria": "Next: News",
+      "placeholder": null
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "text": "",
+      "aria": null,
+      "placeholder": "Search your watchlist..."
+    }
+  ],
+  "headings": [
+    {
+      "tag": "h3",
+      "text": "XARLES'S WATCHLIST",
+      "aria": null,
+      "placeholder": null
+    }
+  ]
+}

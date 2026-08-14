@@ -1,0 +1,495 @@
+{
+  "url": "https://magnifi.com/investments?tab=watchlist",
+  "bodyText": "X\nAccounts & Holdings\nVirtual Portfolios\nWatchlist\nXARLES'S WATCHLIST\nTable\nHeatmap\n\nAnalysis\n\nCustom\n\nTimeline\n\n1Y\nAdd Ticker\nTICKER\nJEPQ\nJPMorgan Nasdaq Equity Premium Income ETF\nVALE\nVale S.A. Sponsored ADR\nXLK\nState Street® Technology Select Sector SPDR® ETF\nNEE\nNextEra Energy, Inc.\nHASI\nHA Sustainable Infrastructure Capital, Inc.\nPRICE\n\n$59.74\n\n$14.71\n\n$187.97\n\n$84.65\n\n$40.68\n\n1D CHANGE\n\n$0.40 (+0.67%)\n\n$0.01 (-0.07%)\n\n$2.64 (+1.42%)\n\n$0.05 (+0.06%)\n\n$2.44 (+6.38%)\n\nVOLUME\n4.99M\n1.01× avg daily\n24.28M\n1.06× avg daily\n6.36M\n0.77× avg daily\n9.33M\n1.42× avg daily\n1.85M\n2.98× avg daily\nADDED\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nAug 3, 2026\nRETURNS\n\n21.04%\n\n60.90%\n\n41.65%\n\n23.40%\n\n64.30%\n\nPrevious\n1\n2\n3\n4\n5\n6\nNext\nVALE\nFollowing\n\nVale S.A.\n\nBasic Materials · Steel\n\nMarket Closed · Updated Aug 07 2026 @ 04:00 PM EST · Mkt cap $62.64B · As of Aug 9, 2026\n\n$14.71\n\n-$0.01 (-0.07%)\n\nThe Bottom Line\nPerformance\nBasics\nNews\nFinancials\nRatings\nEstimates\nOwnership\nHealth\n\nWHAT'S EXPECTED\n\nAsk\nAnalysts expect EPS higher — about 1% vs last reported ($0.44).\n\nNEXT EARNINGS\n\nQ2 2026\n\nJul 27, 2026 · After close\n\n—\n\nRECENTLY REPORTED\n\nEPS ESTIMATE\n\n$0.47\n\nQuarterly\nAnnual\nQ1 '28\nQ2 '28\nQ3 '28\nQ4 '28\nEPS CONSENSUS · Q1 '28\nⒾ\n\n$0.45\n\nModerate disagreement (9.7% band)\n\n1 analyst on EPS\n\n$0.42\n$0.45\n$0.46\nConsensus\nLast reported\nVs last reported\n\nConsensus for the selected period compared to Q2 '26.\n\nMetric\tReported\tConsensus\tImplied growth\tUncertainty\nEPS\t$0.44\t$0.45\t+1.1%\tModerate\n1 Analysts\n\nRevenue\t$10.49B\t$10.49B\t+0.0%\tModerate\n1 Analysts\n\nNet income\t$1.35B\t$1.90B\t+40.1%\tModerate\nEBITDA\t—\t$4.36B\t—\tModerate\nEarnings track record\n\nRecent quarters vs estimates\n\nPeriod\tActual\tEstimate\tSurprise\nApr 2026\t$0.44\t$0.47\t-6.4% vs est.\nFeb 2026\t$-0.90\t$0.57\t-257.9% vs est.\nOct 2025\t$0.63\t$0.49\t+28.6% vs est.\nJul 2025\t$0.50\t$0.34\t+47.1% vs est.\nApr 2025\t$0.35\t$0.37\t-5.4% vs est.\nFeb 2025\t$0.20\t$0.56\t-64.3% vs est.\nAs of 2026-08-09 · Sources: Financial Modeling Prep\n\nForward-looking estimates (including EPS, revenue, EBITDA, and price targets) are based on third-party consensus or models, are inherently uncertain, and actual results may differ materially. These statements involve risks and uncertainties; Magnifi does not attest to their accuracy or completeness.\n\nAdvisory services are offered through Magnifi LLC, an SEC-registered investment adviser. Registration does not imply a certain level of skill or training. The information on this page has not been approved or verified by the SEC or any state securities authority. Content is for general information and education only; it is not tax or legal advice and should not be the sole basis for investment decisions. Data are derived from third-party sources believed to be reliable but are not guaranteed as to accuracy or completeness and do not purport to be a complete analysis of any security. Unless expressly stated, nothing here is a personalized recommendation or a solicitation to buy, sell, or hold any security or advisory service. Investing involves risk, including possible loss of principal. Consider your objectives, risk tolerance, and time horizon before investing.\n\nMore disclosures\n\nForm CRS · Firm Brochure (Form ADV Part 2A) · SEC IAPD\n\nRatings\n\n7 / 9\n\nOwnership",
+  "buttons": [
+    {
+      "tag": "button",
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "Accounts & Holdings",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive"
+    },
+    {
+      "tag": "button",
+      "text": "Virtual Portfolios",
+      "aria": null,
+      "placeholder": null,
+      "state": "inactive"
+    },
+    {
+      "tag": "button",
+      "text": "Watchlist",
+      "aria": null,
+      "placeholder": null,
+      "state": "active"
+    },
+    {
+      "tag": "button",
+      "text": "Custom",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "1Y",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Add Ticker",
+      "aria": "Add ticker to watchlist",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "JEPQ",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "JPMorgan Nasdaq Equity Premium Income ETF",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "VALE",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Vale S.A. Sponsored ADR",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "XLK",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "State Street® Technology Select Sector SPDR® ETF",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "NEE",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "NextEra Energy, Inc.",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "HASI",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "HA Sustainable Infrastructure Capital, Inc.",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Column info",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort ascending",
+      "placeholder": null
+    },
+    {
+      "tag": "svg",
+      "text": "",
+      "aria": "Sort descending",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for JEPQ",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for VALE",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for XLK",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for NEE",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for HASI",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "Previous",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "1",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "2",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "3",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "4",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "5",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "6",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Next",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Close product details",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Change ticker from VALE",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "More options for VALE",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "",
+      "aria": "Close",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "The Bottom Line",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Performance",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Basics",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "News",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Financials",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Ratings",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Estimates",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Ownership",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Health",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Ask",
+      "aria": "Ask: For VALE, walk me through what the market expects next and where estimates could be too high or low. Keep it practical for how I actually invest.",
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "Quarterly",
+      "aria": null,
+      "placeholder": null,
+      "state": "true"
+    },
+    {
+      "tag": "button",
+      "text": "Annual",
+      "aria": null,
+      "placeholder": null,
+      "state": "false"
+    },
+    {
+      "tag": "button",
+      "text": "Q1 '28",
+      "aria": null,
+      "placeholder": null,
+      "state": "true"
+    },
+    {
+      "tag": "button",
+      "text": "Q2 '28",
+      "aria": null,
+      "placeholder": null,
+      "state": "false"
+    },
+    {
+      "tag": "button",
+      "text": "Q3 '28",
+      "aria": null,
+      "placeholder": null,
+      "state": "false"
+    },
+    {
+      "tag": "button",
+      "text": "Q4 '28",
+      "aria": null,
+      "placeholder": null,
+      "state": "false"
+    },
+    {
+      "tag": "button",
+      "text": "EPS CONSENSUS · Q1 '28 Ⓘ",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "text": "More disclosures",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Ratings",
+      "aria": "Previous: Ratings",
+      "placeholder": null
+    },
+    {
+      "tag": "button",
+      "text": "Ownership",
+      "aria": "Next: Ownership",
+      "placeholder": null
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "input",
+      "text": "",
+      "aria": null,
+      "placeholder": "Search your watchlist..."
+    }
+  ],
+  "headings": [
+    {
+      "tag": "h3",
+      "text": "XARLES'S WATCHLIST",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h2",
+      "text": "Analysts expect EPS higher — about 1% vs last reported ($0.44).",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "text": "Vs last reported",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "h3",
+      "text": "Earnings track record",
+      "aria": null,
+      "placeholder": null
+    }
+  ]
+}

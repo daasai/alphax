@@ -1,0 +1,107 @@
+{
+  "url": "https://magnifi.com/notifications/settings",
+  "bodyText": "X\nAlerts\nSettings\nDaily Alerts\nEmail\nPush\nWeekly Recap\nEmail\nPush\nPush\nReal-time\nProduct\nUnlock features that help you invest with more confidence.\nMarket Events\nMajor moves or trends that could shake up your portfolio.\nPortfolio Analysis\nSee which types of investments are making the biggest impact on your portfolio.\nPortfolio Health\nInsights to keep your portfolio balanced, diversified, and aligned.\nResearch\nLearn the latest updates from your research and how it impacts you.\nExecution\nAlerts when trade conditions meet your timing or pricing goals.\nCorporate Events\nEarnings, dividends, and news that affect your investments directly.",
+  "buttons": [
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Daily Alerts Email Push",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Weekly Recap Email Push",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Push Real-time",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Product Unlock features that help you invest with more confidence.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Market Events Major moves or trends that could shake up your portfolio.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Portfolio Analysis See which types of investments are making the biggest impact on your portfolio.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Portfolio Health Insights to keep your portfolio balanced, diversified, and aligned.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Research Learn the latest updates from your research and how it impacts you.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Execution Alerts when trade conditions meet your timing or pricing goals.",
+      "aria": null,
+      "placeholder": null
+    },
+    {
+      "tag": "div",
+      "role": "button",
+      "text": "Corporate Events Earnings, dividends, and news that affect your investments directly.",
+      "aria": null,
+      "placeholder": null
+    }
+  ],
+  "inputs": [],
+  "tabs": [
+    {
+      "tag": "div",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed"
+    },
+    {
+      "tag": "button",
+      "role": null,
+      "text": "X",
+      "aria": null,
+      "placeholder": null,
+      "state": "closed",
+      "disabled": false
+    }
+  ],
+  "dialogs": [],
+  "headings": []
+}

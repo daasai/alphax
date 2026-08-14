@@ -1,0 +1,11 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/packages/alphax/app/settings/page": [
+      "static/media/e8f2fbee2754df70-s.p.1dqa_6e_ad4sj.woff2",
+      "static/media/e41d5df559864f9e-s.p.1g73gv09-xcb6.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

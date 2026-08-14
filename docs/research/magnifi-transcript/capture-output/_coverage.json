@@ -1,0 +1,261 @@
+[
+  {
+    "name": "home-001-default",
+    "module": "home",
+    "label": "default",
+    "url": "https://magnifi.com/dashboard",
+    "screenshot": "home-001-default.png",
+    "ok": true
+  },
+  {
+    "name": "home-002-treemap-watchlist",
+    "module": "home",
+    "label": "treemap-watchlist",
+    "url": "https://magnifi.com/dashboard",
+    "screenshot": "home-002-treemap-watchlist.png",
+    "ok": true
+  },
+  {
+    "name": "home-003-treemap-toggle-dollar",
+    "module": "home",
+    "label": "treemap-toggle-dollar",
+    "url": "https://magnifi.com/dashboard",
+    "screenshot": "home-003-treemap-toggle-dollar.png",
+    "ok": true
+  },
+  {
+    "name": "home-004-treemap-toggle-percent",
+    "module": "home",
+    "label": "treemap-toggle-percent",
+    "url": "https://magnifi.com/dashboard",
+    "screenshot": "home-004-treemap-toggle-percent.png",
+    "ok": true
+  },
+  {
+    "name": "notifications-005-alerts-default",
+    "module": "notifications",
+    "label": "alerts-default",
+    "url": "https://magnifi.com/notifications/alerts",
+    "screenshot": "notifications-005-alerts-default.png",
+    "ok": true
+  },
+  {
+    "name": "notifications-006-settings-full",
+    "module": "notifications",
+    "label": "settings-full",
+    "url": "https://magnifi.com/notifications/settings",
+    "screenshot": "notifications-006-settings-full.png",
+    "ok": true
+  },
+  {
+    "name": "notifications-007-settings-direct",
+    "module": "notifications",
+    "label": "settings-direct",
+    "url": "https://magnifi.com/notifications/settings",
+    "screenshot": "notifications-007-settings-direct.png",
+    "ok": true
+  },
+  {
+    "name": "investments-008-accounts-holdings-default",
+    "module": "investments",
+    "label": "accounts-holdings-default",
+    "url": "https://magnifi.com/investments",
+    "screenshot": "investments-008-accounts-holdings-default.png",
+    "ok": true
+  },
+  {
+    "name": "investments-009-sub-holdings",
+    "module": "investments",
+    "label": "sub-holdings",
+    "url": "https://magnifi.com/investments",
+    "screenshot": "investments-009-sub-holdings.png",
+    "ok": true
+  },
+  {
+    "name": "investments-010-sub-top-positions",
+    "module": "investments",
+    "label": "sub-top-positions",
+    "url": "https://magnifi.com/investments",
+    "screenshot": "investments-010-sub-top-positions.png",
+    "ok": true
+  },
+  {
+    "name": "investments-011-sub-accounts",
+    "module": "investments",
+    "label": "sub-accounts",
+    "url": "https://magnifi.com/investments",
+    "screenshot": "investments-011-sub-accounts.png",
+    "ok": true
+  },
+  {
+    "name": "investments-012-tab-virtual-portfolios",
+    "module": "investments",
+    "label": "tab-virtual-portfolios",
+    "url": "https://magnifi.com/investments?tab=virtual-portfolios",
+    "screenshot": "investments-012-tab-virtual-portfolios.png",
+    "ok": true
+  },
+  {
+    "name": "investments-013-tab-watchlist",
+    "module": "investments",
+    "label": "tab-watchlist",
+    "url": "https://magnifi.com/investments?tab=watchlist",
+    "screenshot": "investments-013-tab-watchlist.png",
+    "ok": true
+  },
+  {
+    "name": "investments-014-tab-accounts-holdings",
+    "module": "investments",
+    "label": "tab-accounts-holdings",
+    "url": "https://magnifi.com/investments",
+    "screenshot": "investments-014-tab-accounts-holdings.png",
+    "ok": true
+  },
+  {
+    "name": "investments-015-add-investments-modal",
+    "module": "investments",
+    "label": "add-investments-modal",
+    "url": "https://magnifi.com/investments",
+    "screenshot": "investments-015-add-investments-modal.png",
+    "ok": true
+  },
+  {
+    "name": "research-016-default",
+    "module": "research",
+    "label": "default",
+    "url": "https://magnifi.com/research",
+    "screenshot": "research-016-default.png",
+    "ok": true
+  },
+  {
+    "name": "research-017-premium-upsell",
+    "module": "research",
+    "label": "premium-upsell",
+    "url": "https://magnifi.com/research",
+    "screenshot": "research-017-premium-upsell.png",
+    "ok": true
+  },
+  {
+    "name": "search-018-default",
+    "module": "search",
+    "label": "default",
+    "url": "https://magnifi.com/search/search",
+    "screenshot": "search-018-default.png",
+    "ok": true
+  },
+  {
+    "name": "search-019-scope-stocks",
+    "module": "search",
+    "label": "scope-stocks",
+    "url": "https://magnifi.com/search/search",
+    "screenshot": "search-019-scope-stocks.png",
+    "ok": true
+  },
+  {
+    "name": "search-020-scope-funds",
+    "module": "search",
+    "label": "scope-funds",
+    "url": "https://magnifi.com/search/search",
+    "screenshot": "search-020-scope-funds.png",
+    "ok": true
+  },
+  {
+    "name": "search-021-scope-for-you",
+    "module": "search",
+    "label": "scope-for-you",
+    "url": "https://magnifi.com/search/search",
+    "screenshot": "search-021-scope-for-you.png",
+    "ok": true
+  },
+  {
+    "name": "search-022-saved-search",
+    "module": "search",
+    "label": "saved-search",
+    "url": "https://magnifi.com/search/saved-search",
+    "screenshot": "search-022-saved-search.png",
+    "ok": true
+  },
+  {
+    "name": "search-023-guide-me",
+    "module": "search",
+    "label": "guide-me",
+    "url": "https://magnifi.com/conversations/e41bb5de-6d00-4075-baea-24aaa74d6752",
+    "screenshot": "search-023-guide-me.png",
+    "ok": true
+  },
+  {
+    "name": "trade-024-tradelist-default",
+    "module": "trade",
+    "label": "tradelist-default",
+    "url": "https://magnifi.com/trade/tradelist",
+    "screenshot": "trade-024-tradelist-default.png",
+    "ok": true
+  },
+  {
+    "name": "trade-025-pending",
+    "module": "trade",
+    "label": "Pending",
+    "url": "https://magnifi.com/trade/pending",
+    "screenshot": "trade-025-pending.png",
+    "ok": true
+  },
+  {
+    "name": "trade-026-transaction-history",
+    "module": "trade",
+    "label": "Transaction History",
+    "url": "https://magnifi.com/trade/activity",
+    "screenshot": "trade-026-transaction-history.png",
+    "ok": true
+  },
+  {
+    "name": "trade-027-cash-transfers",
+    "module": "trade",
+    "label": "Cash & Transfers",
+    "url": "https://magnifi.com/trade/cashflow",
+    "screenshot": "trade-027-cash-transfers.png",
+    "ok": true
+  },
+  {
+    "name": "trade-028-tradelist",
+    "module": "trade",
+    "label": "Tradelist",
+    "url": "https://magnifi.com/trade/tradelist",
+    "screenshot": "trade-028-tradelist.png",
+    "ok": true
+  },
+  {
+    "name": "trade-029-new-trade-form",
+    "module": "trade",
+    "label": "new-trade-form",
+    "url": "https://magnifi.com/trade/tradelist",
+    "screenshot": "trade-029-new-trade-form.png",
+    "ok": true
+  },
+  {
+    "name": "history-030-default",
+    "module": "history",
+    "label": "default",
+    "url": "https://magnifi.com/history",
+    "screenshot": "history-030-default.png",
+    "ok": true
+  },
+  {
+    "name": "history-031-sort-menu",
+    "module": "history",
+    "label": "sort-menu",
+    "url": "https://magnifi.com/history",
+    "screenshot": "history-031-sort-menu.png",
+    "ok": true
+  },
+  {
+    "module": "company",
+    "label": "entry",
+    "ok": false,
+    "note": "could not open company page"
+  },
+  {
+    "module": "answer",
+    "ok": false,
+    "note": "TimeoutError: locator.click: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('textarea').first()\n"
+  }
+]

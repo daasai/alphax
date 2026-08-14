@@ -1,0 +1,3 @@
+module.exports=[22734,(a,b,c)=>{b.exports=a.x("fs",()=>require("fs"))},14747,(a,b,c)=>{b.exports=a.x("path",()=>require("path"))},91095,a=>{"use strict";function b(a=new Date){let c=a.getFullYear(),d=String(a.getMonth()+1).padStart(2,"0"),e=String(a.getDate()).padStart(2,"0");return`${c}${d}${e}`}a.s(["formatYmdDisplay",0,function(a){return/^\d{8}$/.test(a)?`${a.slice(0,4)}-${a.slice(4,6)}-${a.slice(6,8)}`:a},"yearsAgoYmd",0,function(a,c=new Date){let d=new Date(c);return d.setFullYear(d.getFullYear()-a),b(d)},"yyyymmdd",0,b])}];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__0pcizmj._.js.map

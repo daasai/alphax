@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha MVP 数据源与技术架构方案</title>
+<style>
+  :root{
+    --bg:#ffffff; --bg2:#f7f8fa; --bg3:#eef1f5;
+    --txt:#1b2733; --txt2:#5b6776; --txt3:#8a95a3;
+    --line:#e3e8ef; --line2:#d3dae3;
+    --blue:#185fa5; --teal:#0f6e56; --purple:#534ab7;
+    --coral:#993c1d; --amber:#854f0b; --green:#3b6d11; --red:#a32d2d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg2); color:var(--txt); line-height:1.7; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1120px; margin:0 auto; padding:48px 28px 80px;}
+  header{border-bottom:2px solid var(--line2); padding-bottom:24px; margin-bottom:36px;}
+  h1{font-size:28px; font-weight:600; letter-spacing:-0.3px;}
+  .sub{color:var(--txt2); font-size:15px; margin-top:10px;}
+  .meta{color:var(--txt3); font-size:13px; margin-top:14px;}
+  h2{font-size:21px; font-weight:600; margin:48px 0 18px; padding-left:12px; border-left:4px solid var(--blue);}
+  h3{font-size:16px; font-weight:600; margin:26px 0 10px; color:var(--txt);}
+  h4{font-size:14px; font-weight:600; margin:16px 0 8px; color:var(--txt2);}
+  p{margin:12px 0; color:var(--txt);}
+  .lead{font-size:15px; color:var(--txt2);}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:22px 24px; margin:18px 0;}
+  .grid{display:grid; gap:16px;}
+  .g2{grid-template-columns:repeat(2,1fr);}
+  .g3{grid-template-columns:repeat(3,1fr);}
+  @media(max-width:820px){.g2,.g3{grid-template-columns:1fr;}}
+  table{width:100%; border-collapse:collapse; margin:18px 0; background:var(--bg); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:13.5px;}
+  th,td{padding:11px 13px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{background:var(--bg3); font-weight:600; color:var(--txt); font-size:12.5px;}
+  tr:last-child td{border-bottom:none;}
+  ul{margin:12px 0 12px 22px;} li{margin:6px 0;}
+  .pill{display:inline-block; font-size:11px; padding:2px 8px; border-radius:99px; background:var(--bg3); color:var(--txt2); margin-right:6px; font-weight:500;}
+  .pill.blue{background:#e6f1fb; color:var(--blue);}
+  .pill.teal{background:#E1F5EE; color:var(--teal);}
+  .pill.amber{background:#faeed9; color:var(--amber);}
+  .pill.purple{background:#eeedfe; color:var(--purple);}
+  .pill.green{background:#eaf3de; color:var(--green);}
+  .pill.red{background:#fdecea; color:var(--red);}
+  .proj{border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:10px 0; background:var(--bg2);}
+  .proj .name{font-weight:600; font-size:14px;}
+  .proj .stat{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:var(--txt3); margin-top:3px;}
+  .proj .desc{font-size:13.5px; color:var(--txt2); margin-top:6px;}
+  .uirow{display:flex; gap:14px; align-items:flex-start; margin:12px 0;}
+  .uitag{font-size:11px; font-weight:600; padding:3px 10px; border-radius:6px; white-space:nowrap; background:var(--bg3); color:var(--txt2); min-width:96px; text-align:center;}
+  .uitag.dec{background:#eeedfe; color:var(--purple);}
+  .uitag.arch{background:#e6f1fb; color:var(--blue);}
+  .uitag.risk{background:#fdecea; color:var(--red);}
+  .uitag.open{background:#faeed9; color:var(--amber);}
+  .verdict{border:1px solid var(--line2); border-radius:14px; padding:22px 24px; background:linear-gradient(0deg,#fbfcfe,#fff);}
+  .note{background:#fff8ec; border:1px solid #f3e0bd; border-radius:10px; padding:14px 18px; font-size:13.5px; color:#7a5a14; margin:18px 0;}
+  .warn{background:#fdecea; border:1px solid #f3c4bf; color:#8a2b1d;}
+  .good{background:#eaf6f0; border:1px solid #bfe3cf; color:#155a3c;}
+  .foot{margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--txt3); font-size:12.5px;}
+  .src{font-size:12px; color:var(--txt3); margin-top:8px;}
+  a{color:var(--blue); text-decoration:none;} a:hover{text-decoration:underline;}
+  .kbd{background:var(--bg3); border-radius:6px; padding:1px 7px; font-size:12px; color:var(--txt2);}
+  .flow{background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:14px 18px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; line-height:1.9; white-space:pre; overflow-x:auto; color:var(--txt);}
+  .stack-badge{display:inline-block; font-size:10.5px; padding:1px 7px; border-radius:5px; margin-right:4px; font-weight:600;}
+  .b-oss{background:#eaf3de; color:var(--green);}
+  .b-api{background:#e6f1fb; color:var(--blue);}
+  .b-build{background:#faeed9; color:var(--amber);}
+  .status{display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px;}
+  .s-done{background:#eaf6f0; color:var(--green);}
+  .s-open{background:#faeed9; color:var(--amber);}
+  .s-out{background:#eef1f5; color:var(--txt2);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Alpha MVP 数据源与技术架构方案</h1>
+  <div class="sub">v0.2 · 基于产品底层逻辑讨论沉淀的数据接入、证据处理与核心技术选型 —— 已补齐宏观数据源清单与双重角色架构。</div>
+  <div class="meta">整理日期：2026-08-06 ｜ 依据：与产品团队关于 MVP 数据来源、证据抽屉简化、核心技术清单、宏观数据源的四轮讨论 ｜ 承接《Alpha-P0技术方案调研》，本文档聚焦数据层，是对该文档证据抽屉部分的修正与细化</div>
+</header>
+
+<div class="card">
+  <h3 style="margin-top:0;">决策记录：本轮讨论已确定的方向</h3>
+  <table>
+    <thead><tr><th>决策项</th><th>结论</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr><td>行情与财务数字</td><td>Tushare 作为主数据源，含定期报告结构化财务数据</td><td><span class="status s-done">已确定</span></td></tr>
+      <tr><td>公告数据</td><td>纳入 MVP，含上市公告、季报、年报；走巨潮资讯网/AKShare 而非二次解析 PDF 财务数字</td><td><span class="status s-done">已确定</span></td></tr>
+      <tr><td>研报数据</td><td>获取成本高（版权/数据商付费），MVP 阶段不纳入</td><td><span class="status s-done">已确定</span></td></tr>
+      <tr><td>舆情情绪分析算法</td><td>LLM few-shot 直接分类（需搭配去重预筛控制成本）</td><td><span class="status s-done">已确定</span></td></tr>
+      <tr><td>知识图谱构建路径</td><td>自建实体关系抽取；因研报/公告叙述性语料暂缺，MVP 先做统计关系，语义抽取框架先搭后填</td><td><span class="status s-done">已确定</span></td></tr>
+      <tr><td>证据抽屉技术方案</td><td>不需要 RAGFlow/Claude Citations 级别重型方案；结构化数据走计算血缘，文本数据自建字符定位</td><td><span class="status s-done">已确定</span></td></tr>
+      <tr><td>宏观数据源清单与接入方式</td><td>中国走 AKShare 封装接口；海外以 AKShare 为主力覆盖，FRED API 仅对美国核心指标做证据来源补充；宏观日历先只做后台调度依据，MVP 不上前端；宏观因子—行业映射表由人工维护种子版本起步</td><td><span class="status s-done">已确定</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>一、MVP 数据源架构</h2>
+
+<h3>1.1 行情与财务数据 —— Tushare</h3>
+<div class="proj">
+  <div class="name">Tushare Pro</div>
+  <div class="desc">
+    <ul>
+      <li><b>行情数据</b>：日线/分钟线、指数、资金流向等常规接口。</li>
+      <li><b>财务数据（关键复用点）</b>：<span class="kbd">income</span>（利润表）、<span class="kbd">balancesheet</span>（资产负债表）、<span class="kbd">cashflow</span>（现金流量表）、<span class="kbd">fina_indicator</span>（财务指标，含资产负债率、经营现金流/负债等衍生比率）——这些数据本身来自上市公司定期报告的结构化字段，<b>意味着"公告"数据源里季报/年报的数字部分不需要重新解析 PDF，直接从这里取</b>。</li>
+      <li><b>积分门槛</b>：单股历史数据需 ≥2000 积分；批量取某季度全市场数据需用 VIP 接口（如 <span class="kbd">balancesheet_vip</span>），需 ≥5000 积分。MVP 规模评估要把这个门槛核实进去。</li>
+      <li><b>持续监控约束</b>：Alpha 的"关注条件"路由需要稳定轮询而非一次性拉数，需提前用真实的"用户数 × 关注对象数 × 轮询频率"估算调用量是否在额度内。</li>
+    </ul>
+  </div>
+</div>
+
+<h3>1.2 舆情数据 —— 雪球爬虫 + LLM 情绪分类</h3>
+<div class="card">
+  <div class="uirow"><span class="uitag dec">决策</span><div>采集来源为雪球等平台爬虫；情绪/叙事/热点分析算法选择 LLM few-shot 直接分类。</div></div>
+  <h4>架构约束</h4>
+  <ul>
+    <li><b>可插拔数据源</b>：爬虫天然与平台处于"猫鼠游戏"状态（ToS 限制、反爬升级、账号/IP 封锁）。上层的情绪/叙事分析逻辑不应耦合"雪球"这一具体来源，需做成可插拔的采集器接口，后续可加东方财富股吧、微博财经话题等作为冗余源。</li>
+    <li><b>成本控制：去重/热度预筛选</b>：LLM 分类成本随内容量线性增长，采集管道需要一层基于 embedding 相似度的去重聚类，把近似重复、低热度内容先过滤掉，只把有代表性/高互动的内容送入 LLM 分类——分类方法仍是 LLM-first，但送入量被控制住。</li>
+    <li><b>输出结构直接映射 PRD 证据语义</b>：分类输出（情绪方向、关联标的、话题标签、置信度）应直接落到 PRD 已定义的"材料角色 / 对前提的影响"两层语义（支持/削弱/冲突/无法判断），<b>不单独发明情绪分数</b>，避免退化为 PRD 明确禁止的"统一 AI 评分"。</li>
+    <li><b>生成一致性追溯</b>：同一条内容多次分类结果可能因模型/prompt 版本漂移而不同，需要绑定模型版本+prompt 版本做快照（与《Alpha-P0技术方案调研》第四节的 Langfuse 观测方案共用同一套基础设施）。</li>
+  </ul>
+</div>
+
+<h3>1.3 公告数据 —— 巨潮资讯网 / AKShare（结构化与叙述性分层处理）</h3>
+<div class="card">
+  <div class="uirow"><span class="uitag dec">决策</span><div>纳入 MVP，覆盖上市公告、季报、年报；研报因获取成本高暂不纳入。</div></div>
+  <h4>两层拆分：数字复用 Tushare，事件与叙述文本走公告专用渠道</h4>
+  <table>
+    <thead><tr><th>层级</th><th>内容</th><th>数据来源</th><th>处理方式</th></tr></thead>
+    <tbody>
+      <tr><td>结构化财务数字</td><td>利润表/资产负债表/现金流量表/财务指标</td><td>Tushare（已覆盖，见 1.1）</td><td>无需解析 PDF</td></tr>
+      <tr><td>公告事件元数据</td><td>标题、类型、发布时间、股票代码</td><td>巨潮资讯网公开接口 / AKShare</td><td>轻量元数据抓取，作为事件时间线与触发信号</td></tr>
+      <tr><td>叙述性文本</td><td>管理层讨论、风险提示、重大事项、临时公告全文（减持/重组/股东大会等）</td><td>巨潮资讯网 PDF 下载 + 文本提取</td><td>PyMuPDF/pdfminer 文本层提取，无需 OCR</td></tr>
+    </tbody>
+  </table>
+  <h4>数据源细节</h4>
+  <ul>
+    <li><b>巨潮资讯网（cninfo.com.cn）</b>是证监会指定的 A 股法定信息披露平台，深交所旗下运营，覆盖沪深主板/科创板/创业板/北交所/新三板。其 <span class="kbd">hisAnnouncement/query</span> 接口（POST）虽非正式文档化的官方 API，但是被广泛复用的事实公开接口，支持按板块/公告类型/日期区间/股票代码查询。<b>合规属性与雪球完全不同</b>：巨潮资讯网本身是为投资者公开信息服务而存在的法定渠道，抓取的合规风险显著低于商业 UGC 平台。</li>
+    <li><b>AKShare</b>（开源 Python 库）封装了 <span class="kbd">ak.stock_notice_report()</span>，可直接按股票代码取公告列表，工程量最小，适合作为起步方案。</li>
+    <li><b><span class="kbd">rollysys/use_cninfo</span></b>（开源工具）：专门封装 cninfo 接口的 CLI，可按需拉取任意已公开公告（年报/季报/中报/三季报/临时公告/减持/重组/股东大会等），自动下载 PDF 并用 PyMuPDF 提取全文转 Markdown，带本地缓存（二次访问秒级），并集成 <span class="kbd">rollysys/announcement_filter</span> 的 <b>11 大类/82 小类公告分类 ontology</b>，可按 <span class="kbd">--type shareholder --sub-type reduce_plan</span> 这类精确类目过滤。其 <span class="kbd">fetch-report</span> 命令会自动跳过审计意见/内控声明等模板化内容，只取报告本体——可作为公告采集引擎的现成起点，而非从零自建爬虫。</li>
+  </ul>
+  <h4>关于"扫描件"的确认</h4>
+  <p style="font-size:13.5px;color:var(--txt2);">现代 A 股定期报告和大部分公告均为原生电子 PDF/Word/HTML（电子化生成后上传，非纸质扫描），可直接用文本层提取，不需要 OCR，与"不考虑扫描件"的产品假设一致。但财务报表的表格版式（多栏对齐、合并单元格）若用粗暴的全文转文本会打乱数字与标签的对应关系——这个问题已被"数字部分直接走 Tushare"绕开，PDF 解析只需处理连续段落的叙述性文本（管理层讨论、风险提示等），不涉及复杂表格，无需引入 RAGFlow 级别的版式解析引擎。</p>
+  <div class="src">来源：巨潮资讯网官网说明、<a href="https://github.com/rollysys/use_cninfo">rollysys/use_cninfo</a>、AKShare 文档、多篇公开的 cninfo 接口调用示例（2026-08-06 核实）</div>
+</div>
+
+<h3>1.4 宏观数据 —— 中国 + 海外，双重角色</h3>
+<div class="card">
+  <div class="uirow"><span class="uitag dec">决策</span><div>覆盖中国与海外（美/欧/英/日等），同一份数据要同时承担"独立宏观前提（可被监控、可触发复审）"与"背景语境（弱提示、不触发复审）"两种角色，不建两套管道。</div></div>
+
+  <h4>数据源清单</h4>
+  <table>
+    <thead><tr><th>范围</th><th>指标</th><th>频率</th><th>获取方式</th></tr></thead>
+    <tbody>
+      <tr><td>中国·硬指标</td><td>GDP、CPI/PPI、官方+财新 PMI、社融、M2、进出口</td><td>月/季</td><td>AKShare <span class="kbd">macro_china_*</span> 系列（封装国家统计局/央行/海关总署数据）</td></tr>
+      <tr><td>中国·政策叙事</td><td>央行货政报告、发改委/证监会发布会、中央经济工作会议、两会</td><td>事件驱动</td><td>非时间序列，走公告同款文本 pipeline（摘要+实体识别+立场判断）</td></tr>
+      <tr><td>美国·硬指标</td><td>FOMC 利率决议、CPI/核心 CPI、非农、PCE、零售销售、GDP</td><td>月/季 + 8 次/年（FOMC）</td><td>AKShare <span class="kbd">macro_usa_*</span>（源头东方财富/金十）为主；核心指标补充 FRED API（圣路易斯联储，官方出处，用于证据来源展示优先级）</td></tr>
+      <tr><td>欧/英/日/德/瑞/澳/加</td><td>利率决议、CPI、GDP 等对应指标</td><td>月/季</td><td>AKShare <span class="kbd">macro_europe_*</span>、<span class="kbd">macro_uk_*</span>、<span class="kbd">macro_japan_*</span> 等模块，覆盖面比预期全</td></tr>
+      <tr><td>全球宏观日历</td><td>今值/预期/前值 + 重要性分级，覆盖中/美/欧/英/日/德/加</td><td>事件驱动，可提前排期</td><td>AKShare <span class="kbd">macro_info_ws</span>（华尔街见闻日历）、<span class="kbd">news_economic_baidu</span>（百度股市通日历）</td></tr>
+    </tbody>
+  </table>
+
+  <h4>双重角色的架构落地：数据层与语义层分离</h4>
+  <ul>
+    <li><b>数据层 <span class="kbd">MacroSeries</span></b>：统一存储所有宏观时间序列 + 发布日历（历史值、下次预期发布时间、重要性分级），不带任何"是否为前提"的产品语义，无论后续被用作 premise 还是 context，都是同一份记录。</li>
+    <li><b>语义层·独立宏观前提</b>：用户显式把某个/某组指标绑定进一个 <span class="kbd">PremiseVersion</span>（如"美联储降息路径"绑定 FOMC 利率+点阵图），新数据发布即可独立触发该判断的 <span class="kbd">ReviewTrigger</span>，走跟个股前提完全一致的复审机制。</li>
+    <li><b>语义层·背景语境</b>：不挂在任何具体判断下，而是挂在个股/首页的"背景条"上做弱提示（如个股页显示"当前处于加息周期，联邦基金利率 5.25%-5.50% 已维持 X 月"），只展示不触发复审。</li>
+    <li><b>提升/降级机制</b>：用户可将一条背景语境一键提升为独立前提，反向也可降级为背景语境——本质是同一条 <span class="kbd">MacroSeries</span> 记录切换绑定关系，不涉及重新接数据，与证据抽屉"数据源与产品语义分离"的思路一致。</li>
+  </ul>
+
+  <h4>日历驱动调度，替代持续轮询</h4>
+  <p>宏观数据发布频率低且时间可预期（CPI 每月固定窗口、FOMC 一年 8 次），不需要像舆情一样持续爬取：用宏观日历接口提前建"未来 N 个月预期发布表"，调度只在预期发布窗口附近检查数据是否更新；日历自带的重要性分级直接决定检查频率——FOMC/CPI/非农这类发布后短时间内检查，低重要性次日批量即可。</p>
+  <p style="font-size:13.5px;color:var(--txt2);">该日历本身还有产品化潜力：即使数据未发布，也能提前预告"3 天后 FOMC 决议、5 天后中国 PMI"。本轮决策为 MVP 阶段只把日历用作后台调度依据，暂不做首页前端展示，留作下一阶段的产品化选项。</p>
+
+  <h4>跨市场归因：宏观因子 → 行业/个股映射</h4>
+  <p>不做全自动语义推断（属于二期 NLP/KG 工作）。MVP 由产品/研究人员人工维护一份种子版本的"宏观因子→行业/主题"映射表（如"美元兑人民币"→出口型行业，"十年期美债收益率"→成长股估值），作为知识图谱里宏观因子节点与个股/行业节点之间的预定义关系，逐步扩充；中期可加一层历史相关系数分析，把统计上发现的关联作为"建议"展示，而非确定性关系直接呈现，避免过度归因。</p>
+
+  <h4>证据设计</h4>
+  <p style="margin:0;">结构化数值（GDP/CPI 等）：标注"来源机构+发布日期+原始链接"，不需要字符级引用。定性文本（政策声明、央行讲话）：复用公告的字符位置证据方案（见第三节）。</p>
+  <div class="src">来源：AKShare 宏观数据文档（<a href="https://akshare.akfamily.xyz/data/macro/macro.html">akshare.akfamily.xyz</a>）、FRED API 官方文档（<a href="https://fred.stlouisfed.org/docs/api/fred/">fred.stlouisfed.org</a>）（2026-08-06 核实）</div>
+</div>
+
+<h3>1.5 研报数据 —— 明确排除（MVP 阶段）</h3>
+<div class="card">
+  <p style="margin-top:0;"><b>排除原因：</b>研报多为券商内部资料，公开抓取存在版权风险；合规路径需接入第三方数据商（Wind、同花顺 iFinD、东方财富 Choice 等），成本较高。</p>
+  <p><b>影响：</b>MVP 阶段"证据是否足够"环节缺少机构分析师视角，反方证据来源主要依赖舆情（偏散户情绪）与行情/财务数字，专业度覆盖有限——这是一个已知的产品覆盖边界，不是遗漏，需要在验收标准里明确写清楚 MVP 阶段的证据覆盖范围，避免过度承诺。</p>
+  <p><b>重新评估条件：</b>当产品验证了"判断—证据—复核"黄金路径、且有预算支持数据商采购时，应重新评估接入研报数据源。</p>
+</div>
+
+<h2>二、数据处理与洞察生成</h2>
+<div class="card">
+  <ul>
+    <li><b>产出物与 PRD 对象的对齐</b>：聚焦持仓/关注/研究产出"判断、报告和洞察"的思路与 PRD 的 <span class="kbd">JudgmentVersion</span> / <span class="kbd">ResearchArtifact</span> 一致，但"报告"作为一种成文的分享/复盘产出，目前不是 PRD 里的独立对象——需要明确它是 <span class="kbd">ResearchArtifact</span> 的一种渲染形态，还是应该新增对象定义（<span class="pill amber">待定</span>，建议在下一轮 PRD 迭代中补充）。</li>
+    <li><b>批处理 vs 按需计算</b>：快速核查大概率需要按需实时检索计算；首页 Hero 的候选生成大概率需要批处理（定时/事件触发重算候选池）。这两种模式不互斥，但要在架构上明确划分职责，避免"什么都实时"（成本失控）或"什么都提前算好"（时效性差）。</li>
+  </ul>
+</div>
+
+<h2>三、证据与来源抽屉 —— 简化后的方案</h2>
+<div class="card">
+  <p style="margin-top:0;">"不考虑扫描文件"这一约束，加上本轮确认的数据源全部是结构化接口或原生文本（无扫描件），使证据抽屉不需要《Alpha-P0技术方案调研》里评估的 RAGFlow / Claude Citations 重型方案兜底扫描件场景。证据按性质分两种，处理方式完全不同：</p>
+  <table>
+    <thead><tr><th>证据类型</th><th>典型来源</th><th>处理方式</th><th>对应 PRD 对象</th></tr></thead>
+    <tbody>
+      <tr><td>结构化数据点</td><td>Tushare 行情/财务字段、宏观指标</td><td>记录取数接口、参数、口径、更新时间——不需要"引用高亮"</td><td><span class="kbd">CalculationSnapshot</span></td></tr>
+      <tr><td>文本类证据</td><td>雪球评论、公告叙述文本、宏观报告全文</td><td>纯文本/HTML，字符位置匹配即可定位引用，可自建字符偏移记录，未必需要商业 Citations API</td><td><span class="kbd">EvidenceAssessment</span> 来源快照字段</td></tr>
+    </tbody>
+  </table>
+  <p>自建字符偏移方案牺牲了 Claude Citations API"模型绝对不会编造引用位置"的强保证，换取零 API 成本——这个取舍是否可接受，取决于团队对"引用可信度"的容忍边界，可作为后续技术评审的一个具体决策点。</p>
+</div>
+
+<h2>四、核心技术清单（更新版）</h2>
+
+<h3>4.1 特色数据采集引擎</h3>
+<div class="uirow"><span class="uitag arch">架构原则</span><div>可插拔数据源适配器架构：舆情（雪球）、公告（巨潮资讯网/AKShare）、行情财务（Tushare）三类采集器统一接口，任一数据源失效/被封锁不影响其他数据源与上层分析逻辑。公告采集直接复用 <span class="kbd">use_cninfo</span> 的分类体系与缓存设计，不必重新发明。</div></div>
+
+<h3>4.2 舆情/叙事分析算法</h3>
+<div class="uirow"><span class="uitag arch">架构原则</span><div>LLM-first 分类 + embedding 去重预筛（控制送入 LLM 的量）+ 输出结构直接映射 PRD 证据语义两层（材料角色/对前提影响），不生成独立情绪分数。</div></div>
+
+<h3>4.3 知识图谱（个股/主题精准匹配）</h3>
+<div class="card">
+  <p style="margin-top:0;"><b>依赖冲突提示：</b>选定的"自建实体关系抽取"路径原计划语料来源包含研报和公告，但研报已排除、公告的叙述性文本占比也有限，纯语义关系抽取（如"A 是 B 的核心供应商"这类陈述）目前语料密度不足以支撑重投入。</p>
+  <p><b>分级路径：</b></p>
+  <ul>
+    <li><b>MVP 先做统计关系</b>：用行情数据算共同驱动（同涨同跌相关性、同主题标签聚类），纯数值方法，不需要 NLP 实体抽取，直接对应 PRD 的"持仓—驱动因子暴露图"组件；</li>
+    <li><b>宏观因子节点</b>：人工维护的"宏观因子→行业/主题"种子映射表（见 1.4）纳入同一张图，作为预定义关系补充统计关系，不等语义抽取能力成熟再接入；</li>
+    <li><b>舆情文本关系作为补充信号</b>，置信度标注低于统计关系，不与确定性计算的权重混用；</li>
+    <li><b>抽取器框架设计为可扩展</b>：现在只喂统计关系，待研报/公告叙述语料积累充分后，再插入语义关系抽取模块——工程投入现在花在框架上，避免在语料不足时对 NLP 抽取模型做重投入。</li>
+  </ul>
+</div>
+
+<h3>4.4 呈现能力（复杂分析简单呈现）</h3>
+<div class="uirow"><span class="uitag arch">架构原则</span><div>与前序报告《标杆产品设计分析》《Alpha 可借鉴的产品实现方案》讨论的组件系统、引用 UI 一脉相承，本文档不重复展开，仅提示：证据抽屉简化后，前端"点击定位原文"的实现目标不变（两次点击到原文），只是后端定位机制从"商业 API 保证"变为"自建字符偏移"，UI 交互契约保持一致。</div></div>
+
+<h2>五、遗留缺口与风险</h2>
+<div class="grid g3">
+  <div class="card">
+    <h3 style="margin-top:0;">数据整合/冲突消解层</h3>
+    <div class="uirow"><span class="uitag risk">风险</span><div>行情、舆情、宏观、公告四类数据的"新鲜度"和"可信度"不同，同时指向同一前提但结论矛盾时（如舆情转正但宏观转弱），需要统一整合层判定权重与冲突展示方式，不能让各数据管道直接怼进前提状态。</div></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">多源节奏编排</h3>
+    <div class="uirow"><span class="uitag risk">风险</span><div>行情近实时、舆情准实时、宏观月度/季度、公告事件驱动——四种节奏如何统一驱动"关注条件命中"和"首页候选生成"，需要提前设计触发编排层，而不是每接入一个新数据源就临时加一套触发逻辑。宏观一侧已有日历驱动调度的设计（见 1.4），但与其他三类节奏的统一编排层仍未落地。</div></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">合规与数据许可</h3>
+    <div class="uirow"><span class="uitag risk">风险</span><div>雪球爬虫 ToS 风险（高）、Tushare 免费数据商用范围（需核实）、巨潮资讯网抓取合规性（相对低，法定披露平台）——建议在 MVP 阶段就过一遍法务视角，逐一确认，而不是等规模化后才发现某条数据链路不能商用。</div></div>
+  </div>
+</div>
+
+<h2>六、待讨论/待决策事项</h2>
+<table>
+  <thead><tr><th>事项</th><th>说明</th><th>状态</th></tr></thead>
+  <tbody>
+    <tr><td>"报告"对象定义</td><td>明确是 ResearchArtifact 的渲染形态还是新增独立对象</td><td><span class="status s-open">待定</span></td></tr>
+    <tr><td>自建字符偏移 vs 商业 Citations API</td><td>团队对"引用可信度"保证等级的取舍</td><td><span class="status s-open">待定</span></td></tr>
+    <tr><td>Tushare 数据商用授权范围</td><td>免费/付费额度下的商用许可条款需核实</td><td><span class="status s-open">待核实</span></td></tr>
+    <tr><td>宏观日历前端化</td><td>首页"近期关键宏观事件"模块，MVP 阶段暂缓，留作下一阶段产品化选项</td><td><span class="status s-out">MVP 后</span></td></tr>
+    <tr><td>多源节奏统一编排层</td><td>行情/舆情/宏观/公告四种节奏如何统一驱动关注命中与首页候选生成</td><td><span class="status s-open">待设计</span></td></tr>
+    <tr><td>研报数据源重新评估的时间点</td><td>建议在黄金路径验证后、且有预算支持时重新评估</td><td><span class="status s-out">MVP 后</span></td></tr>
+  </tbody>
+</table>
+
+<h2>结论</h2>
+<div class="verdict">
+  <h3 style="margin-top:0;">一句话总结</h3>
+  <p><b>本轮讨论最大的架构收益是"简化"：不考虑扫描件的约束、Tushare 已覆盖定期报告财务数字、巨潮资讯网的公告合规性明显优于雪球——三者叠加下来，证据抽屉不需要重型 RAG 平台，公告采集有现成开源工具可复用，知识图谱可以先从零成本的统计关系起步。</b>宏观数据源的调研带来了一个意外收益：AKShare 的全球宏观日历接口（今值/预期/前值+重要性分级）天然适合做事件驱动调度，省掉了自建经济日历的工程量，也让"独立前提 vs 背景语境"的双重角色可以共用同一套数据层，靠绑定关系区分，而不是建两套管道。省下来的工程资源应该优先投入舆情分析的成本控制（去重预筛）和数据整合/冲突消解层的设计，这两块目前还没有现成方案可以直接复用。</p>
+</div>
+
+<div class="foot">
+  本文档聚焦数据源与证据处理架构，是《Alpha-P0技术方案调研》第一节（证据与来源抽屉）的修正细化版本；路由、首页候选管道、审计轨迹三项的技术方案仍以该文档为准。v0.2 已补齐宏观数据源清单与双重角色架构，遗留缺口见第五、六节。
+</div>
+
+</div>
+</body>
+</html>
