@@ -12,15 +12,23 @@ jobs:
       MARKET_DATA_PROVIDER: fixture
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run db:generate -w alphax
-      - run: npm run lint
+      - run: npm run agentic:doctor
+      - run: npm run agentic:ci -- --base "$AGENTIC_BASE_SHA"
+        env:
+          AGENTIC_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      - run: node scripts/agentic/lint-baseline.mjs
+      - run: npm run typecheck:baseline
       - run: npm run arch:lint
-      - run: npm run test
+      - run: npm run test:unit
+      - run: npm run check:copy
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run test:e2e

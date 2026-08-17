@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "featureId": "001-agentic-coding-scaffold",
+  "status": "active",
+  "risk": {
+    "planned": "C2"
+  },
+  "scope": {
+    "include": [
+      ".agentic",
+      ".agents",
+      ".specify",
+      ".github/workflows/ci.yml",
+      ".gitignore",
+      ".nvmrc",
+      "AGENTS.md",
+      "docs/development",
+      "docs/prd/v0.5-agentic-coding-项目脚手架.md",
+      "package.json",
+      "package-lock.json",
+      "packages/alphax/package.json",
+      "packages/alphabase/package.json",
+      "scripts/agentic",
+      "specs/001-agentic-coding-scaffold"
+    ]
+  },
+  "context": {
+    "documents": [
+      "docs/prd/v0.5-agentic-coding-项目脚手架.md",
+      "docs/prd/v0.5-agent-os-概要-v3.md",
+      "docs/architecture/agent-os-target.md"
+    ]
+  },
+  "requiredGates": ["doctor", "risk", "typecheck", "architecture", "unit", "copy", "lint-baseline", "skill-validation"],
+  "approvals": {
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-17",
+      "basis": "User explicitly requested construction of the approved scaffold."
+    },
+    "merge": {
+      "approved": false
+    },
+    "production": {
+      "approved": false
+    }
+  },
+  "limitations": [
+    "The existing repository has ten lint errors and five warnings captured by an exact non-growing baseline.",
+    "AlphaBase has four existing TypeScript errors captured by an exact non-growing baseline.",
+    "Full verification currently blocks on 23 of 47 existing AlphaX E2E tests: 13 localStorage setup failures, 7 visual-baseline drifts, and 3 stale or missing interaction expectations. The gate remains red; these failures were not waived or added to a passing baseline.",
+    "Release verification is implemented but no production release is authorized by this Feature."
+  ],
+  "rollback": "Revert the scaffold Feature commit; no application schema or production data migration is involved."
+}

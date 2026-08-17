@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "quick": ["doctor", "typecheck", "architecture", "unit", "copy"],
+  "changed": ["feature-artifacts", "risk", "quick", "build-if-runtime"],
+  "full": ["feature-artifacts-if-present", "lint-baseline", "typecheck", "architecture", "unit", "copy", "build", "e2e"],
+  "release": ["clean-commit", "full", "migration-dry-run-if-present", "rollback", "approvals"]
+}

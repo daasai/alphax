@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-08-17",
+  "policy": "Existing fingerprints may decrease but must not increase. New fingerprints fail.",
+  "fingerprints": [
+    { "file": "packages/alphax/app/api/search/trending/route.ts", "rule": "prefer-const", "max": 1 },
+    { "file": "packages/alphax/app/auth/login/LoginContent.tsx", "rule": "react-hooks/immutability", "max": 1 },
+    { "file": "packages/alphax/components/dashboard/HoldingsTicker.tsx", "rule": "react-hooks/set-state-in-effect", "max": 1 },
+    { "file": "packages/alphax/components/dashboard/NewsCard.tsx", "rule": "react-hooks/set-state-in-effect", "max": 1 },
+    { "file": "packages/alphax/components/dashboard/PortfolioVsMarketCard.tsx", "rule": "@typescript-eslint/no-unused-vars", "max": 1 },
+    { "file": "packages/alphax/components/dashboard/PortfolioVsMarketCard.tsx", "rule": "react-hooks/set-state-in-effect", "max": 1 },
+    { "file": "packages/alphax/components/investments/AddHoldingDialog.tsx", "rule": "react-hooks/set-state-in-effect", "max": 1 },
+    { "file": "packages/alphax/components/investments/WatchlistTable.tsx", "rule": "react-hooks/exhaustive-deps", "max": 1 },
+    { "file": "packages/alphax/components/research/LatestResearch.tsx", "rule": "react-hooks/set-state-in-effect", "max": 1 },
+    { "file": "packages/alphax/lib/hooks/useLiveQuotes.ts", "rule": "react-hooks/set-state-in-effect", "max": 1 },
+    { "file": "packages/alphax/lib/hooks/useMarketStatus.ts", "rule": "react-hooks/set-state-in-effect", "max": 1 },
+    { "file": "packages/alphax/lib/hooks/useSecuritySearch.ts", "rule": "react-hooks/set-state-in-effect", "max": 1 },
+    { "file": "packages/alphax/proxy.ts", "rule": "@typescript-eslint/no-unused-vars", "max": 1 },
+    { "file": "packages/alphax/scripts/magnifi-walk.mjs", "rule": "@typescript-eslint/no-unused-expressions", "max": 1 },
+    { "file": "packages/alphax/scripts/magnifi-walk5.mjs", "rule": "@typescript-eslint/no-unused-vars", "max": 1 }
+  ]
+}

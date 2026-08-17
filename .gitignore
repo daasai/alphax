@@ -13,9 +13,13 @@
 /playwright-report/
 /test-results/
 /blob-report/
+/packages/*/playwright-report/
+/packages/*/test-results/
+/packages/*/blob-report/
 
 # next.js
 /.next/
+/packages/*/.next/
 /out/
 
 # production
@@ -49,3 +53,9 @@ alphax.db-wal
 
 # Local auth token
 scripts/.magnifi-auth.json
+
+# Agentic delivery runtime artifacts
+/artifacts/agentic/
+/.agentic/workspaces/
+/.agentic/tmp/
+.env.agentic

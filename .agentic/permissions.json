@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "C0": { "implementationApproval": false, "mergeApproval": false, "production": false },
+  "C1": { "implementationApproval": false, "mergeApproval": true, "production": false },
+  "C2": { "implementationApproval": true, "mergeApproval": true, "production": false },
+  "C3": { "implementationApproval": true, "mergeApproval": true, "productionApproval": true },
+  "C4": { "prohibited": true }
+}

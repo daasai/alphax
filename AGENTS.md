@@ -51,3 +51,19 @@ MARKET_DATA_PROVIDER=fixture npm run test
 
 - 变更前检索 `docs/adr/`；显著决策写 ADR
 - 触碰模块边界 / schema / 依赖的任务：先计划后人批准
+
+## Agentic Delivery（强制）
+
+- 项目 Constitution：`.specify/memory/constitution.md`
+- 任何实现、修改、Bug 修复、重构、Schema、依赖或 CI 请求，默认自动使用
+  `$alpha-deliver-feature`；用户不需要手工逐项触发 Spec Kit Skills。
+- 只读解释、只读评审不启动交付 Workflow；C0 纯文档或确认无行为变化可走轻量通道。
+- Feature 以 `specs/NNN-kebab-name/` 为交付单位，必须包含 `spec.md`、`plan.md`、
+  `tasks.md` 和 `delivery.json`。
+- Spec Kit 管理规格到实现；`.agentic/` 和 `scripts/agentic/` 管理环境、风险、门禁和证据。
+- 运行前先执行 `npm run agentic:doctor`。Node 必须满足 `>=20.12.0`，推荐 Node 22。
+- C0-C4 风险取计划与实际 Diff 的较高等级；Agent 可提高、不可自行降低风险。
+- C2 实施与合并均需确认；C3 每个生产影响动作需明确确认；C4 禁止自治。
+- 完成声明前必须运行 `verify:changed` 并生成 Evidence Bundle；Skills 的自然语言结论不构成证据。
+- CI 独立复验，不允许 Skill、Prompt 或人工口头说明绕过失败门禁。
+- 发布、迁移、生产写入或切换请求自动使用 `$alpha-release-readiness`，评估不等于授权执行。

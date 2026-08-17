@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-08-17",
+  "policy": "Existing fingerprints may decrease but must not increase. New TypeScript errors fail.",
+  "fingerprints": [
+    { "workspace": "@alpha/alphabase", "file": "src/mcp/server.ts", "code": "TS2339", "max": 1 },
+    { "workspace": "@alpha/alphabase", "file": "src/mcp/server.ts", "code": "TS2554", "max": 1 },
+    { "workspace": "@alpha/alphabase", "file": "src/mcp/server.ts", "code": "TS2352", "max": 2 }
+  ]
+}

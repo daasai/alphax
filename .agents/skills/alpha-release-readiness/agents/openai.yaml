@@ -1,0 +1,6 @@
+interface:
+  display_name: "Alpha Release Readiness"
+  short_description: "Verify Alpha release readiness and required approvals"
+  default_prompt: "Use $alpha-release-readiness to assess whether this Alpha release is ready."
+policy:
+  allow_implicit_invocation: true

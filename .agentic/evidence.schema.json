@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alpha.local/schemas/evidence.schema.json",
+  "type": "object",
+  "required": ["schemaVersion", "featureId", "generatedAt", "git", "risk", "reports", "limitations", "rollback"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "featureId": { "type": "string", "pattern": "^[0-9]{3}-[a-z0-9-]+$" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "git": { "type": "object" },
+    "risk": { "enum": ["C0", "C1", "C2", "C3", "C4"] },
+    "reports": { "type": "array" },
+    "limitations": { "type": "array" },
+    "rollback": { "type": "string", "minLength": 1 },
+    "approvals": { "type": "object" }
+  },
+  "additionalProperties": true
+}

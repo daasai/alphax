@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "featureId": "002-e2e-quality-recovery",
+  "status": "active",
+  "risk": {
+    "planned": "C2"
+  },
+  "scope": {
+    "include": [
+      ".specify/feature.json",
+      "packages/alphax/e2e",
+      "packages/alphax/playwright.config.ts",
+      "specs/002-e2e-quality-recovery"
+    ]
+  },
+  "context": {
+    "documents": [
+      "docs/prd/v0.5-agent-os-概要-v3.md",
+      "docs/prd/v0.5-agentic-coding-项目脚手架.md",
+      ".specify/memory/constitution.md"
+    ]
+  },
+  "requiredGates": [
+    "doctor",
+    "risk",
+    "targeted-e2e-twice",
+    "visual-review",
+    "verify-changed",
+    "verify-full-twice",
+    "evidence"
+  ],
+  "approvals": {
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-17",
+      "basis": "User approved the Feature 002 C2 plan, Constitution 1.0.1 correction, local checkpoint commit, and isolated workspace creation."
+    },
+    "visualBaseline": {
+      "approved": false
+    },
+    "merge": {
+      "approved": false
+    },
+    "production": {
+      "approved": false
+    }
+  },
+  "limitations": [
+    "Product-source changes are outside the initial scope and require a documented scope amendment plus renewed C2 approval.",
+    "Visual snapshots cannot be updated until each page-level decision is approved."
+  ],
+  "rollback": "Revert only Feature 002 test-infrastructure, expectation, and individually approved snapshot changes; no schema or production data changes are permitted."
+}

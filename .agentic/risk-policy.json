@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "levels": ["C0", "C1", "C2", "C3", "C4"],
+  "rules": [
+    { "risk": "C4", "pattern": "(^|/)(production-data-delete|trade-execution)(/|$)" },
+    { "risk": "C3", "pattern": "(^|/)(migrations|deploy|release)(/|$)|(^|/)docker-compose\\.prod|(^|/)Dockerfile\\.prod" },
+    { "risk": "C2", "pattern": "(^|/)(AGENTS\\.md|package-lock\\.json|package\\.json)$|^\\.github/|^\\.specify/|^\\.agentic/|^\\.agents/|^scripts/agentic/|prisma/schema\\.prisma$|(^|/)(auth|proxy)\\.(ts|tsx|js)$|packages/alphabase/src/domain/(types|contracts)\\.ts$" },
+    { "risk": "C1", "pattern": "^(packages|app|components|lib|src|tests|e2e)/|^packages/" },
+    { "risk": "C0", "pattern": "\\.(md|txt|png|jpg|jpeg|svg)$|^docs/" }
+  ]
+}

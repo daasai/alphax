@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "project": "alpha",
+  "node": {
+    "minimum": "20.12.0",
+    "recommended": "22"
+  },
+  "paths": {
+    "specs": "specs",
+    "artifacts": "artifacts/agentic",
+    "constitution": ".specify/memory/constitution.md",
+    "workspaces": ".agentic/workspaces"
+  },
+  "defaultEnvironment": {
+    "MARKET_DATA_PROVIDER": "fixture"
+  }
+}

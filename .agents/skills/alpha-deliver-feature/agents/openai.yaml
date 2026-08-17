@@ -1,0 +1,6 @@
+interface:
+  display_name: "Alpha Deliver Feature"
+  short_description: "Run Alpha feature delivery from intent through verified evidence"
+  default_prompt: "Use $alpha-deliver-feature to deliver this Alpha change through the project workflow."
+policy:
+  allow_implicit_invocation: true
