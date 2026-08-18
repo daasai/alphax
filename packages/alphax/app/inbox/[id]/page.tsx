@@ -1,0 +1,29 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { auth } from "@/lib/auth";
+import { readPersistedInbox, readPersistedWorkbench } from "@/lib/prismaV3";
+
+function parseJson(value: string) {
+  try { return JSON.parse(value) as Record<string, unknown>; } catch { return {}; }
+}
+
+export default async function InboxDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const session = await auth();
+  const item = session?.user?.id ? await readPersistedInbox(session.user.id, (await params).id) : null;
+  if (!item) notFound();
+  const entries = await Promise.all(item.impacts.map(async (impact) => [impact.workbenchId, await readPersistedWorkbench(session!.user!.id!, impact.workbenchId)] as const));
+  const workbenches = new Map(entries);
+  const firstImpact = parseJson(item.impacts[0]?.afterJson ?? "{}");
+  const dimensions = Array.isArray(firstImpact.affectedDimensions) ? firstImpact.affectedDimensions.map(String) : ["收益与风险", "净值序列", "行业暴露"];
+
+  return <main className="h-full overflow-y-auto bg-surface px-5 py-8 sm:px-8 lg:px-12"><div className="mx-auto max-w-5xl pb-12"><Link href="/inbox" className="text-sm text-primary">← 返回收件箱</Link>
+    <header className="mt-6 grid gap-6 lg:grid-cols-[1fr_240px] lg:items-start"><div><div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">重要 · 需要复核</span><span className="text-xs text-on-surface-variant">影响 {item.impacts.length} 个工作台</span></div><h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight text-on-surface">新的市场数据可能改变你对两只 ETF 收益风险差异的判断</h1><p className="mt-4 max-w-3xl text-base leading-7 text-on-surface-variant">{String(firstImpact.impactSummary ?? item.summary)}</p></div><div className="rounded-2xl border border-primary/20 bg-primary-fixed/40 p-4"><p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">需要回答的问题</p><p className="mt-3 text-sm font-medium leading-6 text-on-surface">{String(firstImpact.reviewQuestion ?? "原有研究判断是否仍然成立？")}</p></div></header>
+
+    <section aria-labelledby="impact-summary-title" className="mt-8 rounded-2xl border border-outline-variant/60 bg-surface-container-lowest p-6"><div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">投资判断影响</p><h2 id="impact-summary-title" className="mt-2 font-display text-2xl text-on-surface">哪些分析结论需要重新检查</h2></div><Link href="/agent" className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary">交给 Agent 复核</Link></div><div className="mt-5 grid gap-3 sm:grid-cols-3">{dimensions.map((dimension) => <div key={dimension} className="rounded-xl bg-surface-container-low p-4"><div className="text-sm font-semibold text-on-surface">{dimension}</div><p className="mt-2 text-xs leading-5 text-on-surface-variant">数据基准已更新，原结论需用新快照重新计算后确认。</p></div>)}</div></section>
+
+    <section aria-labelledby="workbench-impact-title" className="mt-8"><div className="flex items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">受影响的研究</p><h2 id="workbench-impact-title" className="mt-2 font-display text-2xl text-on-surface">{item.impacts.length} 个工作台需要复核</h2></div><span className="text-xs text-on-surface-variant">不会自动改变工作台结构或投资判断</span></div><div className="mt-4 grid gap-4 lg:grid-cols-2">{item.impacts.map((impact) => { const before = parseJson(impact.beforeJson); const after = parseJson(impact.afterJson); const workbench = workbenches.get(impact.workbenchId); return <article key={impact.id} className="flex flex-col rounded-2xl border border-outline-variant/60 bg-surface-container-lowest p-5"><div><div className="flex items-start justify-between gap-3"><div><h3 className="text-lg font-semibold text-on-surface">{workbench?.name ?? "投资研究工作台"}</h3><p className="mt-1 text-xs text-on-surface-variant">定义 v{workbench?.version ?? 1} · {workbench?.updatePolicy.frequency === "weekly" ? "每周更新" : "事件触发"}</p></div><span className="rounded-full bg-amber-100 px-2 py-1 text-xs text-amber-900">待复核</span></div><div className="mt-5 space-y-3 text-sm"><div className="rounded-xl bg-surface-container-low p-3"><span className="text-xs text-on-surface-variant">原判断基础</span><p className="mt-1 font-medium">{String(before.status ?? "基于上次成功的数据快照")}</p></div><div className="rounded-xl border border-primary/20 bg-primary-fixed/30 p-3"><span className="text-xs text-on-surface-variant">本次事件的影响</span><p className="mt-1 font-medium">数据更新至 {String(after.asOf ?? item.sourceEvent.asOf)}，相关比较指标需要重算</p></div></div></div><div className="mt-5 flex items-center justify-between border-t border-outline-variant/40 pt-4"><span className="text-xs text-on-surface-variant">不会自动改写原结论</span><Link href={`/workbenches/${impact.workbenchId}`} className="rounded-lg border border-outline-variant px-3 py-2 text-xs font-semibold text-primary">打开并复核</Link></div></article>; })}</div></section>
+
+    <details className="mt-8 rounded-2xl border border-outline-variant/60 bg-surface-container-lowest p-5"><summary className="cursor-pointer text-sm font-semibold text-on-surface">查看事件数据、计算版本与证据</summary><div className="mt-4 grid gap-4 text-sm sm:grid-cols-3"><div><div className="text-xs text-on-surface-variant">数据事件</div><div className="mt-1">ETF 市场快照 · {item.sourceEvent.asOf}</div></div><div><div className="text-xs text-on-surface-variant">事件版本</div><div className="mt-1">{item.sourceEvent.payloadHash.slice(0, 12)}</div></div><div><div className="text-xs text-on-surface-variant">证据来源</div><div className="mt-1">AlphaBase ETF 市场快照</div></div></div></details>
+    <aside className="mt-5 text-xs leading-5 text-on-surface-variant">Alpha 只提示事实变化对既有研究判断的潜在影响，不提供买卖建议或交易动作。所有结论须在新计算完成后由你确认。</aside>
+  </div></main>;
+}

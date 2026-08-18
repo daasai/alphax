@@ -13,3 +13,10 @@ export {
 } from "@alpha/alphabase/client";
 
 export { getStockSeries } from "@alpha/alphabase/services/stockSeries";
+export {
+  compareEtfSeries,
+  getFixtureBenchmark,
+  getFixtureEtfInput,
+  listFixtureEtfs,
+} from "@alpha/alphabase/client";
+export type { EtfComparisonRequest, EtfComparisonResult, EtfRef } from "@alpha/alphabase/client";

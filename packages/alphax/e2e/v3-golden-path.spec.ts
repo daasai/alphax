@@ -1,0 +1,52 @@
+import { test, expect } from "@playwright/test";
+import { loginAsTestUser } from "./helpers/auth";
+
+test("V3 黄金路径：Agent 增量答案到明确确认工作台", async ({ page }) => {
+  const userName = `V3 Agent ${Date.now()}`;
+  await loginAsTestUser(page, userName);
+  await page.goto("/agent");
+  await expect(page.getByRole("heading", { name: /我能帮你研究什么/ })).toBeVisible();
+  await page.getByRole("button", { name: /比较两个标的/ }).click();
+  const startedAt = Date.now();
+  await page.getByRole("button", { name: "发送问题" }).click();
+  await expect(page.getByRole("paragraph").filter({ hasText: "Alpha 正在增量生成答案…" })).toBeVisible({ timeout: 2_000 });
+  await expect(page.getByRole("status")).toHaveText("Alpha 正在增量生成答案…");
+  expect(Date.now() - startedAt).toBeLessThanOrEqual(2_000);
+  await expect(page.getByText("收益与风险")).toBeVisible({ timeout: 15_000 });
+  expect(Date.now() - startedAt).toBeLessThanOrEqual(10_000);
+  const composerBox = await page.getByRole("region", { name: "Alpha 通用输入" }).boundingBox();
+  const viewport = page.viewportSize();
+  expect(composerBox).not.toBeNull();
+  expect(viewport).not.toBeNull();
+  expect(Math.abs((viewport?.height ?? 0) - ((composerBox?.y ?? 0) + (composerBox?.height ?? 0)) - 32)).toBeLessThanOrEqual(2);
+  const selectors = page.getByRole("button", { name: "选择保存" });
+  await selectors.nth(0).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("button", { name: "已选择，取消保存" }).first()).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "选择保存" }).nth(0).click();
+  await page.getByRole("button", { name: "选择保存" }).nth(0).click();
+  await expect(page.getByText(/已选择 3 个/)).toBeVisible();
+  await page.getByRole("button", { name: "创建工作台提案" }).click();
+  const proposal = page.getByRole("dialog", { name: "确认长期工作台契约" });
+  await expect(proposal).toBeVisible();
+  await expect(proposal).toBeFocused();
+  await page.getByRole("button", { name: "明确确认并创建" }).click();
+  await expect(page).toHaveURL(/\/workbenches\/workbench-/);
+  await expect(page.getByText("live 引用").first()).toBeVisible();
+  const workbenchUrl = page.url();
+  await page.context().clearCookies();
+  await loginAsTestUser(page, userName);
+  await page.goto(workbenchUrl);
+  await expect(page.getByText("我的工作台 · v1")).toBeVisible();
+  await expect(page.getByText("live 引用")).toHaveCount(3);
+  await expect(page.getByText("更新策略：每周；通知阈值：material")).toBeVisible();
+});
+
+test("V3 通用入口不会把未接入问题错误路由为 ETF 比较", async ({ page }) => {
+  await loginAsTestUser(page, `V3 通用入口 ${Date.now()}`);
+  await page.goto("/agent");
+  await page.getByLabel("向 Alpha 提问").fill("分析贵州茅台最近的经营变化");
+  await page.getByRole("button", { name: "发送问题" }).click();
+  await expect(page.getByRole("paragraph").filter({ hasText: /当前 P0 只接入“比较两个标的”Skill/ })).toBeVisible();
+  await expect(page.getByText("收益与风险")).toHaveCount(0);
+});

@@ -33,25 +33,16 @@ test.describe("Magnifi shell baseline", () => {
     });
   }
 
-  test("home redirects to dashboard", async ({ page }) => {
+  test("home redirects to V3 Agent", async ({ page }) => {
     await page.goto("/");
-    await expect(page).toHaveURL(/\/dashboard$/, { timeout: 15_000 });
+    await expect(page).toHaveURL(/\/agent$/, { timeout: 15_000 });
   });
 
-  test("sidebar exposes eight primary destinations", async ({ page }) => {
+  test("sidebar starts with progressive V3 destinations", async ({ page }) => {
     await page.goto("/dashboard");
     const hrefs = await shellAside(page).locator("nav a").evaluateAll((els) =>
       els.map((el) => (el as HTMLAnchorElement).getAttribute("href")),
     );
-    expect(hrefs).toEqual([
-      "/conversations",
-      "/dashboard",
-      "/notifications",
-      "/investments",
-      "/research",
-      "/search",
-      "/trade",
-      "/history",
-    ]);
+    expect(hrefs).toEqual(["/agent", "/search"]);
   });
 });

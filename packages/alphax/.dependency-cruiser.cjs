@@ -33,6 +33,13 @@ module.exports = {
         path: "(lib/db|@alpha/alphabase/market/tushareClient|@alpha/alphabase/market/tushareAdapter|@prisma/client)",
       },
     },
+    {
+      name: "genui-renderer-is-pure",
+      severity: "error",
+      comment: "Generative UI Renderer 只能消费注册契约，不得直接访问 Prisma、AlphaBase Provider、模型 SDK 或 Agent 控制面。",
+      from: { path: "^components/genui/" },
+      to: { path: "(lib/(db|prismaV3|runtime|workbenches)|@prisma/client|@alpha/alphabase/(market|src/market)|openai|anthropic)" },
+    },
   ],
   options: {
     doNotFollow: {

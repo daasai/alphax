@@ -14,8 +14,8 @@ async function openHoldings(page: Page) {
 
 test.describe("Investments research flows", () => {
   test.beforeEach(async ({ page }) => {
-    await resetClientStore(page);
     await ensureE2EDemoData(page);
+    await resetClientStore(page);
     await page.goto("/investments");
     await page.reload();
   });
@@ -96,6 +96,8 @@ test.describe("Investments research flows", () => {
   });
 
   test("add ticker dialog exposes the four transcript elements", async ({ page }) => {
+    await page.request.delete("/api/watchlist/300308.SZ");
+    await page.reload();
     await page.getByRole("button", { name: "自选", exact: true }).click();
     await page.getByRole("button", { name: "添加标的到自选" }).click();
     const dialog = page.getByRole("dialog", { name: "添加标的" });

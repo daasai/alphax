@@ -1,0 +1,4 @@
+import { auth } from "@/lib/auth";
+import { commitPersistedWorkbench, listPersistedWorkbenches } from "@/lib/prismaV3";
+export async function GET() { const session = await auth(); if (!session?.user?.id) return Response.json({ code: "PERMISSION_DENIED" }, { status: 401 }); return Response.json({ workbenches: await listPersistedWorkbenches(session.user.id) }); }
+export async function POST(request: Request) { const session = await auth(); if (!session?.user?.id) return Response.json({ code: "PERMISSION_DENIED" }, { status: 401 }); const body = await request.json(); try { return Response.json(await commitPersistedWorkbench(session.user.id, String(body.proposalId), String(body.confirmationToken))); } catch (error) { return Response.json({ code: error instanceof Error ? error.message : "COMMIT_FAILED" }, { status: 400 }); } }

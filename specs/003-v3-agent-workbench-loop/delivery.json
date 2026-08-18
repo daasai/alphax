@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "featureId": "003-v3-agent-workbench-loop",
+  "status": "ready-to-merge",
+  "risk": {
+    "planned": "C2",
+    "actual": "C3",
+    "effective": "C3",
+    "classifiedAt": "2026-08-18"
+  },
+  "scope": {
+    "include": [
+      ".gitignore",
+      ".agentic/project.json",
+      "AGENTS.md",
+      ".agents/skills",
+      ".specify/feature.json",
+      "docs/adr/0008-controlled-generative-ui-contract.md",
+      "packages/alphabase/src",
+      "packages/alphabase/tests",
+      "packages/alphax/app/agent",
+      "packages/alphax/app/globals.css",
+      "packages/alphax/app/layout.tsx",
+      "packages/alphax/app/page.tsx",
+      "packages/alphax/app/inbox",
+      "packages/alphax/app/workbenches",
+      "packages/alphax/app/api/agent",
+      "packages/alphax/app/api/inbox",
+      "packages/alphax/app/api/test/source-events",
+      "packages/alphax/app/api/workbench-proposals",
+      "packages/alphax/app/api/workbenches",
+      "packages/alphax/components/agent",
+      "packages/alphax/components/genui",
+      "packages/alphax/components/inbox",
+      "packages/alphax/components/workbenches",
+      "packages/alphax/components/shell",
+      "packages/alphax/e2e",
+      "packages/alphax/package.json",
+      "packages/alphax/playwright.config.ts",
+      "packages/alphax/lib/alphabase",
+      "packages/alphax/lib/agent",
+      "packages/alphax/lib/company/index.ts",
+      "packages/alphax/lib/genui",
+      "packages/alphax/lib/inbox",
+      "packages/alphax/lib/prismaV3.ts",
+      "packages/alphax/lib/runtime/agentRuntime.ts",
+      "packages/alphax/lib/v3Store.ts",
+      "packages/alphax/lib/v3Types.ts",
+      "packages/alphax/lib/workbenches",
+      "packages/alphax/prisma",
+      "packages/alphax/tests",
+      "package.json",
+      "specs/003-v3-agent-workbench-loop"
+    ]
+  },
+  "context": {
+    "documents": [
+      "docs/prd/v0.5-agent-os-概要-v3.md",
+      "docs/architecture/agent-os-target.md",
+      "docs/adr/0005-limit-pre-v1-data-service-boundary.md",
+      "docs/adr/0006-alphax-agent-control-plane-dsh-runtime.md",
+      ".specify/memory/constitution.md"
+    ]
+  },
+  "requiredGates": [
+    "doctor",
+    "risk",
+    "implementation-approval",
+    "schema-review",
+    "unit",
+    "contract",
+    "financial-authority",
+    "security-isolation",
+    "accessibility",
+    "visual-review",
+    "golden-path-twice",
+    "verify-changed",
+    "verify-full",
+    "evidence",
+    "merge-approval"
+  ],
+  "approvals": {
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-18",
+      "basis": "用户已批准 Feature 003 的 C2 实施，并要求由新的 Luna 子 Agent 开发、主 Agent 最终审核。"
+    },
+    "adr0008": {
+      "approved": true,
+      "approvedAt": "2026-08-18",
+      "basis": "用户已批准 ADR 0008 的受控 Generative UI 契约。"
+    },
+    "visualBaseline": {
+      "approved": true,
+      "approvedAt": "2026-08-18",
+      "basis": "用户已批准原五个 V3 桌面端视觉审批点，并在将第六项 Inbox 详情重构为突出投资判断影响、待复核结论和受影响工作台后明确回复“批准”。批准范围为当前六项桌面状态，不包含移动端、异常态或未来新增页面。"
+    },
+    "legacyVisualBaseline": {
+      "approved": true,
+      "approvedAt": "2026-08-18",
+      "basis": "用户明确批准 8 个传统页面的字体视觉差异，并允许更新对应 Snapshot；该批准不包含 V3 新页面视觉基线。"
+    },
+    "schemaReview": {
+      "approved": true,
+      "approvedAt": "2026-08-18",
+      "basis": "用户在审阅 C3 Schema Review 摘要、migration、Prisma Schema、回滚边界与风险说明后明确回复“批准”。该批准仅覆盖 Feature 003 的 Schema Review，不代表批准合并或生产数据库执行。"
+    },
+    "merge": {
+      "approved": true,
+      "approvedAt": "2026-08-18",
+      "basis": "用户在最终 verify:full、Visual Review、Schema Review 与 Converge 均完成后明确回复“批准”，批准 Feature 003 合并门禁与交付关闭；不包含生产部署或生产数据库迁移。"
+    },
+    "production": {
+      "approved": false
+    }
+  },
+  "limitations": [
+    "这是 V3 P0 的首个纵向切片，不代表完整 P0 模板和控制面范围。",
+    "OpenUI 保持为未安装的 Adapter 候选，等待独立依赖与安全 PoC。",
+    "自动更新使用本地事件 Adapter；生产 Queue、Scheduler 和外部事件 Transport 不在范围内。",
+    "传统路由在迁移期间保留，但不作为 V3 产品界面验收。",
+    "禁止 Advisory、交易执行、生产 Credential、外部网络和生产数据。"
+  ],
+  "rollback": "将本 Feature 的 migration 与 V3 Route/Service 作为一个有界变更回滚；保留传统路由和 Feature 前用户数据，只移除本 Feature 创建的 Fixture 数据，并恢复原落地路由。",
+  "closedAt": "2026-08-18T07:28:00.767Z"
+}

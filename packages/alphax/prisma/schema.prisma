@@ -29,6 +29,14 @@ model User {
   notifyPreference  NotifyPreference?
   createdAt         DateTime            @default(now())
   updatedAt         DateTime            @updatedAt
+  userAgent         UserAgent?
+  agentArtifacts    AgentArtifact[]
+  workbenchProposals WorkbenchProposal[]
+  workbenches       Workbench[]
+  sourceEvents      SourceEvent[]
+  workbenchRuns     WorkbenchRun[]
+  inboxItems        InboxItem[]
+  activityEvents    ActivityEvent[]
 }
 
 model Account {
@@ -189,4 +197,191 @@ model NotifyPreference {
   settings  String
   updatedAt DateTime @updatedAt
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model UserAgent {
+  id String @id @default(cuid())
+  userId String @unique
+  status String @default("active")
+  policyVersion String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  artifacts AgentArtifact[]
+}
+
+model AgentArtifact {
+  id String @id @default(cuid())
+  userId String
+  userAgentId String
+  kind String
+  status String
+  contextJson String
+  answerJson String
+  resultRefsJson String
+  schemaVersion String
+  rendererVersion String
+  createdAt DateTime @default(now())
+  completedAt DateTime?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userAgent UserAgent @relation(fields: [userAgentId], references: [id], onDelete: Cascade)
+  proposals WorkbenchProposal[]
+  @@index([userId, createdAt])
+}
+
+model WorkbenchProposal {
+  id String @id @default(cuid())
+  userId String
+  sourceArtifactId String
+  status String @default("draft")
+  name String
+  purpose String
+  contextJson String
+  componentsJson String
+  updatePolicyJson String
+  notificationPolicyJson String
+  expiresAt DateTime
+  idempotencyKey String
+  confirmedWorkbenchId String?
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sourceArtifact AgentArtifact @relation(fields: [sourceArtifactId], references: [id])
+  @@unique([userId, idempotencyKey])
+}
+
+model Workbench {
+  id String @id @default(cuid())
+  userId String
+  name String
+  purpose String
+  status String @default("active")
+  creationKey String
+  currentVersionId String?
+  lastSuccessfulRunId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  versions WorkbenchVersion[]
+  @@unique([userId, creationKey])
+  @@index([userId, name])
+}
+
+model WorkbenchVersion {
+  id String @id @default(cuid())
+  workbenchId String
+  version Int
+  status String
+  contextJson String
+  layoutJson String
+  methodRefsJson String
+  updatePolicyJson String
+  notificationPolicyJson String
+  sourceArtifactId String
+  approvedAt DateTime?
+  createdAt DateTime @default(now())
+  workbench Workbench @relation(fields: [workbenchId], references: [id], onDelete: Cascade)
+  componentRefs WorkbenchComponentRef[]
+  @@unique([workbenchId, version])
+}
+
+model WorkbenchComponentRef {
+  id String @id @default(cuid())
+  workbenchVersionId String
+  slotKey String
+  componentType String
+  componentVersion String
+  referenceMode String
+  sourceArtifactId String
+  sourceComponentId String
+  resultRefJson String
+  forkedPayloadJson String?
+  workbenchVersion WorkbenchVersion @relation(fields: [workbenchVersionId], references: [id], onDelete: Cascade)
+  @@unique([workbenchVersionId, slotKey])
+}
+
+model SourceEvent {
+  id String @id @default(cuid())
+  userId String
+  provider String
+  externalKey String
+  eventType String
+  entityRefsJson String
+  asOf String
+  payloadHash String
+  status String @default("accepted")
+  receivedAt DateTime @default(now())
+  processedAt DateTime?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  runs WorkbenchRun[]
+  inboxItems InboxItem[]
+  @@unique([userId, provider, externalKey])
+  @@index([userId, receivedAt])
+}
+
+model WorkbenchRun {
+  id String @id @default(cuid())
+  userId String
+  workbenchId String
+  workbenchVersionId String
+  sourceEventId String
+  status String
+  inputRefsJson String
+  calculationRefsJson String
+  outputJson String
+  previousSuccessfulRunId String?
+  startedAt DateTime @default(now())
+  completedAt DateTime?
+  errorJson String?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sourceEvent SourceEvent @relation(fields: [sourceEventId], references: [id], onDelete: Cascade)
+  impacts WorkbenchImpact[]
+  @@unique([workbenchVersionId, sourceEventId])
+  @@index([userId, workbenchId, startedAt])
+}
+
+model InboxItem {
+  id String @id @default(cuid())
+  userId String
+  sourceEventId String
+  decisionContextKey String
+  title String
+  summary String
+  severity String
+  status String @default("open")
+  createdAt DateTime @default(now())
+  handledAt DateTime?
+  snoozedUntil DateTime?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sourceEvent SourceEvent @relation(fields: [sourceEventId], references: [id], onDelete: Cascade)
+  impacts WorkbenchImpact[]
+  @@unique([userId, sourceEventId, decisionContextKey])
+  @@index([userId, createdAt])
+}
+
+model WorkbenchImpact {
+  id String @id @default(cuid())
+  inboxItemId String
+  workbenchRunId String
+  workbenchId String
+  componentRefId String
+  materiality String
+  beforeJson String
+  afterJson String
+  evidenceRefsJson String
+  inboxItem InboxItem @relation(fields: [inboxItemId], references: [id], onDelete: Cascade)
+  workbenchRun WorkbenchRun @relation(fields: [workbenchRunId], references: [id], onDelete: Cascade)
+}
+
+model ActivityEvent {
+  id String @id @default(cuid())
+  userId String
+  actor String
+  objectType String
+  objectId String
+  action String
+  sourceEventId String?
+  version String?
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, createdAt])
 }

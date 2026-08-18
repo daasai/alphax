@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Montserrat } from "next/font/google";
 import { CompanyOverlay } from "@/components/company/CompanyOverlay";
 import { AlertBootstrap } from "@/components/shell/AlertBootstrap";
 import { DataBootstrap } from "@/components/shell/DataBootstrap";
@@ -11,18 +10,9 @@ import { mapConversation } from "@/lib/conversations/serialize";
 import { prisma } from "@/lib/db";
 import { mapMonitorCondition, mapNotifySettings, mapSavedSearch } from "@/lib/userData/serialize";
 import { simulatedPortfolioValue } from "@/lib/simulatedValue";
+import { listPersistedInbox } from "@/lib/prismaV3";
+import { listPersistedWorkbenches } from "@/lib/prismaV3";
 import "./globals.css";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  variable: "--font-montserrat",
-});
-
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-instrument",
-});
 
 export const metadata: Metadata = {
   title: "AlphaX · A 股投资判断工作台",
@@ -97,7 +87,7 @@ export default async function RootLayout({
   const isAuthed = Boolean(userId);
 
   return (
-    <html lang="zh-CN" className={`${montserrat.variable} ${instrument.variable} h-full`}>
+    <html lang="zh-CN" className="h-full">
       <body className="h-full overflow-hidden bg-cd-page font-sans text-j-ink antialiased">
         <SessionProvider>
           {isAuthed ? (
@@ -117,6 +107,8 @@ export default async function RootLayout({
                   userName={userName}
                   userImage={session?.user?.image ?? null}
                   initialPortfolioValue={initialPortfolioValue}
+                  workbenches={userId ? await listPersistedWorkbenches(userId) : []}
+                  inboxCount={userId ? (await listPersistedInbox(userId)).length : 0}
                 />
                 <main className="relative min-w-0 flex-1 overflow-hidden pb-14 md:pb-0">
                   {children}

@@ -3,9 +3,9 @@
 /* Kevin 2.0 Claude Design 2B 浅色 — from /Users/shawn/Data/Kevin/app/src/kevin-styles.css */
 @theme {
   /* Typography */
-  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
-  --font-body: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-display: ui-serif, "Songti SC", "STSong", Georgia, serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
 
   /* Page / Claude Design tokens */
@@ -114,4 +114,35 @@ body {
 
 .font-display {
   font-family: var(--font-display);
+}
+
+/* Alpha Agent 的 Composer 是跨答案状态持续存在的控制面，而不是正文卡片。 */
+main:has(section[aria-label="Alpha 通用输入"]) > div {
+  padding-bottom: 13rem;
+}
+
+section[aria-label="Alpha 通用输入"] {
+  position: absolute;
+  z-index: 30;
+  right: max(1.25rem, calc((100% - 56rem) / 2));
+  bottom: 2rem;
+  left: max(1.25rem, calc((100% - 56rem) / 2));
+  box-shadow: 0 12px 32px rgb(30 40 24 / 12%);
+}
+
+/* 长期授权 Proposal 打开时，优先保留唯一确认焦点。 */
+body:has([role="dialog"][aria-modal="true"]) section[aria-label="Alpha 通用输入"] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  main:has(section[aria-label="Alpha 通用输入"]) > div {
+    padding-bottom: 12rem;
+  }
+
+  section[aria-label="Alpha 通用输入"] {
+    right: 1rem;
+    bottom: 4.5rem;
+    left: 1rem;
+  }
 }

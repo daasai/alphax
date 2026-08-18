@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
-import { loginAsTestUser, resetClientStore } from "./helpers/auth";
+import { ensureE2EDemoData, resetClientStore } from "./helpers/auth";
 
 test.beforeEach(async ({ page }) => {
-  await loginAsTestUser(page);
+  await ensureE2EDemoData(page);
   await resetClientStore(page);
 });
 
@@ -65,15 +65,12 @@ test.describe("A-share golden paths", () => {
     await expect(page.getByText("需要澄清").first()).toBeVisible();
   });
 
-  test("guide me from search asks clarification with research follow-ups", async ({ page }) => {
+  test("guided search starts a verifiable screening conversation", async ({ page }) => {
     await page.goto("/search");
-    await page.getByRole("button", { name: "引导式筛选" }).click();
+    await page.getByRole("button", { name: /找值得研究的标的/ }).click();
     await expect(page).toHaveURL(/\/conversations/, { timeout: 10_000 });
-    await expect(page.getByText("需要澄清")).toBeVisible({ timeout: 25_000 });
-    const followUp = page.getByRole("button", { name: "通信设备里市盈率低于40的股票" }).first();
-    await expect(followUp).toBeVisible();
-    await followUp.click();
     await expect(page.getByText("筛选结果")).toBeVisible({ timeout: 25_000 });
+    await expect(page.getByText("编译条件")).toBeVisible();
   });
 
   test("trade page shows compliance boundary without order controls", async ({ page }) => {
@@ -84,9 +81,20 @@ test.describe("A-share golden paths", () => {
   });
 
   test("notifications support read vs review and manual refresh", async ({ page }) => {
+    const monitor = await page.request.post("/api/monitor-conditions", {
+      data: {
+        object: "新易盛 (300502.SZ)",
+        metricOrSource: "PCT_CHG",
+        operator: "≥",
+        threshold: "-999",
+        frequency: "手动刷新",
+        limitations: "测试条件",
+      },
+    });
+    expect(monitor.ok()).toBeTruthy();
     await page.goto("/notifications");
     await page.getByRole("button", { name: "手动刷新检查" }).click();
-    await expect(page.getByText(/市盈率变动|公告披露/).first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText("PCT_CHG 条件触发").first()).toBeVisible({ timeout: 15_000 });
     await page.getByRole("button", { name: "标为已读" }).first().click();
     await page.getByRole("button", { name: "标记复核完成" }).first().click();
     await expect(page.getByText("已处理").first()).toBeVisible();
@@ -102,8 +110,7 @@ test.describe("A-share golden paths", () => {
     await expect(
       page.getByText(/非券商账户余额|非真实账户|权重与成本为手工录入/).first(),
     ).toBeVisible();
-    // 有持仓时建议 chip 走 grounded 文案；「引导我 · 好股票」是稳定兜底
-    await expect(page.getByText("引导我 · 好股票")).toBeVisible();
+    await expect(page.getByRole("button", { name: /中际旭创最近有哪些重要公告/ })).toBeVisible();
   });
 });
 
@@ -142,11 +149,11 @@ test.describe("saved search and persistence", () => {
 });
 
 test.describe("disclosure research surface", () => {
-  test("research card opens scoped disclosure conversation", async ({ page }) => {
+  test("research action opens a scoped company conversation", async ({ page }) => {
     await page.goto("/research");
-    await page.getByRole("button", { name: /新易盛2025年半年度报告/ }).click();
+    await page.getByRole("button", { name: /帮我分析新易盛/ }).click();
     await expect(page).toHaveURL(/\/conversations/, { timeout: 15_000 });
-    await expect(page.getByText("新易盛 披露").or(page.getByText("披露条数"))).toBeVisible({
+    await expect(page.getByText(/新易盛|来源与口径/).first()).toBeVisible({
       timeout: 60_000,
     });
   });

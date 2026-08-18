@@ -59,3 +59,5 @@ scripts/.magnifi-auth.json
 /.agentic/workspaces/
 /.agentic/tmp/
 .env.agentic
+packages/alphax/prisma/agentic-003-v3-fixture.json
+packages/alphax/prisma/agentic-003-v3-agent-workbench-loop.db
