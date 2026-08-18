@@ -14,7 +14,7 @@ export default defineConfig({
     ? {}
     : {
         webServer: {
-          command: `AUTH_TRUST_HOST=true AUTH_TEST_MODE=true NEXTAUTH_URL=${baseURL} NEXTAUTH_SECRET=e2e-playwright-secret DATABASE_URL="file:./prisma/alphax.db" MARKET_DATA_PROVIDER=fixture npm run start -- -p 3021`,
+          command: `AUTH_TRUST_HOST=true AUTH_TEST_MODE=true NEXTAUTH_URL=${baseURL} NEXTAUTH_SECRET=e2e-playwright-secret DATABASE_URL="${process.env.DATABASE_URL ?? "file:./prisma/alphax.db"}" MARKET_DATA_PROVIDER=fixture npm run start -- -p 3021`,
           url: baseURL,
           reuseExistingServer: false,
           timeout: 120_000,

@@ -59,4 +59,3 @@ npm run agentic:evidence -- 003-v3-agent-workbench-loop
 ```
 
 预期：所有 Gate 和 Evidence 完成后才申请合并批准。
-

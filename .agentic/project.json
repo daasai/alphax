@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "alpha",
   "node": {
-    "minimum": "20.12.0",
+    "minimum": "22.0.0",
     "recommended": "22"
   },
   "paths": {

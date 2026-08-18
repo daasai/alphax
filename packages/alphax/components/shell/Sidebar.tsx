@@ -5,45 +5,37 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { signOut } from "next-auth/react";
 import {
-  ArrowLeftRight,
-  Bell,
-  FolderOpen,
-  LayoutGrid,
-  LineChart,
   LogOut,
-  MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
   Search,
   Settings,
   Sparkles,
-  FileText,
+  Bot,
 } from "lucide-react";
-import { SidebarHistory } from "./SidebarHistory";
 import { formatCny, simulatedPortfolioValue } from "@/lib/simulatedValue";
 import { EMPTY_HOLDINGS } from "@/lib/constants/empty";
 import { useAppStore } from "@/lib/store";
+import type { Workbench } from "@/lib/workbenches/controlPlane";
 
 const NAV = [
-  { href: "/conversations", label: "对话", icon: MessageSquare },
-  { href: "/dashboard", label: "仪表盘", icon: LayoutGrid },
-  { href: "/notifications", label: "通知", icon: Bell },
-  { href: "/investments", label: "投资", icon: LineChart },
-  { href: "/research", label: "研究", icon: FileText },
+  { href: "/agent", label: "Agent", icon: Bot },
   { href: "/search", label: "搜索", icon: Search },
-  { href: "/trade", label: "交易", icon: ArrowLeftRight },
-  { href: "/history", label: "历史", icon: FolderOpen },
 ];
 
 export function Sidebar({
   userName,
   userImage,
   initialPortfolioValue,
+  workbenches,
+  inboxCount,
 }: {
   userName: string;
   userImage?: string | null;
   initialPortfolioValue: number | null;
+  workbenches: Workbench[];
+  inboxCount: number;
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -71,7 +63,7 @@ export function Sidebar({
     >
       <div className={`mb-3 flex items-center gap-2 ${expanded ? "px-1" : "flex-col"}`}>
         <Link
-          href="/dashboard"
+          href="/agent"
           className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary"
           title="AlphaX"
         >
@@ -101,13 +93,13 @@ export function Sidebar({
       <button
         type="button"
         onClick={startNewConversation}
-        title="新对话"
+        title="新建"
         className={`mb-3 flex shrink-0 items-center rounded-lg bg-primary text-on-primary transition-opacity hover:opacity-90 ${
           expanded ? "w-full gap-2 px-3 py-2 text-sm font-semibold" : "h-10 w-10 justify-center"
         }`}
       >
         <Plus className="h-4 w-4 shrink-0" strokeWidth={2} />
-        {expanded ? <span>新对话</span> : null}
+        {expanded ? <span>新建</span> : null}
       </button>
 
       <nav className={`flex shrink-0 flex-col gap-1 ${expanded ? "" : "items-center"}`}>
@@ -133,7 +125,8 @@ export function Sidebar({
         })}
       </nav>
 
-      {expanded ? <SidebarHistory /> : null}
+      {expanded && inboxCount > 0 ? <Link href="/inbox" className="mt-4 flex items-center justify-between rounded-lg px-2.5 py-2 text-sm text-on-surface-variant hover:bg-surface-container-low"><span>Inbox</span><span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] text-amber-800">{inboxCount}</span></Link> : null}
+      {expanded && workbenches.length > 0 ? <div className="mt-4"><div className="px-2.5 text-[11px] font-semibold text-on-surface-variant">我的工作台</div>{workbenches.map((workbench) => <Link key={workbench.id} href={`/workbenches/${workbench.id}`} className="mt-1 block truncate rounded-lg px-2.5 py-2 text-sm text-on-surface-variant hover:bg-surface-container-low">{workbench.name}</Link>)}</div> : null}
 
       <div
         className={`mt-auto flex shrink-0 pt-3 ${

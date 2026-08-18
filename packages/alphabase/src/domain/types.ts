@@ -254,6 +254,51 @@ export interface ResearchResult {
   claims: Array<{ text: string; factIds: string[] }>;
 }
 
+/** V3 P0 ETF 比较请求；不携带用户、工作台或产品状态。 */
+export type EtfPeriod = "1Y" | "3Y" | "5Y";
+
+export interface EtfRef {
+  tsCode: string;
+  symbol: string;
+  name: string;
+  indexName: string;
+}
+
+export interface EtfComparisonRequest {
+  entities: [string, string];
+  period: EtfPeriod;
+  benchmark: string;
+  asOf?: string;
+}
+
+export interface EtfMetric {
+  id: "return" | "volatility" | "max_drawdown" | "tracking_difference";
+  label: string;
+  unit: "%";
+  values: Record<string, number | null>;
+  status: "ready" | "partial" | "stale" | "failed";
+}
+
+export interface EtfComparisonResult {
+  runId: string;
+  calculationId: string;
+  methodVersion: string;
+  asOf: string;
+  period: EtfPeriod;
+  benchmark: string;
+  entities: EtfRef[];
+  metrics: EtfMetric[];
+  series: Record<string, Array<{ date: string; value: number }>>;
+  exposures: Array<{
+    name: string;
+    values: Record<string, number>;
+    unit: "%";
+  }>;
+  facts: Fact[];
+  sources: SourceRef[];
+  warnings: DataWarning[];
+}
+
 export interface PortfolioHoldingSnapshot {
   tsCode: string;
   name: string;

@@ -19,16 +19,12 @@ export function getFixtureCompanyProfile(tsCode: string): CompanyProfile | undef
 }
 
 export async function getCompanyProfile(tsCode: string): Promise<CompanyProfile | undefined> {
-  if (typeof window !== "undefined") {
-    const res = await fetch(`/api/company/${encodeURIComponent(tsCode)}`, {
-      credentials: "same-origin",
-      cache: "no-store",
-    });
-    if (!res.ok) return undefined;
-    return (await res.json()) as CompanyProfile;
-  }
-  const { buildCompanyProfileFromMarket } = await import("@alpha/alphabase/company/buildFromMarket");
-  return buildCompanyProfileFromMarket(tsCode);
+  const res = await fetch(`/api/company/${encodeURIComponent(tsCode)}`, {
+    credentials: "same-origin",
+    cache: "no-store",
+  });
+  if (!res.ok) return undefined;
+  return (await res.json()) as CompanyProfile;
 }
 
 export function hasCompanyProfile(tsCode: string): boolean {

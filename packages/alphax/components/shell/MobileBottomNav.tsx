@@ -3,13 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  ArrowLeftRight,
-  Bell,
-  FileText,
-  LayoutGrid,
-  LineChart,
-  MessageSquare,
+  Bot,
   Search,
+  Settings,
 } from "lucide-react";
 
 /**
@@ -18,13 +14,9 @@ import {
  * 所以底栏必须自己承担对话入口，否则手机上只能靠提问后自动跳转才到得了。
  */
 const MOBILE_NAV = [
-  { href: "/conversations", label: "对话", icon: MessageSquare },
-  { href: "/dashboard", label: "仪表盘", icon: LayoutGrid },
-  { href: "/notifications", label: "通知", icon: Bell },
-  { href: "/investments", label: "投资", icon: LineChart },
-  { href: "/research", label: "研究", icon: FileText },
+  { href: "/agent", label: "Agent", icon: Bot },
   { href: "/search", label: "搜索", icon: Search },
-  { href: "/trade", label: "交易", icon: ArrowLeftRight },
+  { href: "/settings", label: "设置", icon: Settings },
 ];
 
 export function MobileBottomNav() {
