@@ -1,12 +1,15 @@
 ---
 name: "speckit-checklist"
 description: "Generate a custom checklist for the current feature based on user requirements."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
   source: "templates/commands/checklist.md"
 ---
 
+## 输出语言（Alpha 项目覆盖）
+
+- 默认以简体中文输出清单、问题、说明和完成报告。
+- 保留命令、路径、ID、代码标识符、协议枚举和机器字段原文；英文模板标题与说明应翻译为中文。
 
 ## Checklist Purpose: "Unit Tests for English"
 

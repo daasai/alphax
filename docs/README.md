@@ -4,10 +4,14 @@
 
 | 文档 | 说明 |
 |---|---|
-| [c4.md](architecture/c4.md) | 现状 C4（Context / Container）；目标态见 Spec §9 |
+| [c4.md](architecture/c4.md) | 现状 C4（Context / Container）；目标态见 [agent-os-target.md](architecture/agent-os-target.md) |
+| [agent-os-target.md](architecture/agent-os-target.md) | AlphaX Personal Investment Agent OS + DSH Runtime Worker 目标架构 |
 | [architecture-audit.md](architecture-audit.md) | Sprint 5 实现核对（非 C4） |
 | [ADR 0004](adr/0004-nextjs-sqlite-tushare-baseline.md) | Next.js 单体 + SQLite + Tushare 适配器 |
 | [ADR 0005](adr/0005-limit-pre-v1-data-service-boundary.md) | V1.0 前仅限个人/种子试用；Tushare 只服务 AlphaX |
+| [ADR 0009（Proposed）](adr/0009-expand-seed-alphabase-tushare-data-service-authority.md) | 以已获种子期授权扩大 AlphaBase 的 Tushare 获取、缓存、RAG 与结果服务范围；拟取代 ADR 0005 |
+| [ADR 0006](adr/0006-alphax-agent-control-plane-dsh-runtime.md) | Accepted：AlphaX Agent Control Plane + DSH Runtime Worker |
+| [ADR 0007](adr/0007-independent-alphax-dsh-companion.md) | Accepted：独立 AlphaX + 薄客户端 DSH Companion；Managed DSH 是唯一深研究执行面 |
 
 领域用语在仓库根 [CONTEXT.md](../CONTEXT.md)，不要另造同义词。
 
@@ -15,13 +19,15 @@
 
 | 文档 | 说明 |
 |---|---|
-| [Alpha-产品Spec-v0.1.md](spec/Alpha-产品Spec-v0.1.md) | 整合 PRD v0.4.1 + BP v0.4 + 技术调研的初版产品 Spec，是当前对内对齐的主文档 |
+| [Alpha-产品Spec-v0.1.md](spec/Alpha-产品Spec-v0.1.md) | 整合 PRD v0.4.1 + BP v0.4 + 技术调研的初版产品 Spec；运行时章节已被目标架构部分取代，待 Spec v0.2 |
 
 ## prd/ —— 产品需求文档（版本历史）
 
 | 版本 | 文档 | 说明 |
 |---|---|---|
-| v0.4.1（当前基线） | [v0.4.1-交互与状态收敛.md](prd/v0.4.1-交互与状态收敛.md) | 拆分快速核查/深度研究/持续监控三路；证据状态与复核状态两轴；收敛组件与对象契约 |
+| v0.5-draft（愿景对齐稿） | [v0.5-agent-os-概要.md](prd/v0.5-agent-os-概要.md) | 将 BP 价值主张接到 Personal Investment Agent OS；未取代 v0.4.1 交互权威 |
+| v0.5 产品设计草案 | [v0.5-alphabase-industry-evidence-monitoring-design-v0.1.md](prd/v0.5-alphabase-industry-evidence-monitoring-design-v0.1.md) | 产业链证据与动态监听的 P0 数据纵切；待产品与架构批准后进入 Spec Kit |
+| v0.4.1（当前交互基线） | [v0.4.1-交互与状态收敛.md](prd/v0.4.1-交互与状态收敛.md) | 拆分快速核查/深度研究/持续监控三路；证据状态与复核状态两轴；收敛组件与对象契约 |
 | v0.4 | [v0.4-magnifi体验重构.md](prd/v0.4-magnifi体验重构.md) | 以 Magnifi UX 重构信息架构 |
 | v0.3 | [v0.3-核心交互对齐.md](prd/v0.3-核心交互对齐.md) | 核心交互与设计系统对齐 |
 | v0.2 | [v0.2-ai-native.md](prd/v0.2-ai-native.md) | AI-Native 个股与主题投资研究平台 |
@@ -67,6 +73,10 @@
 | [17-alphabase-data-source-feasibility-2026-08-13.md](research/17-alphabase-data-source-feasibility-2026-08-13.md) | AlphaBase 数据源覆盖、成本与 MCP/CLI 授权风险评估 |
 | [17-deepseek-harness-feasibility-2026-08-14.md](research/17-deepseek-harness-feasibility-2026-08-14.md) | DeepSeek Harness 作为 Alphax 金融 Agent Harness 基础的可行性评估 |
 | [18-agent-harness-comparison-2026-08-14.md](research/18-agent-harness-comparison-2026-08-14.md) | Alphax 自研、Pi 与 DeepSeek Harness 对比及选型建议 |
+| [20-alphabase-v0.5-data-requirements-and-collection-2026-08-18.md](research/20-alphabase-v0.5-data-requirements-and-collection-2026-08-18.md) | AlphaBase v0.5 数据清单、Tushare 覆盖、定向采集与产业链数据路线 |
+| [21-alphabase-open-source-reference-assessment-2026-08-18.md](research/21-alphabase-open-source-reference-assessment-2026-08-18.md) | AlphaBase/AlphaX 可借鉴开源项目的许可证、边界和试点建议 |
+| [AlphaX-DSH插件化产品策略.html](research/reports/AlphaX-DSH插件化产品策略.html) | AlphaX 独立产品与 DSH Companion Plugin 的可视化产品策略单页 |
+| [AlphaX-DSH-Companion详细目标架构.html](research/reports/AlphaX-DSH-Companion详细目标架构.html) | AlphaX 双入口、Public Edge、Managed DSH Runtime Plane 与信任边界的详细目标架构图（待 Task 3 创建） |
 | [_magnifi-official-feature-inventory.md](research/_magnifi-official-feature-inventory.md) | Magnifi 官方功能清单 |
 
 子目录：

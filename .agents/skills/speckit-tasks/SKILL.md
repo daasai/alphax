@@ -1,12 +1,15 @@
 ---
 name: "speckit-tasks"
 description: "Generate an actionable, dependency-ordered tasks.md for the feature based on available design artifacts."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
   source: "templates/commands/tasks.md"
 ---
 
+## 输出语言（Alpha 项目覆盖）
+
+- 默认以简体中文生成任务描述、阶段说明、依赖和完成报告。
+- 保留命令、路径、Task/Story ID、代码标识符、协议枚举和机器字段原文；英文模板标题与说明应翻译为中文。
 
 ## User Input
 

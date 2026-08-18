@@ -1,12 +1,15 @@
 ---
 name: "speckit-taskstoissues"
 description: "Convert existing tasks into actionable, dependency-ordered GitHub issues for the feature based on available design artifacts."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
   source: "templates/commands/taskstoissues.md"
 ---
 
+## 输出语言（Alpha 项目覆盖）
+
+- 默认以简体中文生成 Issue 标题、正文、依赖说明和完成报告。
+- 保留命令、路径、Task/Story ID、代码标识符、协议枚举和机器字段原文。
 
 ## User Input
 

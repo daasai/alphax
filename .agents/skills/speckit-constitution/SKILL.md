@@ -1,12 +1,15 @@
 ---
 name: "speckit-constitution"
 description: "Create or update the project constitution from interactive or provided principle inputs."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
   source: "templates/commands/constitution.md"
 ---
 
+## 输出语言（Alpha 项目覆盖）
+
+- 默认以简体中文撰写 Constitution 相关说明、问题和报告；项目明确要求英文的规范性正文除外。
+- 保留命令、路径、ID、代码标识符、协议枚举和机器字段原文。
 
 ## User Input
 

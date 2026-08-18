@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "featureId": "003-v3-agent-workbench-loop",
+  "status": "active",
+  "risk": {
+    "planned": "C2",
+    "actual": "C2",
+    "effective": "C2",
+    "classifiedAt": "2026-08-18"
+  },
+  "scope": {
+    "include": [
+      ".agents/skills",
+      ".specify/feature.json",
+      "docs/adr/0008-controlled-generative-ui-contract.md",
+      "packages/alphabase/src",
+      "packages/alphabase/tests",
+      "packages/alphax/app/agent",
+      "packages/alphax/app/page.tsx",
+      "packages/alphax/app/inbox",
+      "packages/alphax/app/workbenches",
+      "packages/alphax/app/api/agent",
+      "packages/alphax/app/api/inbox",
+      "packages/alphax/app/api/test/source-events",
+      "packages/alphax/app/api/workbench-proposals",
+      "packages/alphax/app/api/workbenches",
+      "packages/alphax/components/agent",
+      "packages/alphax/components/genui",
+      "packages/alphax/components/inbox",
+      "packages/alphax/components/workbenches",
+      "packages/alphax/components/shell",
+      "packages/alphax/e2e",
+      "packages/alphax/lib/agent",
+      "packages/alphax/lib/genui",
+      "packages/alphax/lib/inbox",
+      "packages/alphax/lib/workbenches",
+      "packages/alphax/prisma",
+      "packages/alphax/tests",
+      "specs/003-v3-agent-workbench-loop"
+    ]
+  },
+  "context": {
+    "documents": [
+      "docs/prd/v0.5-agent-os-概要-v3.md",
+      "docs/architecture/agent-os-target.md",
+      "docs/adr/0005-limit-pre-v1-data-service-boundary.md",
+      "docs/adr/0006-alphax-agent-control-plane-dsh-runtime.md",
+      ".specify/memory/constitution.md"
+    ]
+  },
+  "requiredGates": [
+    "doctor",
+    "risk",
+    "implementation-approval",
+    "schema-review",
+    "unit",
+    "contract",
+    "financial-authority",
+    "security-isolation",
+    "accessibility",
+    "visual-review",
+    "golden-path-twice",
+    "verify-changed",
+    "verify-full",
+    "evidence",
+    "merge-approval"
+  ],
+  "approvals": {
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-18",
+      "basis": "用户已批准 Feature 003 的 C2 实施，并要求由新的 Luna 子 Agent 开发、主 Agent 最终审核。"
+    },
+    "adr0008": {
+      "approved": true,
+      "approvedAt": "2026-08-18",
+      "basis": "用户已批准 ADR 0008 的受控 Generative UI 契约。"
+    },
+    "visualBaseline": {
+      "approved": false
+    },
+    "merge": {
+      "approved": false
+    },
+    "production": {
+      "approved": false
+    }
+  },
+  "limitations": [
+    "这是 V3 P0 的首个纵向切片，不代表完整 P0 模板和控制面范围。",
+    "OpenUI 保持为未安装的 Adapter 候选，等待独立依赖与安全 PoC。",
+    "自动更新使用本地事件 Adapter；生产 Queue、Scheduler 和外部事件 Transport 不在范围内。",
+    "传统路由在迁移期间保留，但不作为 V3 产品界面验收。",
+    "禁止 Advisory、交易执行、生产 Credential、外部网络和生产数据。"
+  ],
+  "rollback": "将本 Feature 的 migration 与 V3 Route/Service 作为一个有界变更回滚；保留传统路由和 Feature 前用户数据，只移除本 Feature 创建的 Fixture 数据，并恢复原落地路由。"
+}

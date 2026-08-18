@@ -1,12 +1,15 @@
 ---
 name: "speckit-analyze"
 description: "Perform a non-destructive cross-artifact consistency and quality analysis across spec.md, plan.md, and tasks.md after task generation."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
   source: "templates/commands/analyze.md"
 ---
 
+## 输出语言（Alpha 项目覆盖）
+
+- 默认以简体中文输出分析报告、建议和面向人文档。
+- 保留命令、路径、ID、代码标识符、协议枚举和机器字段原文；英文模板标题与说明应翻译为中文。
 
 ## User Input
 

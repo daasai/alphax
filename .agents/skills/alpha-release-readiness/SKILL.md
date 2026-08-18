@@ -3,6 +3,12 @@ name: alpha-release-readiness
 description: Assess Alpha release readiness with deterministic full and release gates. Use when the user asks to release, deploy, migrate, publish, cut over, or decide whether a version is production-ready. Verify evidence, rollback, approvals, immutable commit state, and C3 controls; never perform production writes without explicit authorization.
 ---
 
+## 输出语言（Alpha 项目覆盖）
+
+- 默认使用简体中文撰写用户更新、完成报告及 `specs/`、`docs/` 中的面向人文档。
+- 保留命令、路径、Feature/Task/Requirement ID、代码标识符、协议枚举和 JSON/YAML 机器字段原文，避免破坏自动化。
+- 上游模板若为英文，生成 Alpha 交付物时翻译标题与说明；引用外部原文时提供中文结论。
+
 # Alpha Release Readiness
 
 Evaluate release readiness; do not infer authorization to deploy.

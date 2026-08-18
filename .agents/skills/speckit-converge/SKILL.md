@@ -1,12 +1,15 @@
 ---
 name: "speckit-converge"
 description: "Assess the current codebase against the feature's spec, plan, and tasks, then append any remaining unbuilt work as new tasks to tasks.md so implement can complete it."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
   source: "templates/commands/converge.md"
 ---
 
+## 输出语言（Alpha 项目覆盖）
+
+- 默认以简体中文输出收敛分析、补充任务和完成报告。
+- 保留命令、路径、ID、代码标识符、协议枚举和机器字段原文；英文模板标题与说明应翻译为中文。
 
 ## User Input
 

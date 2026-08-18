@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AlphaX DSH Companion 详细目标架构：产品、容器、组件、运行流、信任数据与部署">
+  <title>AlphaX × DSH Companion｜详细目标架构</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f3f6fb;
+      --surface: #ffffff;
+      --surface-2: #edf3fa;
+      --surface-3: #e3ebf5;
+      --ink: #102033;
+      --muted: #5c6d82;
+      --faint: #8998aa;
+      --line: #d8e2ed;
+      --line-strong: #bfcedd;
+      --navy: #081425;
+      --blue: #2768df;
+      --blue-soft: #e5eeff;
+      --cyan: #087d8c;
+      --cyan-soft: #ddf4f5;
+      --green: #157352;
+      --green-soft: #dff3e9;
+      --amber: #966018;
+      --amber-soft: #fbefd5;
+      --red: #ad3e46;
+      --red-soft: #fbe5e7;
+      --purple: #6650ba;
+      --purple-soft: #eee9ff;
+      --shadow: 0 18px 54px rgba(22, 41, 67, .08);
+      --radius: 20px;
+      --radius-sm: 12px;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #09111d;
+      --surface: #101b2a;
+      --surface-2: #142235;
+      --surface-3: #1b2d43;
+      --ink: #edf3fb;
+      --muted: #a7b5c8;
+      --faint: #71839a;
+      --line: #243750;
+      --line-strong: #35506e;
+      --navy: #050b13;
+      --blue: #78a5ff;
+      --blue-soft: #172e53;
+      --cyan: #67c8d2;
+      --cyan-soft: #15363e;
+      --green: #70cca4;
+      --green-soft: #173a2e;
+      --amber: #f0bd72;
+      --amber-soft: #3a2b16;
+      --red: #ef9a9f;
+      --red-soft: #412226;
+      --purple: #b5a6ff;
+      --purple-soft: #2b2450;
+      --shadow: 0 20px 60px rgba(0, 0, 0, .24);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      overflow-wrap: anywhere;
+    }
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+      color: var(--blue);
+      font-size: .9em;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--page) 90%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    .topbar-inner {
+      max-width: 1440px;
+      min-height: 66px;
+      margin: 0 auto;
+      padding: 10px 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+      font-weight: 780;
+      letter-spacing: -.025em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+    }
+    .tabs {
+      min-width: 0;
+      display: flex;
+      gap: 4px;
+      margin-left: auto;
+      padding: 4px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface-2);
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 3px 12px rgba(20, 40, 70, .08);
+    }
+    .theme-toggle {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 28px 80px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 62px 58px 50px;
+      border: 1px solid #1d3452;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(62, 128, 244, .27), transparent 27%),
+        radial-gradient(circle at 15% 90%, rgba(23, 158, 148, .18), transparent 30%),
+        var(--navy);
+      color: #f4f8fc;
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .24;
+      background-image:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 1050px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 99px;
+      color: #c4d5ea;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #79dab4;
+      box-shadow: 0 0 0 5px rgba(121,218,180,.12);
+    }
+    h1 {
+      margin: 22px 0 16px;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.03;
+      letter-spacing: -.055em;
+    }
+    .hero-lead {
+      max-width: 880px;
+      margin: 0;
+      color: #b9c9dc;
+      font-size: clamp(16px, 2vw, 21px);
+    }
+    .invariant-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 32px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 15px;
+      background: rgba(255,255,255,.16);
+    }
+    .invariant {
+      min-height: 96px;
+      padding: 17px;
+      background: rgba(255,255,255,.07);
+    }
+    .invariant strong { display: block; font-size: 14px; }
+    .invariant span { display: block; margin-top: 5px; color: #aebed1; font-size: 12px; }
+
+    .view { margin-top: 26px; }
+    .view[hidden] { display: none; }
+    .view-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 470px);
+      gap: 28px;
+      align-items: end;
+      margin: 54px 0 22px;
+    }
+    .view-kicker {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--blue);
+      font: 800 11px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace;
+      letter-spacing: .12em;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(29px, 4vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+    }
+    h3 { margin: 0 0 7px; font-size: 17px; letter-spacing: -.02em; }
+    h4 { margin: 0 0 6px; font-size: 13px; }
+    p { margin: 7px 0; }
+    .view-intro { margin: 0; color: var(--muted); font-size: 14px; }
+    .grid { display: grid; gap: 14px; }
+    .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .g6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .card {
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 8px 28px rgba(22, 41, 67, .035);
+    }
+    .card.compact { padding: 16px; border-radius: var(--radius-sm); }
+    .card p, .card li, .small { color: var(--muted); font-size: 12.5px; }
+    .card ul { margin: 10px 0 0; padding-left: 18px; }
+    .card li { margin: 5px 0; }
+    .badge {
+      display: inline-flex;
+      margin-bottom: 11px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+    .blue { color: var(--blue); background: var(--blue-soft); }
+    .cyan { color: var(--cyan); background: var(--cyan-soft); }
+    .green { color: var(--green); background: var(--green-soft); }
+    .amber { color: var(--amber); background: var(--amber-soft); }
+    .red { color: var(--red); background: var(--red-soft); }
+    .purple { color: var(--purple); background: var(--purple-soft); }
+
+    .architecture {
+      padding: 25px;
+      border: 1px solid var(--line-strong);
+      border-radius: 25px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .entry {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface-2);
+      text-align: center;
+    }
+    .entry strong { display: block; font-size: 17px; }
+    .entry span { color: var(--muted); font-size: 12px; }
+    .arrow {
+      min-height: 48px;
+      display: grid;
+      place-items: center;
+      color: var(--faint);
+      font-size: 12px;
+      text-align: center;
+    }
+    .layer {
+      padding: 22px;
+      border-radius: 17px;
+      text-align: center;
+    }
+    .layer + .layer { margin-top: 10px; }
+    .layer.edge { border: 1px solid var(--cyan); background: var(--cyan-soft); }
+    .layer.control { border: 2px solid var(--blue); background: var(--blue-soft); }
+    .layer.runtime { border: 1px solid var(--purple); background: var(--purple-soft); }
+    .layer.base { border: 2px solid var(--green); background: var(--green-soft); }
+    .layer-title { font-size: 18px; font-weight: 780; }
+    .layer-sub { margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 13px;
+    }
+    .chips span {
+      padding: 5px 8px;
+      border: 1px solid color-mix(in srgb, var(--line-strong) 72%, transparent);
+      border-radius: 7px;
+      background: color-mix(in srgb, var(--surface) 74%, transparent);
+      color: var(--muted);
+      font-size: 10.5px;
+    }
+    .boundary-note {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 11px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .component-group { margin-top: 18px; }
+    .group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .group-head p { color: var(--muted); font-size: 12px; }
+    .component {
+      min-height: 164px;
+      position: relative;
+      overflow: hidden;
+    }
+    .component::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--blue);
+    }
+    .component.edge-c::before { background: var(--cyan); }
+    .component.runtime-c::before { background: var(--purple); }
+    .component.base-c::before { background: var(--green); }
+    .component .name {
+      font-weight: 750;
+      font-size: 13px;
+      line-height: 1.4;
+      letter-spacing: -.02em;
+      overflow-wrap: anywhere;
+    }
+    .en {
+      font-weight: 620;
+      color: var(--muted);
+      font-size: .86em;
+    }
+    .component .owns { margin-top: 8px; color: var(--muted); font-size: 11.5px; }
+    .must-pass {
+      margin-top: 18px;
+      padding: 17px 20px;
+      border: 1px solid var(--blue);
+      border-radius: 14px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 730;
+      text-align: center;
+    }
+
+    .flow-select {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .flow-button {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .flow-button.active { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+    .flow-panel[hidden] { display: none; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 22px;
+      counter-reset: flowstep;
+    }
+    .step {
+      position: relative;
+      min-height: 140px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      counter-increment: flowstep;
+    }
+    .step::before {
+      content: counter(flowstep, decimal-leading-zero);
+      display: block;
+      margin-bottom: 10px;
+      color: var(--blue);
+      font: 800 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      top: 50%;
+      right: -18px;
+      color: var(--faint);
+    }
+    .step strong { display: block; font-size: 12.5px; }
+    .step span { display: block; margin-top: 6px; color: var(--muted); font-size: 11.5px; }
+    .flow-rule {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .contract {
+      min-height: 182px;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+    }
+    .contract-name { color: var(--blue); font-weight: 750; font-size: 13px; line-height: 1.4; letter-spacing: -.02em; }
+    .contract p { color: var(--muted); font-size: 11.5px; }
+    .scope-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .scope-list code { padding: 7px 9px; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 920px; font-size: 11.5px; }
+    th, td { padding: 12px 13px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--surface-2); color: var(--muted); font-size: 10.5px; letter-spacing: .04em; }
+    tr:last-child td { border-bottom: 0; }
+    .forbidden-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .forbidden {
+      padding: 13px 15px;
+      border: 1px solid color-mix(in srgb, var(--red) 30%, var(--line));
+      border-radius: 11px;
+      background: var(--red-soft);
+      color: var(--red);
+      font-size: 11.5px;
+      font-weight: 680;
+    }
+    .gates {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--line);
+    }
+    .gate { min-height: 134px; padding: 18px; background: var(--surface); }
+    .gate-no { color: var(--blue); font: 800 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .gate-title { margin-top: 10px; font-weight: 750; font-size: 13px; }
+    .gate-copy { margin-top: 5px; color: var(--muted); font-size: 11.5px; }
+
+    .deployment-card { min-height: 305px; display: flex; flex-direction: column; }
+    .topology {
+      flex: 1;
+      margin: 14px 0;
+      padding: 14px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      color: var(--muted);
+      font: 11px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: pre-line;
+    }
+    .degrade {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      color: var(--amber);
+      font-size: 11.5px;
+      font-weight: 680;
+    }
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .fact { padding: 15px; border-radius: 12px; background: var(--surface-2); }
+    .fact strong { display: block; color: var(--blue); font-size: 12px; }
+    .fact span { color: var(--muted); font-size: 11px; }
+    footer {
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--faint);
+      font-size: 11px;
+    }
+
+    @media (max-width: 1180px) {
+      .g5, .g6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .step::after { display: none; }
+      .facts { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .topbar-inner { flex-wrap: wrap; }
+      .tabs { order: 3; width: 100%; margin: 0; }
+      .view-head { grid-template-columns: 1fr; }
+      .g3, .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .invariant-strip, .gates { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .topbar-inner { padding: 9px 15px; }
+      .wrap { padding: 16px 15px 55px; }
+      .hero { padding: 44px 23px 32px; border-radius: 21px; }
+      h1 { font-size: 40px; }
+      .entry-grid, .g2, .g3, .g4, .g5, .g6, .steps, .forbidden-list, .facts {
+        grid-template-columns: 1fr;
+      }
+      .architecture { padding: 17px 12px; }
+      footer { flex-direction: column; }
+    }
+    @media print {
+      :root {
+        color-scheme: light;
+        --page: #fff;
+        --surface: #fff;
+        --surface-2: #f3f5f8;
+        --surface-3: #eaedf2;
+        --ink: #111827;
+        --muted: #4b5563;
+        --line: #d1d5db;
+        --line-strong: #9ca3af;
+      }
+      .topbar { display: none; }
+      body { background: #fff; }
+      .wrap { max-width: none; padding: 0; }
+      .hero, .card, .architecture { box-shadow: none; }
+      .view[hidden], .flow-panel[hidden] { display: block !important; }
+      .view { break-before: page; }
+      .view:first-of-type { break-before: auto; }
+      .flow-select { display: none; }
+      .component, .card, .gate, .step { break-inside: avoid; }
+      footer { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">AX</span><span>AlphaX × DSH Companion</span></div>
+      <nav class="tabs" role="tablist" aria-label="架构视角">
+        <button class="tab active" id="nav-tab-product" role="tab" aria-selected="true" aria-controls="product" tabindex="0" data-view="product">L1 产品视角（Product）</button>
+        <button class="tab" id="nav-tab-containers" role="tab" aria-selected="false" aria-controls="containers" tabindex="-1" data-view="containers">L2 容器架构（Containers）</button>
+        <button class="tab" id="nav-tab-components" role="tab" aria-selected="false" aria-controls="components" tabindex="-1" data-view="components">L3 能力组件（Components）</button>
+        <button class="tab" id="nav-tab-runtime" role="tab" aria-selected="false" aria-controls="runtime" tabindex="-1" data-view="runtime">运行流程（Runtime Flow）</button>
+        <button class="tab" id="nav-tab-trust" role="tab" aria-selected="false" aria-controls="trust" tabindex="-1" data-view="trust">信任与数据（Trust &amp; Data）</button>
+        <button class="tab" id="nav-tab-deployment" role="tab" aria-selected="false" aria-controls="deployment" tabindex="-1" data-view="deployment">部署形态（Deployment）</button>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="切换到深色主题" aria-pressed="false" title="切换到深色主题">◐</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="pulse"></span> Target Architecture · Design Approved · 2026.08.14</div>
+        <h1>双入口。单一权威。<br>两张隔离的执行图。</h1>
+        <p class="hero-lead">AlphaX Web/App 与 DSH Companion 连接同一个 UserAgent；Companion 只提交命令并渲染安全投影。生产深研究只在 AlphaX 托管 DSH 中执行，金融事实与确定性计算只由 AlphaBase 生成。</p>
+        <div class="invariant-strip">
+          <div class="invariant"><strong>Companion 是薄客户端</strong><span>不接收 RunEnvelope、不实现 AgentRuntime、不成为 Worker、不直连 AlphaBase。</span></div>
+          <div class="invariant"><strong>Managed DSH 是唯一生产 Runtime</strong><span>Pi 仅作为 Provider 能力或离线评测，不承担生产 loop 与故障回退。</span></div>
+          <div class="invariant"><strong>正式结果必须回到 AlphaX</strong><span>runtime output → Adapter → AgentEvent → Control Plane → Final Gate → Commit。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="product" data-panel="product" role="tabpanel" aria-labelledby="nav-tab-product" tabindex="0">
+      <div class="view-head">
+        <div><span class="view-kicker">L1 / PRODUCT</span><h2>一个产品 Agent，两个受控入口</h2></div>
+        <p class="view-intro">双入口共享身份、任务和权威产品状态，但授权与投影策略不同。AlphaX 不依赖 Companion 在线，Companion 也不承载 AlphaX 后端。</p>
+      </div>
+      <div class="architecture">
+        <div class="entry-grid">
+          <article class="entry"><strong>第一方客户端（AlphaX Web / App）</strong><span>第一方完整体验 · 登录会话 · 丰富产品投影</span></article>
+          <article class="entry"><strong>DSH Companion 插件（DSH Companion Plugin）</strong><span>宿主 DSH 内的 scoped remote client · 配对与 capability token</span></article>
+        </div>
+        <div class="arrow">↓ authenticated command / scoped command + safe projection ↓</div>
+        <div class="layer edge"><div class="layer-title">AlphaX 公共边缘（Public Edge）</div><div class="layer-sub">认证 · 配对 · scope · entitlement · 限流 · 幂等 · 事件投影</div></div>
+        <div class="arrow">↓ typed command / authorized projection ↓</div>
+        <div class="layer control">
+          <div class="layer-title">AlphaX 个人投资 Agent OS（Personal Investment Agent OS）</div>
+          <div class="layer-sub">一个 UserAgent · 单一权威状态 · 身份、记忆、议程、政策、审计与最终发布</div>
+          <div class="chips"><span>身份与宪章（Identity &amp; Constitution）</span><span>双层记忆（Two-tier Memory）</span><span>议程（Agenda）</span><span>调度器（Scheduler）</span><span>工作区（Workspace）</span><span>判断（Judgment）</span><span>政策（Policy）</span><span>最终门禁（Final Gate）</span><span>提交（Commit）</span></div>
+        </div>
+        <div class="arrow">↓ RunEnvelope / ControlCommand　　↑ AgentEvent / Proposal ↓</div>
+        <div class="layer runtime"><div class="layer-title">托管 DSH 运行平面（Managed DSH Runtime Plane）</div><div class="layer-sub">唯一生产深研究执行面 · 固定版本 · curated profile · 短期运行上下文</div></div>
+        <div class="arrow">↓ only via AlphaX Financial Tool Gateway ↓</div>
+        <div class="layer base"><div class="layer-title">AlphaBase 确定性金融内核（Deterministic Finance Kernel）</div><div class="layer-sub">金融事实 · 数据口径 · Point-in-time · 版本化计算 · ResultBlock</div></div>
+        <div class="boundary-note">执行图 A：Host DSH → Companion → Public Edge（客户端图）。执行图 B：Control Plane → Managed DSH（生产运行图）。二者没有回调句柄、共享 Session、共享 Tool Runtime 或递归入口。</div>
+      </div>
+      <div class="grid g3" style="margin-top:14px">
+        <article class="card"><span class="badge blue">AlphaX 权威</span><h3>产品与用户状态</h3><p>身份、Constitution、Memory、Agenda、Workspace、Judgment、Policy、Audit 与最终发布。</p></article>
+        <article class="card"><span class="badge purple">Managed DSH 拥有</span><h3>一次运行如何推理</h3><p>Agent loop、streaming、短期 Session、tool dispatch、compaction 与临时 Specialist。</p></article>
+        <article class="card"><span class="badge green">AlphaBase 权威</span><h3>事实与确定性</h3><p>金融对象、数据许可、Provider normalization、数值口径、计算快照与可重放结果。</p></article>
+      </div>
+    </section>
+
+    <section class="view" id="containers" data-panel="containers" role="tabpanel" aria-labelledby="nav-tab-containers" tabindex="0" hidden>
+      <div class="view-head">
+        <div><span class="view-kicker">L2 / CONTAINERS</span><h2>四个安全区，两个客户端信任域</h2></div>
+        <p class="view-intro">即使 PoC 共进程或 Local 同机部署，Public Edge、Control Plane、Managed Runtime 与 AlphaBase 的逻辑端口、服务身份和禁止路径仍必须保持。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <span class="badge amber">客户端信任域（Client Trust Domains）</span>
+          <h3>第一方客户端 + 不可信宿主（First-party Client + Untrusted Host）</h3>
+          <ul>
+            <li><strong>第一方客户端（AlphaX Web / App）：</strong>第一方产品会话，经 FirstPartyGateway 进入。</li>
+            <li><strong>宿主 DSH（Host DSH）：</strong>用户或第三方控制，可安装社区插件，整体按不可信处理。</li>
+            <li><strong>DSH Companion 插件（DSH Companion Plugin）：</strong>宿主内薄客户端，仅保存设备凭据、cursor 与 stale cache。</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="badge cyan">公共安全区（Public Security Zone）</span>
+          <h3>AlphaX 公共边缘（Public Edge）</h3>
+          <p>终止公网客户端访问，完成第一方 session 或 Companion 配对/token 认证，执行 schema、scope、资源归属、entitlement、rate limit、幂等和字段白名单投影。</p>
+        </article>
+        <article class="card">
+          <span class="badge blue">权威业务区（Authoritative Business Zone）</span>
+          <h3>AlphaX Agent 控制平面（Agent Control Plane）</h3>
+          <p>创建任务和不可变 RunEnvelope；组装最小 ContextPack；控制政策、预算、工具与提交；保存 Product、Memory、Runtime、Evidence/Audit/Eval 权威记录。</p>
+        </article>
+        <article class="card">
+          <span class="badge purple">短期推理区（Ephemeral Reasoning Zone）</span>
+          <h3>托管 DSH 运行平面（Managed DSH Runtime Plane）</h3>
+          <p>受管 Worker Pool 执行生产深研究。无入站公网访问、无 AlphaX 数据库访问、无任意 Shell/HTTP/MCP；只能使用本 Run grant 和审核 Tool Catalog。</p>
+        </article>
+        <article class="card">
+          <span class="badge green">确定性金融区（Deterministic Finance Zone）</span>
+          <h3>AlphaBase 服务（AlphaBase Service）</h3>
+          <p>经服务身份接收去用户意图的 typed request，服务端访问 licensed data，生成 Fact、Source、CalculationSnapshot 与 ResultBlock。</p>
+        </article>
+        <article class="card">
+          <span class="badge red">外部提供者（External Providers）</span>
+          <h3>外部模型、数据与通知（External Providers）</h3>
+          <p>Managed DSH 仅经 <code>llm-pi-ai</code> 访问批准模型；AlphaBase 服务端访问许可数据；AlphaX 根据用户偏好发送通知。Pi Agent loop 只做离线评测。</p>
+        </article>
+      </div>
+      <div class="must-pass">生产结果唯一回程：Managed DSH runtime output → AgentRuntime Adapter → ordered AgentEvent / Proposal → AlphaX Control Plane → Final Answer Gate → Projection &amp; Commit</div>
+    </section>
+
+    <section class="view" id="components" data-panel="components" role="tabpanel" aria-labelledby="nav-tab-components" tabindex="0" hidden>
+      <div class="view-head">
+        <div><span class="view-kicker">L3 / CAPABILITY COMPONENTS</span><h2>从入口到事实内核的能力地图</h2></div>
+        <p class="view-intro">每个组件只拥有一段窄职责。客户端合同、运行时合同、金融工具合同分层演进，任何一层都不能透传绕过下一层的控制。</p>
+      </div>
+
+      <div class="component-group">
+        <div class="group-head"><h3>DSH Companion 插件（DSH Companion Plugin）· 6 个组件</h3><p>本地上下文和宿主插件输出均视为不可信输入</p></div>
+        <div class="grid g6">
+          <article class="card compact component"><div class="name">配对客户端（PairingClient）</div><div class="owns">发起配对、展示确认码、保存设备级凭据；不能代替用户确认或取得全局长期凭据。</div></article>
+          <article class="card compact component"><div class="name">命令适配器（CommandAdapter）</div><div class="owns">把宿主调用净化为 AlphaCommand / FeedbackCommand；不能构造 RunEnvelope。</div></article>
+          <article class="card compact component"><div class="name">远程工具客户端（RemoteToolClient）</div><div class="owns">创建、查询、控制获授权任务；不访问 AgentRuntime、内部工具或 AlphaBase。</div></article>
+          <article class="card compact component"><div class="name">事件流客户端（EventStreamClient）</div><div class="owns">按 opaque cursor 恢复安全投影；不订阅原始 AgentEvent 与 telemetry。</div></article>
+          <article class="card compact component"><div class="name">产物渲染器（ArtifactRenderer）</div><div class="owns">渲染 Workspace / Artifact 投影；本地输出不等于已提交产品状态。</div></article>
+          <article class="card compact component"><div class="name">兼容性诊断（CompatibilityDiagnostics）</div><div class="owns">检查协议、scope、功能开关与宿主版本；不扩大 scope 或绕过门禁。</div></article>
+        </div>
+      </div>
+
+      <div class="component-group">
+        <div class="group-head"><h3>AlphaX 公共边缘（Public Edge）· 双入口组件</h3><p>Companion 侧 5 个组件 + 第一方独立网关</p></div>
+        <div class="grid g6">
+          <article class="card compact component edge-c"><div class="name">第一方网关（FirstPartyGateway）</div><div class="owns">终止第一方产品会话；执行 CSRF / 重放防护、资源归属检查与产品授权后路由 Web/App API。</div></article>
+          <article class="card compact component edge-c"><div class="name">设备配对（DevicePairing）</div><div class="owns">短时、一次性用户确认；设备与登录用户绑定，可撤销并防钓鱼展示。</div></article>
+          <article class="card compact component edge-c"><div class="name">能力令牌服务（CapabilityTokenService）</div><div class="owns">签发轮换 token；绑定 user、device、audience、scope、expiry、protocol。</div></article>
+          <article class="card compact component edge-c"><div class="name">Companion 接口（CompanionAPI）</div><div class="owns">版本化命令与查询；schema、资源归属与 idempotency 校验。</div></article>
+          <article class="card compact component edge-c"><div class="name">权益与限流（EntitlementRateLimit）</div><div class="owns">套餐、功能、并发、预算、滥用判断；fail closed，不创建半成品任务。</div></article>
+          <article class="card compact component edge-c"><div class="name">事件投影（EventProjection）</div><div class="owns">内部事件转最小安全投影；字段白名单、cursor 恢复与 user/device/task 隔离。</div></article>
+        </div>
+      </div>
+
+      <div class="component-group">
+        <div class="group-head"><h3>AlphaX Agent 控制平面（Agent Control Plane）· 核心模块</h3><p>唯一业务权威域</p></div>
+        <div class="grid g4">
+          <article class="card compact component"><div class="name">第一方 API / 鉴权（First-party API / Auth）</div><div class="owns">第一方会话、产品授权、CSRF / 重放防护与资源归属。</div></article>
+          <article class="card compact component"><div class="name">用户 Agent 身份与宪章（UserAgent Identity &amp; Constitution）</div><div class="owns">Agent 身份、使命、风险边界、模型策略、能力与 policy 版本。</div></article>
+          <article class="card compact component"><div class="name">双层记忆（Two-tier Memory）</div><div class="owns">用户权威记忆只由确认写入；Agent 派生记忆有来源、置信度、TTL 与回滚。</div></article>
+          <article class="card compact component"><div class="name">议程与主动规划（Agenda &amp; Proactive Planner）</div><div class="owns">证据缺口、反方、监测、到期复盘和建议任务的权威优先队列。</div></article>
+          <article class="card compact component"><div class="name">持久任务调度器（Durable Task Scheduler）</div><div class="owns">去重、lease、超时、取消、重试、公平调度、预算、dead-letter 与映射。</div></article>
+          <article class="card compact component"><div class="name">上下文组装器（ContextAssembler）</div><div class="owns">按任务组装可审计的最小 ContextPack；不让 DSH 搜库或加载全部历史。</div></article>
+          <article class="card compact component"><div class="name">Agent 运行时适配器（AgentRuntime Adapter）</div><div class="owns">窄接口 submit / control / events；RunEnvelope 下行，AgentEvent 有序上行。</div></article>
+          <article class="card compact component"><div class="name">金融工具网关（Financial Tool Gateway）</div><div class="owns">typed tool 授权、目的、预算、cutoff、审计、PII 最小化和结果整形。</div></article>
+          <article class="card compact component"><div class="name">政策 / 能力 / 预算（Policy / Capability / Budget）</div><div class="owns">工具、模型、数据、子 Agent、时间、并发、预算与 Advisory 开关。</div></article>
+          <article class="card compact component"><div class="name">金融校验 / 最终门禁（Financial Verifier / Final Gate）</div><div class="owns">验证 schema、数值、单位、Claim→Fact→Source、时效、许可、PII 与合规。</div></article>
+          <article class="card compact component"><div class="name">投影与提交（Projection &amp; Commit）</div><div class="owns">将通过验证的 Proposal 幂等提交为产品状态，并生成渠道安全投影。</div></article>
+          <article class="card compact component"><div class="name">权威存储（Authoritative Stores）</div><div class="owns">Product、Memory、Runtime、Evidence / Audit / Eval 四类存储。</div></article>
+        </div>
+      </div>
+
+      <div class="component-group">
+        <div class="group-head"><h3>托管 DSH 运行平面（Managed DSH Runtime Plane）</h3><p>唯一生产深研究 Runtime；运行事实不是长期业务真相</p></div>
+        <div class="grid g6">
+          <article class="card compact component runtime-c"><div class="name">审核运行配置（Curated Runtime Profile）</div><div class="owns">固定 DSH、adapter、prompt、tool schema、插件 hash、网络与回滚版本。</div></article>
+          <article class="card compact component runtime-c"><div class="name">Agent 循环（Agent Loop）</div><div class="owns">turn / step、streaming、followup、steer、cancel 与 context recovery。</div></article>
+          <article class="card compact component runtime-c"><div class="name">工具运行时（Tool Runtime）</div><div class="owns">schema 验证与 dispatch；金融工具只发往 AlphaX Gateway。</div></article>
+          <article class="card compact component runtime-c"><div class="name">会话 / 压缩 / 持久化（Session / Compaction / Persistence）</div><div class="owns">短期 Session、运行级 persistence 与 narrative compaction；权威对象始终按引用重注入，运行存储不替代业务权威。</div></article>
+          <article class="card compact component runtime-c"><div class="name">临时专家（Ephemeral Specialists）</div><div class="owns">临时研究、组合、反方、核查与批评角色；无长期人格和提交权。</div></article>
+          <article class="card compact component runtime-c"><div class="name">模型适配器 / llm-pi-ai（Provider Adapter / llm-pi-ai）</div><div class="owns">访问批准模型 Provider；Pi 只提供模型适配能力，Pi loop 不实现生产 AgentRuntime。</div></article>
+          <article class="card compact component runtime-c"><div class="name">运行遥测（Runtime Telemetry）</div><div class="owns">采集脱敏运行事件、用量、错误与 profile 版本；只上报 Control Plane Runtime / Audit Stores。</div></article>
+        </div>
+      </div>
+
+      <div class="component-group">
+        <div class="group-head"><h3>AlphaBase 服务（AlphaBase Service）</h3><p>无用户感知、无产品意图的确定性金融内核</p></div>
+        <div class="grid g5">
+          <article class="card compact component base-c"><div class="name">认证服务接口（Authenticated Service Interface）</div><div class="owns">服务身份、版本化 schema；拒绝 userId 与产品状态反查。</div></article>
+          <article class="card compact component base-c"><div class="name">研究引擎（ResearchEngine）</div><div class="owns">QueryPlan、证券解析、交易日历、point-in-time 与确定性研究编排。</div></article>
+          <article class="card compact component base-c"><div class="name">行情数据（MarketData）</div><div class="owns">Provider normalization、许可、时效、复权与 fixture replay。</div></article>
+          <article class="card compact component base-c"><div class="name">版本化分析（Versioned Analytics）</div><div class="owns">收益、回撤、Beta、Sharpe、估值、Decimal、币种、单位和口径。</div></article>
+          <article class="card compact component base-c"><div class="name">证据对象（Evidence Objects）</div><div class="owns">Fact、SourceRef、CalculationSnapshot、ResultBlock 的创建与版本化。</div></article>
+        </div>
+      </div>
+      <div class="must-pass">Managed DSH 的任何 Artifact / Memory / NextTask / Monitor / Judgment / Advisory 输出，都只能作为 AgentEvent / Proposal 经 Adapter 返回 Control Plane，再进入 Final Gate；DSH、Companion 与 AlphaBase 均无产品 commit 权。</div>
+    </section>
+
+    <section class="view" id="runtime" data-panel="runtime" role="tabpanel" aria-labelledby="nav-tab-runtime" tabindex="0" hidden>
+      <div class="view-head">
+        <div><span class="view-kicker">RUNTIME FLOW</span><h2>四类端到端流程，同一提交闭环</h2></div>
+        <p class="view-intro">选择流程查看主路径。所有深研究都由 Control Plane 创建 RunEnvelope，所有正式结果都经 Adapter、AgentEvent、Final Gate 和权威提交返回客户端。</p>
+      </div>
+      <div class="flow-select" role="tablist" aria-label="端到端流程">
+        <button class="flow-button active" id="flow-tab-first" role="tab" aria-selected="true" aria-controls="flow-first" tabindex="0" data-flow="first">第一方请求（First-party Request）</button>
+        <button class="flow-button" id="flow-tab-companion" role="tab" aria-selected="false" aria-controls="flow-companion" tabindex="-1" data-flow="companion">Companion 请求（Companion Request）</button>
+        <button class="flow-button" id="flow-tab-proactive" role="tab" aria-selected="false" aria-controls="flow-proactive" tabindex="-1" data-flow="proactive">主动任务（Proactive Task）</button>
+        <button class="flow-button" id="flow-tab-finance" role="tab" aria-selected="false" aria-controls="flow-finance" tabindex="-1" data-flow="finance">确定性金融调用（Deterministic Finance Call）</button>
+      </div>
+      <div class="flow-panel" id="flow-first" role="tabpanel" aria-labelledby="flow-tab-first" tabindex="0" data-flow-panel="first">
+        <div class="steps">
+          <div class="step"><strong>用户 → Web/App</strong><span>提交研究请求或反馈，携带第一方登录会话。</span></div>
+          <div class="step"><strong>Public Edge → Control Plane</strong><span>认证、授权、去重并创建 AgentTask。</span></div>
+          <div class="step"><strong>Context → Adapter → Managed DSH</strong><span>组装最小 ContextPack，创建 RunEnvelope 并 submit。</span></div>
+          <div class="step"><strong>runtime output → Adapter → Control Plane</strong><span>AgentRuntime Adapter 将输出规范化为有序 AgentEvent / Proposal 并返回 AlphaX Control Plane。</span></div>
+          <div class="step"><strong>Final Gate → Projection / Commit</strong><span>Control Plane 验证后幂等提交权威状态，返回第一方产品投影。</span></div>
+        </div>
+        <div class="flow-rule">完整回程：runtime output → AgentRuntime Adapter → AgentEvent / Proposal → AlphaX Control Plane → Final Answer Gate → Projection / Commit。若请求由确定性快路径完成、不启动 Runtime，Control Plane 明确记录 Runtime / Adapter / AgentEvent 不适用，结果仍进入 Final Gate → Projection / Commit，不形成旁路。</div>
+      </div>
+      <div class="flow-panel" id="flow-companion" role="tabpanel" aria-labelledby="flow-tab-companion" tabindex="0" data-flow-panel="companion" hidden>
+        <div class="steps">
+          <div class="step"><strong>Host DSH → Companion</strong><span>用户调用远程 AlphaX tool；参数按不可信输入净化。</span></div>
+          <div class="step"><strong>AlphaCommand → Public Edge</strong><span>token、scope、entitlement、rate、resource、idempotency 校验。</span></div>
+          <div class="step"><strong>Control Plane → AgentTaskHandle</strong><span>接受产品任务；handle 不代表 DSH Run 已启动。</span></div>
+          <div class="step"><strong>Managed DSH → Adapter → Control Plane</strong><span>RunEnvelope 仅由 Control Plane 创建；runtime output 经 Adapter 形成 AgentEvent / Proposal 后返回。</span></div>
+          <div class="step"><strong>Final Gate → Projection / Commit</strong><span>Control Plane 验证并提交，再由 EventProjection 返回 cursor 流供 Companion 渲染。</span></div>
+        </div>
+        <div class="flow-rule">完整回程：runtime output → AgentRuntime Adapter → AgentEvent / Proposal → AlphaX Control Plane → Final Answer Gate → Projection / Commit。若命令仅查询已提交投影或被 policy 拒绝，Runtime 链明确短路为不适用，由 Control Plane 直接返回现有投影或拒绝结果；不得伪造 AgentEvent 或绕过提交语义。</div>
+      </div>
+      <div class="flow-panel" id="flow-proactive" role="tabpanel" aria-labelledby="flow-tab-proactive" tabindex="0" data-flow-panel="proactive" hidden>
+        <div class="steps">
+          <div class="step"><strong>Event / Schedule / Monitor</strong><span>事件、日历、监测或到期复盘触发任务。</span></div>
+          <div class="step"><strong>Scheduler</strong><span>去重、优先级、policy、budget、lease 与 task 创建。</span></div>
+          <div class="step"><strong>Adapter → Managed DSH</strong><span>提交 RunEnvelope；Companion 是否在线与运行无关。</span></div>
+          <div class="step"><strong>runtime output → Adapter → Control Plane</strong><span>Adapter 生成有序 AgentEvent / Proposal，Control Plane 接收 Artifact、MemoryDelta 与 NextTask 提案。</span></div>
+          <div class="step"><strong>Final Gate → Projection / Commit</strong><span>验证并提交权威状态，再按偏好通知和生成客户端投影。</span></div>
+        </div>
+        <div class="flow-rule">完整回程：runtime output → AgentRuntime Adapter → AgentEvent / Proposal → AlphaX Control Plane → Final Answer Gate → Projection / Commit。若触发器经去重、预算或 policy 判定无需启动 Runtime，Scheduler 明确结束或重排任务，不产生 runtime output；任何状态变化仍由 Control Plane 按领域规则提交。</div>
+      </div>
+      <div class="flow-panel" id="flow-finance" role="tabpanel" aria-labelledby="flow-tab-finance" tabindex="0" data-flow-panel="finance" hidden>
+        <div class="steps">
+          <div class="step"><strong>Managed DSH → Tool Gateway</strong><span>发送 typed call、run grant、purpose、cutoff 与 idempotency key。</span></div>
+          <div class="step"><strong>Policy / Budget</strong><span>按 user、task、purpose、capability 与预算二次授权。</span></div>
+          <div class="step"><strong>Gateway → AlphaBase</strong><span>PII 最小化后以服务身份调用，不传用户业务意图。</span></div>
+          <div class="step"><strong>ResultBlock → Runtime → Adapter</strong><span>结果回 Tool Runtime；runtime output 经 Adapter 形成 AgentEvent / Proposal 返回 Control Plane。</span></div>
+          <div class="step"><strong>Final Gate → Projection / Commit</strong><span>核验数值、引用、freshness 与叙述忠实性后，再生成投影或提交。</span></div>
+        </div>
+        <div class="flow-rule">完整回程：runtime output → AgentRuntime Adapter → AgentEvent / Proposal → AlphaX Control Plane → Final Answer Gate → Projection / Commit。该图描述 Runtime 内工具调用；若 AlphaX 确定性快路径直接调用 AlphaBase，则 Managed DSH / Adapter / AgentEvent 明确不适用，AlphaBase 结果仍返回 Control Plane 并经过同一 Final Gate → Projection / Commit。</div>
+      </div>
+
+      <div class="view-head" style="margin-top:48px">
+        <div><span class="view-kicker">CONTRACT LAYERS</span><h2 style="font-size:32px">客户端合同与运行时合同不透传</h2></div>
+        <p class="view-intro">Public Edge 将命令翻译为产品任务，将内部状态投影为安全事件；它不能把客户端结构当 RunEnvelope，也不能把原始 AgentEvent 交给 Companion。</p>
+      </div>
+      <div class="grid g4">
+        <article class="contract"><div class="contract-name">配对授权（CompanionPairingGrant）</div><p>pairingId<br>userConfirmationCode<br>devicePublicKey<br>requestedScopes<br>expiresAt</p></article>
+        <article class="contract"><div class="contract-name">能力令牌（CompanionCapabilityToken）</div><p>tokenId · userId · deviceId<br>audience · scopes<br>issuedAt · expiresAt<br>protocolVersion</p></article>
+        <article class="contract"><div class="contract-name">Alpha 命令（AlphaCommand）</div><p>commandId · type · objective<br>workspaceRef? · clientContext?<br>idempotencyKey<br>protocolVersion</p></article>
+        <article class="contract"><div class="contract-name">任务句柄（AgentTaskHandle）</div><p>taskId · agentId · status<br>createdAt · eventCursor<br>allowedControls</p></article>
+        <article class="contract"><div class="contract-name">事件投影（AgentEventProjection）</div><p>taskId · sequence · type<br>occurredAt · safeSummary<br>progress? · artifactRefs?<br>resumableCursor</p></article>
+        <article class="contract"><div class="contract-name">工作区投影（WorkspaceProjection）</div><p>workspaceId · version<br>title · status · objectRefs<br>judgmentSummaries<br>artifactRefs</p></article>
+        <article class="contract"><div class="contract-name">产物投影（ArtifactProjection）</div><p>artifactId · version · kind<br>status · title · safeContent<br>citations · freshness</p></article>
+        <article class="contract"><div class="contract-name">反馈命令（FeedbackCommand）</div><p>commandId · targetType · targetId<br>rating? · correction?<br>disposition?<br>idempotencyKey</p></article>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <h3>V1 能力范围（Capability Scopes）</h3>
+        <div class="scope-list">
+          <code>workspace:read</code><code>task:create</code><code>task:read</code><code>task:control</code><code>feedback:write</code>
+        </div>
+        <p class="small">明确不提供 <code>memory:*</code>、<code>alphabase:*</code>、<code>runtime:*</code>、<code>admin:*</code> 或任意插件执行 scope。scope 只能在 AlphaX 第一方界面由用户确认。</p>
+      </div>
+    </section>
+
+    <section class="view" id="trust" data-panel="trust" role="tabpanel" aria-labelledby="nav-tab-trust" tabindex="0" hidden>
+      <div class="view-head">
+        <div><span class="view-kicker">TRUST &amp; DATA</span><h2>权威存储、信任边界与禁止路径</h2></div>
+        <p class="view-intro">DSH Session 是运行事实，不是业务数据库；投影是安全视图，不是权威副本；Proposal 是候选输入，不是已提交状态。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>数据 / 动作</th><th>权威组件</th><th>Companion 可见性</th><th>Managed DSH 权限</th><th>AlphaBase 权限</th></tr></thead>
+          <tbody>
+            <tr><td>Identity / Constitution / Policy</td><td>AlphaX Control Plane</td><td>最小投影</td><td>Run 内只读快照</td><td>无</td></tr>
+            <tr><td>User authoritative Memory</td><td>AlphaX Memory Store</td><td>不直接可见</td><td>ContextPack 最小只读片段</td><td>无</td></tr>
+            <tr><td>Agent-derived Memory</td><td>AlphaX Memory Store</td><td>产品开放时可见安全摘要</td><td>仅 Proposal</td><td>无</td></tr>
+            <tr><td>Agenda / Task / Run lifecycle</td><td>Runtime Store / Scheduler</td><td>scope 内 handle 与投影</td><td>Run 事件与 Proposal</td><td>无</td></tr>
+            <tr><td>Workspace / Judgment / Artifact / Advisory</td><td>AlphaX Product Store</td><td>scope 内投影</td><td>仅 Proposal / Draft</td><td>无</td></tr>
+            <tr><td>Runtime Session / compaction</td><td>Managed DSH Runtime Store</td><td>不可见</td><td>运行期读写</td><td>无</td></tr>
+            <tr><td>Fact / Source / Calculation / ResultBlock</td><td>AlphaBase</td><td>经 Artifact 投影</td><td>经 Gateway 调用并读取</td><td>创建与版本化</td></tr>
+            <tr><td>Evidence / Audit / Eval</td><td>AlphaX stores（引用 AlphaBase）</td><td>允许的 citation 投影</td><td>写 telemetry，不提交账本</td><td>提供确定性证据对象</td></tr>
+            <tr><td>产品状态 commit / final publication</td><td>AlphaX Commit / Final Gate</td><td>不可直接执行</td><td>不可直接执行</td><td>不可执行</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g4" style="margin-top:14px">
+        <article class="card"><span class="badge blue">产品存储（Product Store）</span><p>用户、Portfolio、Workspace、Judgment、Premise、Review、Monitor、Artifact、Advisory、通知状态。</p></article>
+        <article class="card"><span class="badge purple">记忆存储（Memory Store）</span><p>用户权威记忆、Agent 派生记忆、版本、来源、置信度、TTL、衰减、反馈与回滚。</p></article>
+        <article class="card"><span class="badge cyan">运行存储（Runtime Store）</span><p>AgentTask、AgentRun、DSH Session 映射、状态、预算、lease、重试和诊断。</p></article>
+        <article class="card"><span class="badge green">证据 / 审计 / 评测（Evidence / Audit / Eval）</span><p>来源与计算快照、Artifact hash、身份政策与展示记录、golden set 和安全成本回归。</p></article>
+      </div>
+
+      <div class="view-head" style="margin-top:46px">
+        <div><span class="view-kicker">FORBIDDEN PATHS</span><h2 style="font-size:32px">不是弱约定，而是必须失败的路径</h2></div>
+        <p class="view-intro">同机部署也不能打开这些捷径。检测到内部 audience token、反向 endpoint 或递归标记时，立即拒绝并审计。</p>
+      </div>
+      <div class="forbidden-list">
+        <div class="forbidden">× Companion → AgentRuntime / Managed DSH / AlphaBase / Product Store / Memory Store</div>
+        <div class="forbidden">× Host DSH / 社区插件 → Managed Session / Tool Runtime / Specialist / telemetry</div>
+        <div class="forbidden">× Managed DSH → Companion / Host DSH / 社区插件 / Public Edge 客户端回调</div>
+        <div class="forbidden">× AlphaBase → AlphaX 用户状态反查，或接收 userId / 产品业务意图</div>
+        <div class="forbidden">× Projection / Proposal / DSH free text → 直接产品 commit 或 final publication</div>
+        <div class="forbidden">× Pi Agent loop / Host DSH → 生产故障回退或替代 Managed DSH Worker</div>
+      </div>
+
+      <div class="view-head" style="margin-top:46px">
+        <div><span class="view-kicker">PLUGIN GOVERNANCE</span><h2 style="font-size:32px">插件进入金融 Profile 前的九道门</h2></div>
+        <p class="view-intro">Host community plugin 永不透传到 Managed Runtime。只有审核、固定版本并归入 curated profile 的 AlphaX plugin 才能进入指定生产 Session。</p>
+      </div>
+      <div class="gates">
+        <article class="gate"><div class="gate-no">GATE 01</div><div class="gate-title">来源与版本锁（Source &amp; Version Pin）</div><div class="gate-copy">固定 Commit / Tag、来源、签名或内容 hash，记录 DSH 兼容快照。</div></article>
+        <article class="gate"><div class="gate-no">GATE 02</div><div class="gate-title">许可证 / SBOM（License / SBOM）</div><div class="gate-copy">审查许可证、依赖、构建脚本与供应链风险。</div></article>
+        <article class="gate"><div class="gate-no">GATE 03</div><div class="gate-title">能力清单（Capability Manifest）</div><div class="gate-copy">声明工具、网络、文件、环境变量、secret、模型与并发需求。</div></article>
+        <article class="gate"><div class="gate-no">GATE 04</div><div class="gate-title">数据分类（Data Classification）</div><div class="gate-copy">核验 PII、持仓、判断、Evidence、许可数据的最小化与保留。</div></article>
+        <article class="gate"><div class="gate-no">GATE 05</div><div class="gate-title">沙箱 / 注入测试（Sandbox / Injection Tests）</div><div class="gate-copy">隔离环境执行越权、prompt injection、泄漏、故障与资源滥用测试。</div></article>
+        <article class="gate"><div class="gate-no">GATE 06</div><div class="gate-title">合同 + 金融黄金集（Contract + Finance Golden Set）</div><div class="gate-copy">通过 typed contract、确定性数值、引用、时效和叙述忠实性回归。</div></article>
+        <article class="gate"><div class="gate-no">GATE 07</div><div class="gate-title">兼容矩阵（Compatibility Matrix）</div><div class="gate-copy">验证 DSH、Provider、Tool schema、OS 与其他 curated plugin 组合。</div></article>
+        <article class="gate"><div class="gate-no">GATE 08</div><div class="gate-title">可观测与数据保留（Observability &amp; Retention）</div><div class="gate-copy">事件、错误、资源、数据访问、版本可追踪，telemetry 必须脱敏。</div></article>
+        <article class="gate"><div class="gate-no">GATE 09</div><div class="gate-title">金丝雀 / 回滚 / 熔断（Canary / Rollback / Kill Switch）</div><div class="gate-copy">按 cohort 放量；可撤销 profile、阻止新 Run、隔离 Session 并回滚。</div></article>
+      </div>
+    </section>
+
+    <section class="view" id="deployment" data-panel="deployment" role="tabpanel" aria-labelledby="nav-tab-deployment" tabindex="0" hidden>
+      <div class="view-head">
+        <div><span class="view-kicker">DEPLOYMENT</span><h2>Cloud、Companion、Local 三种形态</h2></div>
+        <p class="view-intro">“Managed”表示由 AlphaX distribution、profile 与 policy 管理，不等于必须运行在公有云。三种形态必须通过同一 authority、contract 与 forbidden-path 测试。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card deployment-card">
+          <span class="badge blue">ALPHAX CLOUD</span><h3>完整托管产品（AlphaX Cloud）</h3>
+          <div class="topology">Internet
+├─ Web / App ───────┐
+└─ Companion ───────┴→ Public Edge
+                         ↓
+                  Control Plane + Stores
+                    ├→ Managed DSH Pool
+                    └→ Tool Gateway → AlphaBase</div>
+          <div class="degrade">降级：Managed DSH 不可用时，快路径与已有产品状态继续；深研究排队或确定性失败，不切 Pi / Host DSH。</div>
+        </article>
+        <article class="card deployment-card">
+          <span class="badge cyan">COMPANION CHANNEL</span><h3>用户设备上的薄客户端（Companion Channel）</h3>
+          <div class="topology">User-controlled Device
+└─ Host DSH + Community Plugins
+   └─ DSH Companion
+      └─ HTTPS + scoped token
+         → AlphaX Public Edge
+
+无 Worker · 无 AlphaBase · 无权威 Memory 副本</div>
+          <div class="degrade">降级：离线缓存标记 stale；同一 idempotency key 重试；按 cursor 恢复。版本不兼容时只读诊断，不直连内部 API。</div>
+        </article>
+        <article class="card deployment-card">
+          <span class="badge green">ALPHAX LOCAL</span><h3>同一受控环境，边界不变（AlphaX Local）</h3>
+          <div class="topology">AlphaX Local Distribution
+├─ First-party Client + loopback Edge
+├─ Control Plane + authoritative stores
+├─ AlphaX-managed DSH Worker
+└─ AlphaBase + approved local adapters
+
+Optional Host DSH → Companion → LAN / loopback Edge</div>
+          <div class="degrade">降级：本机进程故障按服务边界恢复；Companion 仍不是 Worker，两张 DSH 执行图仍无回调、递归或共享 Session。</div>
+        </article>
+      </div>
+
+      <div class="view-head" style="margin-top:46px">
+        <div><span class="view-kicker">FAILURE MODES</span><h2 style="font-size:32px">故障不能改变权责</h2></div>
+        <p class="view-intro">每条降级路径都保持产品状态、运行状态和金融事实的权威归属，禁止以“临时可用”为由打开旁路。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card"><span class="badge amber">Companion 离线</span><p>主动任务、Managed Run、Web/App 与通知继续。cursor 有效则 at-least-once 恢复并按 task + sequence 去重；过期则重取权威快照。</p></article>
+        <article class="card"><span class="badge red">Token 泄漏 / 撤销</span><p>命令与事件流立即 fail closed 并审计。既有任务按 AlphaX policy 继续、取消或等待处置；token 不进入 prompt、日志或 Artifact。</p></article>
+        <article class="card"><span class="badge amber">Public Edge 不可用</span><p>Companion 显示诊断，不降级到 Runtime、AlphaBase 或内部 API。第一方内部流量与主动任务是否受影响按实际基础设施报告。</p></article>
+        <article class="card"><span class="badge red">Managed DSH 崩溃</span><p>Scheduler 回收 lease，按 policy 新建 Run 恢复或确定性失败；tool 与 commit 幂等，replay 不重复 Memory、通知或 Advisory。</p></article>
+        <article class="card"><span class="badge purple">Profile 被撤销</span><p>停止分配新 Run，隔离受影响 Session，回滚到已批准 profile。处置不依赖 Companion 升级。</p></article>
+        <article class="card"><span class="badge green">Context compaction</span><p>只压缩 narrative；Fact、Evidence、Calculation、Memory 与 Approval 按引用重注入，summary 永不成为唯一副本。</p></article>
+      </div>
+      <div class="facts">
+        <div class="fact"><strong>网络</strong><span>Managed Worker 无入站公网；服务身份 + 最小 ACL。</span></div>
+        <div class="fact"><strong>持久性</strong><span>Scheduler、lease、cursor、idempotency 使用 durable state。</span></div>
+        <div class="fact"><strong>发布</strong><span>runtime profile canary、cohort 放量、一键回滚。</span></div>
+        <div class="fact"><strong>兼容</strong><span>Public contracts 与 AgentRuntime contracts 独立版本化。</span></div>
+      </div>
+    </section>
+
+    <footer>
+      <div>AlphaX × DSH Companion · 详细目标架构 · 2026-08-14</div>
+      <div>依据：ADR 0007 · Agent OS Target Architecture · Task 3</div>
+    </footer>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById("themeToggle");
+      const tabs = [...document.querySelectorAll("[data-view]")];
+      const panels = [...document.querySelectorAll("[data-panel]")];
+      const flowButtons = [...document.querySelectorAll("[data-flow]")];
+      const flowPanels = [...document.querySelectorAll("[data-flow-panel]")];
+
+      try {
+        const stored = localStorage.getItem("alphax-architecture-theme");
+        if (stored === "dark" || stored === "light") root.dataset.theme = stored;
+        else if (window.matchMedia("(prefers-color-scheme: dark)").matches) root.dataset.theme = "dark";
+      } catch (_) {
+        root.dataset.theme = "light";
+      }
+
+      function syncThemeButton() {
+        const dark = root.dataset.theme === "dark";
+        const label = dark ? "切换到浅色主题" : "切换到深色主题";
+        themeToggle.setAttribute("aria-pressed", String(dark));
+        themeToggle.setAttribute("aria-label", label);
+        themeToggle.title = label;
+      }
+
+      syncThemeButton();
+      themeToggle.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        syncThemeButton();
+        try { localStorage.setItem("alphax-architecture-theme", root.dataset.theme); } catch (_) {}
+      });
+
+      function selectView(name, updateHash = true) {
+        const selected = tabs.find((tab) => tab.dataset.view === name) || tabs[0];
+        tabs.forEach((tab) => {
+          const active = tab === selected;
+          tab.classList.toggle("active", active);
+          tab.setAttribute("aria-selected", String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== selected.dataset.view; });
+        if (updateHash) history.replaceState(null, "", `#${selected.dataset.view}`);
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectView(tab.dataset.view));
+        tab.addEventListener("keydown", (event) => {
+          if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          let next;
+          if (event.key === "Home") next = tabs[0];
+          else if (event.key === "End") next = tabs[tabs.length - 1];
+          else {
+            const offset = event.key === "ArrowRight" ? 1 : -1;
+            next = tabs[(index + offset + tabs.length) % tabs.length];
+          }
+          selectView(next.dataset.view);
+          next.focus();
+        });
+      });
+
+      function selectFlow(name) {
+        const selected = flowButtons.find((button) => button.dataset.flow === name) || flowButtons[0];
+        flowButtons.forEach((button) => {
+          const active = button === selected;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", String(active));
+          button.tabIndex = active ? 0 : -1;
+        });
+        flowPanels.forEach((panel) => { panel.hidden = panel.dataset.flowPanel !== selected.dataset.flow; });
+      }
+
+      flowButtons.forEach((button, index) => {
+        button.addEventListener("click", () => selectFlow(button.dataset.flow));
+        button.addEventListener("keydown", (event) => {
+          if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+          event.preventDefault();
+          let next;
+          if (event.key === "Home") next = flowButtons[0];
+          else if (event.key === "End") next = flowButtons[flowButtons.length - 1];
+          else {
+            const forward = event.key === "ArrowRight" || event.key === "ArrowDown";
+            const offset = forward ? 1 : -1;
+            next = flowButtons[(index + offset + flowButtons.length) % flowButtons.length];
+          }
+          selectFlow(next.dataset.flow);
+          next.focus();
+        });
+      });
+
+      const initialView = location.hash.slice(1);
+      selectView(panels.some((panel) => panel.dataset.panel === initialView) ? initialView : "product", false);
+      window.addEventListener("hashchange", () => selectView(location.hash.slice(1), false));
+    })();
+  </script>
+</body>
+</html>

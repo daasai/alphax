@@ -1,12 +1,15 @@
 ---
 name: "speckit-specify"
 description: "Create or update the feature specification from a natural language feature description."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
   source: "templates/commands/specify.md"
 ---
 
+## 输出语言（Alpha 项目覆盖）
+
+- 默认以简体中文生成规格、验收场景、需求清单和完成报告。
+- 保留命令、路径、ID、代码标识符、协议枚举和机器字段原文；英文模板标题与说明应翻译为中文。
 
 ## User Input
 

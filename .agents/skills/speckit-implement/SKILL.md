@@ -1,12 +1,15 @@
 ---
 name: "speckit-implement"
 description: "Execute the implementation plan by processing and executing all tasks defined in tasks.md"
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
   source: "templates/commands/implement.md"
 ---
 
+## 输出语言（Alpha 项目覆盖）
+
+- 默认以简体中文输出实施进展、阻塞、证据和完成报告。
+- 保留命令、路径、ID、代码标识符、协议枚举和机器字段原文；面向人的新增文档默认中文。
 
 ## User Input
 

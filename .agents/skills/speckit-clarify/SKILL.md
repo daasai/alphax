@@ -1,12 +1,15 @@
 ---
 name: "speckit-clarify"
 description: "Identify underspecified areas in the current feature spec by asking up to 5 highly targeted clarification questions and encoding answers back into the spec."
-compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
   source: "templates/commands/clarify.md"
 ---
 
+## 输出语言（Alpha 项目覆盖）
+
+- 默认以简体中文提出澄清问题、回写规格并输出报告。
+- 保留命令、路径、ID、代码标识符、协议枚举和机器字段原文；英文模板标题与说明应翻译为中文。
 
 ## User Input
 
