@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { ROOT, RISK_ORDER, changedPaths, deliveryFor, git, maxRisk, readJson, scopePaths } from "./lib.mjs";
+import { buildSchedule, validateAndRouteTasks, validateFeatureIdentity, withExecutionDefaults } from "./orchestration-lib.mjs";
 
 const args = process.argv.slice(2);
 const worktree = args.includes("--worktree");
@@ -50,6 +51,17 @@ for (const featureId of featureIds) {
   if (missing.length) failures.push(`${featureId} is missing: ${missing.join(", ")}`);
   if (missing.includes("delivery.json")) continue;
   const delivery = JSON.parse(readFileSync(resolve(dir, "delivery.json"), "utf8"));
+  if (delivery.executionProfile) {
+    const normalized = withExecutionDefaults(delivery);
+    const routing = validateAndRouteTasks(normalized.executionProfile.tasks);
+    if (!routing.ok) failures.push(`${featureId} routing failed: ${routing.errors.join("; ")}`);
+    if (routing.ok) {
+      const schedule = buildSchedule(routing.tasks, normalized.parallelPolicy);
+      if (!schedule.ok) failures.push(`${featureId} schedule failed: ${schedule.errors.join("; ")}`);
+    }
+    const identity = validateFeatureIdentity(featureId);
+    if (!identity.ok) failures.push(`${featureId} has a Feature-number collision: ${identity.matches.join(", ")}`);
+  }
   const featurePaths = scopePaths(paths, delivery);
   const featureActualRisk = maxRisk(...classified.filter((item) => featurePaths.includes(item.path)).map((item) => item.risk));
   const effective = maxRisk(delivery.risk?.planned ?? "C0", featureActualRisk);

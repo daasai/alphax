@@ -61,3 +61,4 @@ scripts/.magnifi-auth.json
 .env.agentic
 packages/alphax/prisma/agentic-003-v3-fixture.json
 packages/alphax/prisma/agentic-003-v3-agent-workbench-loop.db
+packages/alphax/prisma/agentic-e2e.db*
