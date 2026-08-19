@@ -47,6 +47,12 @@ MARKET_DATA_PROVIDER=fixture npm run lint
 MARKET_DATA_PROVIDER=fixture npm run test
 ```
 
+### 用户可见结果验收
+
+- 对用户可见的持久化、投影、刷新或恢复能力，验收必须断言用户可读的内容、数据状态、证据/截止时间与可用动作；组件 ID、版本号、`live` 标记、HTTP 成功或数据库记录不能替代结果验收。
+- 每个用户故事在 `delivery.json` 的 `acceptanceFlows` 中声明路由、前置状态、对应 E2E 和至少一个用户可见断言。关闭前的 `agentic:feature-integrity` 必须校验这些绑定以及任务/证据中引用的文件真实存在。
+- 若实现只能保存 Definition 或引用，必须明确标为“结构保存”或未完成；不得宣称为可恢复、可用或自动更新的工作台。
+
 ### 架构变更规约
 
 - 变更前检索 `docs/adr/`；显著决策写 ADR

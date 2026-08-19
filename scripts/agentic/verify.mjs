@@ -30,6 +30,7 @@ function validateFeature() {
   if (value.status === "draft") throw new Error("Feature delivery status is still draft.");
   execute(run("risk", process.execPath, ["scripts/agentic/classify-change.mjs", feature.id], { capture: true }));
   execute(run("preflight", process.execPath, ["scripts/agentic/preflight.mjs", feature.id], { capture: true }));
+  execute(run("feature-integrity", process.execPath, ["scripts/agentic/feature-integrity.mjs", feature.id], { capture: true }));
   return value;
 }
 

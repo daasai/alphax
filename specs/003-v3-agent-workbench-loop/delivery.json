@@ -2,6 +2,25 @@
   "schemaVersion": 1,
   "featureId": "003-v3-agent-workbench-loop",
   "status": "ready-to-merge",
+  "reopenedAt": "2026-08-19T00:00:00.000Z",
+  "reopenReason": "Workbench detail only renders component metadata. The promised restoration of readable results, parameters, evidence, and latest successful data was not delivered or verified.",
+  "acceptancePolicy": {
+    "userVisible": true
+  },
+  "acceptanceFlows": [
+    {
+      "id": "workbench-readable-recovery",
+      "route": "/workbenches/:id",
+      "testFile": "packages/alphax/e2e/v3-golden-path.spec.ts",
+      "visibleAssertions": [
+        "已保存的研究结果",
+        "收益与风险",
+        "ETF 比较数据集",
+        "数据截止：",
+        "最新成功运行"
+      ]
+    }
+  ],
   "risk": {
     "planned": "C2",
     "actual": "C3",
@@ -107,8 +126,8 @@
     },
     "merge": {
       "approved": true,
-      "approvedAt": "2026-08-18",
-      "basis": "用户在最终 verify:full、Visual Review、Schema Review 与 Converge 均完成后明确回复“批准”，批准 Feature 003 合并门禁与交付关闭；不包含生产部署或生产数据库迁移。"
+      "approvedAt": "2026-08-19",
+      "basis": "工作台可读结果与最新成功运行恢复后，用户完成本地体验验收并明确回复“批准关闭 Feature 003”。该批准覆盖本次修复后的 C2 合并门禁与交付关闭；不包含生产部署或生产数据库迁移。"
     },
     "production": {
       "approved": false
@@ -122,5 +141,5 @@
     "禁止 Advisory、交易执行、生产 Credential、外部网络和生产数据。"
   ],
   "rollback": "将本 Feature 的 migration 与 V3 Route/Service 作为一个有界变更回滚；保留传统路由和 Feature 前用户数据，只移除本 Feature 创建的 Fixture 数据，并恢复原落地路由。",
-  "closedAt": "2026-08-18T07:28:00.767Z"
+  "closedAt": "2026-08-19T13:31:52.013Z"
 }

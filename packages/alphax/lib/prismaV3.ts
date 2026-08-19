@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import type { GenerativeAnswer } from "@/lib/genui/contracts";
 import { getComponentDefinition } from "@/lib/genui/registry";
 import type { Proposal, Workbench } from "@/lib/workbenches/controlPlane";
+import { composeEtfAnswer } from "@/lib/agent/composeAnswer";
 
 function parseAnswer(value: string) { return JSON.parse(value) as GenerativeAnswer; }
 
@@ -62,12 +63,19 @@ export async function commitPersistedWorkbench(userId: string, proposalId: strin
   });
 }
 
-function mapWorkbench(workbench: { id: string; userId: string; name: string; purpose: string; lastSuccessfulRunId?: string | null }, version: { version: number; contextJson: string; updatePolicyJson: string; notificationPolicyJson: string; componentRefs?: Array<{ slotKey: string; componentType: string; componentVersion: string; referenceMode: string }> } | null): Workbench | null {
+async function mapWorkbench(workbench: { id: string; userId: string; name: string; purpose: string; lastSuccessfulRunId?: string | null }, version: { version: number; sourceArtifactId: string; contextJson: string; updatePolicyJson: string; notificationPolicyJson: string; componentRefs?: Array<{ slotKey: string; componentType: string; componentVersion: string; referenceMode: string; sourceComponentId: string }> } | null): Promise<Workbench | null> {
   if (!version) return null;
-  return { id: workbench.id, userId: workbench.userId, name: workbench.name, purpose: workbench.purpose, version: version.version, context: JSON.parse(version.contextJson) as GenerativeAnswer["context"], components: (version.componentRefs ?? []).map((item) => ({ slotKey: item.slotKey, componentId: item.slotKey, componentType: item.componentType, componentVersion: item.componentVersion, referenceMode: item.referenceMode as "live" })), updatePolicy: JSON.parse(version.updatePolicyJson) as Proposal["updatePolicy"], notificationPolicy: JSON.parse(version.notificationPolicyJson) as Proposal["notificationPolicy"], lastRunId: workbench.lastSuccessfulRunId ?? undefined };
+  const artifact = await readArtifactForUser(workbench.userId, version.sourceArtifactId);
+  if (!artifact) return null;
+  const latestRun = workbench.lastSuccessfulRunId ? await prisma.workbenchRun.findFirst({ where: { id: workbench.lastSuccessfulRunId, userId: workbench.userId, status: "ready" } }) : null;
+  const runAnswer = latestRun ? (JSON.parse(latestRun.outputJson) as { answer?: GenerativeAnswer; eventAsOf?: string }).answer : undefined;
+  const answer = runAnswer ?? artifact.answer;
+  const refs = version.componentRefs ?? [];
+  const renderedComponents = refs.map((item) => answer.components.find((component) => component.id === item.sourceComponentId)).filter((component): component is GenerativeAnswer["components"][number] => Boolean(component));
+  return { id: workbench.id, userId: workbench.userId, name: workbench.name, purpose: workbench.purpose, version: version.version, context: JSON.parse(version.contextJson) as GenerativeAnswer["context"], components: refs.map((item) => ({ slotKey: item.slotKey, componentId: item.sourceComponentId, componentType: item.componentType, componentVersion: item.componentVersion, referenceMode: item.referenceMode as "live" })), renderedComponents, dataState: { source: runAnswer ? "latest_successful_run" : "approved_snapshot", asOf: answer.context.asOf, eventAsOf: latestRun ? (JSON.parse(latestRun.outputJson) as { eventAsOf?: string }).eventAsOf : undefined }, updatePolicy: JSON.parse(version.updatePolicyJson) as Proposal["updatePolicy"], notificationPolicy: JSON.parse(version.notificationPolicyJson) as Proposal["notificationPolicy"], lastRunId: workbench.lastSuccessfulRunId ?? undefined };
 }
 
-export async function listPersistedWorkbenches(userId: string) { const rows = await prisma.workbench.findMany({ where: { userId, status: "active" }, include: { versions: { where: { status: "approved" }, include: { componentRefs: true }, orderBy: { version: "desc" }, take: 1 } } }); return rows.map((row) => mapWorkbench(row, row.versions[0])).filter((row): row is Workbench => Boolean(row)); }
+export async function listPersistedWorkbenches(userId: string) { const rows = await prisma.workbench.findMany({ where: { userId, status: "active" }, include: { versions: { where: { status: "approved" }, include: { componentRefs: true }, orderBy: { version: "desc" }, take: 1 } } }); return (await Promise.all(rows.map((row) => mapWorkbench(row, row.versions[0])))).filter((row): row is Workbench => Boolean(row)); }
 export async function readPersistedWorkbench(userId: string, id: string) { const row = await prisma.workbench.findFirst({ where: { id, userId }, include: { versions: { where: { status: "approved" }, include: { componentRefs: true }, orderBy: { version: "desc" }, take: 1 } } }); return row ? mapWorkbench(row, row.versions[0]) : null; }
 
 export async function processPersistedFixtureEvent(input: { userId: string; externalKey: string; entityRefs: string[]; asOf: string; payload?: unknown; materiality?: "informational" | "material" | "action_required"; simulateFailure?: boolean; retryOfRunId?: string }) {
@@ -91,7 +99,8 @@ export async function processPersistedFixtureEvent(input: { userId: string; exte
       const version = await tx.workbenchVersion.findFirst({ where: { workbenchId: workbench.id, status: "approved" }, orderBy: { version: "desc" } });
       if (!version) continue;
       const status = input.simulateFailure ? "failed" : "ready";
-      const run = await tx.workbenchRun.create({ data: { userId: input.userId, workbenchId: workbench.id, workbenchVersionId: version.id, sourceEventId: event.id, status, inputRefsJson: JSON.stringify(input.entityRefs), calculationRefsJson: JSON.stringify({ calculationId, reuseKey: calculationId, retryOfRunId: input.retryOfRunId ?? null, rollbackToRunId: workbench.lastRunId ?? null }), outputJson: JSON.stringify(input.simulateFailure ? {} : { asOf: input.asOf }), previousSuccessfulRunId: workbench.lastRunId, completedAt: new Date(), errorJson: input.simulateFailure ? JSON.stringify({ code: "FIXTURE_UPDATE_FAILED", retryable: true, rollbackToRunId: workbench.lastRunId ?? null }) : null } });
+      const refreshed = input.simulateFailure ? null : composeEtfAnswer({ entities: workbench.context.entities, period: workbench.context.period, benchmark: workbench.context.benchmark }, `run-${workbench.id}-${input.externalKey}`);
+      const run = await tx.workbenchRun.create({ data: { userId: input.userId, workbenchId: workbench.id, workbenchVersionId: version.id, sourceEventId: event.id, status, inputRefsJson: JSON.stringify(input.entityRefs), calculationRefsJson: JSON.stringify({ calculationId, reuseKey: calculationId, retryOfRunId: input.retryOfRunId ?? null, rollbackToRunId: workbench.lastRunId ?? null }), outputJson: JSON.stringify(refreshed ? { answer: refreshed, eventAsOf: input.asOf } : {}), previousSuccessfulRunId: workbench.lastRunId, completedAt: new Date(), errorJson: input.simulateFailure ? JSON.stringify({ code: "FIXTURE_UPDATE_FAILED", retryable: true, rollbackToRunId: workbench.lastRunId ?? null }) : null } });
       if (!input.simulateFailure) await tx.workbench.update({ where: { id: workbench.id }, data: { lastSuccessfulRunId: run.id } });
       runs.push({ id: run.id, workbenchId: workbench.id, status: run.status, calculationId, previousSuccessfulRunId: workbench.lastRunId });
     }

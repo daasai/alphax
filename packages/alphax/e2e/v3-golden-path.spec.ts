@@ -32,14 +32,22 @@ test("V3 黄金路径：Agent 增量答案到明确确认工作台", async ({ pa
   await expect(proposal).toBeFocused();
   await page.getByRole("button", { name: "明确确认并创建" }).click();
   await expect(page).toHaveURL(/\/workbenches\/workbench-/);
-  await expect(page.getByText("live 引用").first()).toBeVisible();
   const workbenchUrl = page.url();
   await page.context().clearCookies();
   await loginAsTestUser(page, userName);
   await page.goto(workbenchUrl);
   await expect(page.getByText("我的工作台 · v1")).toBeVisible();
-  await expect(page.getByText("live 引用")).toHaveCount(3);
+  await expect(page.getByRole("heading", { name: "已保存的研究结果" })).toBeVisible();
+  await expect(page.getByText("收益与风险")).toBeVisible();
+  await expect(page.getByText("ETF 比较数据集")).toBeVisible();
+  await expect(page.getByText("数据截止：")).toBeVisible();
   await expect(page.getByText("更新策略：每周；通知阈值：material")).toBeVisible();
+
+  const event = await page.request.post("/api/test/source-events", { data: { externalKey: `workbench-result-${Date.now()}`, entityRefs: ["510300.SH", "510880.SH"], asOf: "2026-08-10" } });
+  expect(event.ok()).toBeTruthy();
+  await page.reload();
+  await expect(page.getByText("最新成功运行")).toBeVisible();
+  await expect(page.getByText("最近处理事件：2026-08-10")).toBeVisible();
 });
 
 test("V3 通用入口不会把未接入问题错误路由为 ETF 比较", async ({ page }) => {

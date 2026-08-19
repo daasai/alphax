@@ -1,10 +1,12 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { ROOT, deliveryFor, featureIdFromArgs, projectConfig, reportPath } from "./lib.mjs";
+import { ROOT, deliveryFor, featureIdFromArgs, projectConfig, reportPath, run } from "./lib.mjs";
 
 const featureId = featureIdFromArgs();
 if (!featureId) throw new Error("Feature ID is required.");
 const { feature, path, value } = deliveryFor(featureId);
+const integrity = run("feature-integrity", process.execPath, ["scripts/agentic/feature-integrity.mjs", feature.id], { capture: true });
+if (integrity.exitCode !== 0) throw new Error(`Feature integrity check failed.\n${integrity.stdout}\n${integrity.stderr}`);
 const config = projectConfig();
 const evidencePath = resolve(ROOT, config.paths.artifacts, feature.id, "evidence.json");
 const verifyPath = resolve(ROOT, reportPath(feature.id, "full"));
