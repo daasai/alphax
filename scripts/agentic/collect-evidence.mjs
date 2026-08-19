@@ -26,6 +26,8 @@ const reports = existsSync(evidenceDir)
       .filter((name) => name.startsWith("verify-") && name.endsWith(".json"))
       .map((name) => JSON.parse(readFileSync(resolve(evidenceDir, name), "utf8")))
   : [];
+const metricsPath = resolve(evidenceDir, "metrics.json");
+const schedulePath = resolve(feature.dir, "schedule.json");
 
 const manifest = {
   schemaVersion: 1,
@@ -52,6 +54,14 @@ const manifest = {
   limitations: delivery.limitations ?? [],
   rollback: delivery.rollback ?? "Revert the Feature commit before release.",
   approvals: delivery.approvals ?? {},
+  orchestration: {
+    policy: ".agentic/orchestration-policy.json",
+    executionProfile: delivery.executionProfile ?? { tasks: [] },
+    parallelPolicy: delivery.parallelPolicy ?? { mode: "single-writer-readonly-parallel", maxWriters: 1 },
+    modelOverrides: delivery.modelOverrides ?? [],
+    schedule: existsSync(schedulePath) ? `${config.paths.specs}/${feature.id}/schedule.json` : null,
+    metrics: existsSync(metricsPath) ? `${config.paths.artifacts}/${feature.id}/metrics.json` : null,
+  },
 };
 
 writeJson(`${config.paths.artifacts}/${feature.id}/evidence.json`, manifest);

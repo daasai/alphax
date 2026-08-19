@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-19T00:00:00.000Z",
+  "measurementPolicy": {
+    "primaryMetric": "ready-to-merge wall-clock median",
+    "targetReductionPercent": 30,
+    "excludedFromModelSpeed": ["approvalWait", "externalWait"],
+    "minimumPilotSamples": 3
+  },
+  "samples": [
+    {
+      "featureId": "003-v3-agent-workbench-loop",
+      "type": "cross-module-feature",
+      "status": "ready-to-merge",
+      "evidence": ["delivery.json closedAt", "git commit timestamps", "story evidence files"],
+      "activeMs": null,
+      "verificationMs": null,
+      "approvalWaitMs": null,
+      "externalWaitMs": null,
+      "complete": false,
+      "observations": ["任务清单超过 50 项", "完整门禁和黄金路径重复执行", "Schema 与视觉审批属于独立等待"]
+    },
+    {
+      "featureId": "004-managed-dsh-runtime",
+      "type": "external-dependency-feature",
+      "status": "partial-awaiting-dependency-and-human-review",
+      "evidence": ["独立 worktree delivery.json", "verify:changed/full evidence", "dependency spike report"],
+      "activeMs": null,
+      "verificationMs": null,
+      "approvalWaitMs": null,
+      "externalWaitMs": null,
+      "complete": false,
+      "observations": ["真实 Adapter 被 Dependency Review 阻塞", "首次 full 暴露 lint 与 E2E 数据库初始化问题", "Double 证据不能替代真实运行时"]
+    },
+    {
+      "featureId": "004-industry-graph-spike",
+      "type": "spike",
+      "status": "implementation-approved-in-progress",
+      "evidence": ["主工作区 delivery.json", "tasks.md", "隔离 worktree 状态"],
+      "activeMs": null,
+      "verificationMs": null,
+      "approvalWaitMs": null,
+      "externalWaitMs": null,
+      "complete": false,
+      "observations": ["与 Managed DSH 共用 004 编号", "真实授权探针位于离线验证之后", "当前不可计算 ready-to-merge 周期"]
+    }
+  ],
+  "baselineConclusion": "三个样本均缺少完整任务级时间戳，因此只能用于瓶颈分类，不能作为已测量的速度基线或 30% 提速证明。"
+}
+

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "featureId": "005-agentic-orchestration",
+  "ok": true,
+  "errors": [],
+  "mode": "single-writer-readonly-parallel",
+  "writerTaskCount": 2,
+  "waves": [
+    {
+      "wave": 0,
+      "tasks": [
+        "T001"
+      ]
+    },
+    {
+      "wave": 1,
+      "tasks": [
+        "T008",
+        "T020"
+      ]
+    },
+    {
+      "wave": 2,
+      "tasks": [
+        "T009",
+        "T010"
+      ]
+    },
+    {
+      "wave": 3,
+      "tasks": [
+        "T021"
+      ]
+    },
+    {
+      "wave": 4,
+      "tasks": [
+        "T023"
+      ]
+    }
+  ]
+}

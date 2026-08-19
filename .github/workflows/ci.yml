@@ -21,6 +21,7 @@ jobs:
       - run: npm ci
       - run: npm run db:generate -w alphax
       - run: npm run agentic:doctor
+      - run: npm run test:agentic
       - run: npm run agentic:ci -- --base "$AGENTIC_BASE_SHA"
         env:
           AGENTIC_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
