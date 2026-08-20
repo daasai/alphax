@@ -1,4 +1,4 @@
-import { readFileSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import path from "path";
 import type { MarketData } from "../domain/contracts";
 import type {
@@ -23,7 +23,14 @@ type Sec = {
 };
 
 function loadJson<T>(name: string): T {
-  const file = path.join(process.cwd(), "fixtures", "market", name);
+  const configured = process.env.ALPHABASE_FIXTURE_DIR;
+  const candidates = [
+    configured ? path.join(configured, name) : "",
+    path.join(process.cwd(), "fixtures", "market", name),
+    path.join(process.cwd(), "..", "alphax", "fixtures", "market", name),
+  ].filter(Boolean);
+  const file = candidates.find((candidate) => existsSync(candidate));
+  if (!file) throw new Error(`AlphaBase fixture not found: ${name}`);
   return JSON.parse(readFileSync(file, "utf8")) as T;
 }
 
