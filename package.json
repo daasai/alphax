@@ -10,9 +10,10 @@
   ],
   "scripts": {
     "dev": "npm run dev -w alphax",
+    "dev:alphabase": "npm run service -w @alpha/alphabase",
     "build": "npm run build -w alphax",
     "lint": "npm run lint -w alphax",
-    "typecheck": "npm run typecheck -w @alpha/alphabase && npm run typecheck -w alphax",
+    "typecheck": "npm run typecheck -w @alpha/contracts && npm run typecheck -w @alpha/alphabase && npm run typecheck -w alphax",
     "typecheck:baseline": "node scripts/agentic/typecheck-baseline.mjs",
     "arch:lint": "npm run arch:lint -w alphax",
     "test": "npm run test -w alphax",

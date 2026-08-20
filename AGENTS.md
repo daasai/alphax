@@ -19,7 +19,7 @@ A 股 AI 原生研究工作台。Monorepo 结构：**AlphaX**（用户系统 + A
 
 - `app/` `components/` — 页面、Route Handlers、UI
 - `lib/ai/` `lib/engine/` `lib/runtime/` — Agent 规划与研究编排（持有用户上下文）
-- `lib/alphabase/client.ts` — 调用 AlphaBase 数据层
+- `lib/alphabase/client.ts` — 通过私有 HTTP 调用独立 AlphaBase 服务；禁止进程内 Provider 回退
 - `lib/auth.ts` `proxy.ts` `prisma/` — 用户态
 
 **AlphaBase**（`packages/alphabase/`）
@@ -36,6 +36,7 @@ A 股 AI 原生研究工作台。Monorepo 结构：**AlphaX**（用户系统 + A
 3. 用户持仓、对话、判断前提留在 AlphaX；AlphaBase 对业务意图零感知
 4. 对外文案禁止「买入推荐」「卖出推荐」「稳赚」「必涨」（护栏：`npm run check:copy`）
 5. Tushare token 不得进 git；CI 默认 `MARKET_DATA_PROVIDER=fixture`
+6. AlphaX 运行时代码不得直接导入 AlphaBase market/tushare Provider；正式金融取数必须经 `lib/alphabase/client.ts` 调用独立进程（护栏：`arch:lint`）
 
 ### 程序化检查（完成任务前必须全部通过）
 

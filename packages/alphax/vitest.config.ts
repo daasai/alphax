@@ -5,6 +5,7 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["tests/**/*.test.ts"],
+    setupFiles: ["tests/setupAlphaBaseHttpDouble.ts"],
     env: {
       MARKET_DATA_PROVIDER: "fixture",
     },

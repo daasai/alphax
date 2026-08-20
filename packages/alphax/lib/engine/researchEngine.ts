@@ -1,5 +1,3 @@
-import { replayCurrentWeights } from "@alpha/alphabase/analytics/portfolioReplay";
-import { percentileRank } from "@alpha/alphabase/analytics/returns";
 import type { ResearchEngine, MarketData } from "@alpha/alphabase/domain/contracts";
 import type {
   DataWarning,
@@ -11,7 +9,7 @@ import type {
   SourceRef,
 } from "@alpha/alphabase/domain/types";
 import { composeTemplateClaims, verifyClaims } from "@/lib/ai/grounding";
-import { getMarketData } from "@/lib/alphabase/client";
+import { getMarketData, percentileRank, replayCurrentWeights, resolveMarketProvider } from "@/lib/alphabase/client";
 import { sha256, stableStringify } from "@alpha/alphabase/utils/hash";
 
 function fid(prefix: string, value: unknown): string {
@@ -55,6 +53,7 @@ function wrapMarketForTiming(market: MarketData, stageTimings: { fetching: numbe
       tsCode: string,
       period: Parameters<MarketData["getIndexDaily"]>[1],
     ) => timed(() => market.getIndexDaily(tsCode, period)),
+    getLatestTradeDate: () => timed(() => market.getLatestTradeDate()),
   } satisfies MarketData;
 }
 
@@ -195,7 +194,7 @@ export function createResearchEngine(): ResearchEngine {
 
         let percentile: number | null = null;
         if (["pe_ttm", "pb", "ps_ttm"].includes(plan.metric) && series.points.length) {
-          percentile = percentileRank(
+          percentile = await percentileRank(
             series.points.map((p) => p.value),
             last!.value,
           );
@@ -265,7 +264,7 @@ export function createResearchEngine(): ResearchEngine {
         facts.push(countFact);
         sources.push({
           id: "src-disclosure",
-          provider: process.env.MARKET_DATA_PROVIDER ?? "unset",
+          provider: await resolveMarketProvider(),
           dataset: "anns_d/forecast",
           title: "正式披露元数据",
           asOf: plan.period.end,
@@ -315,7 +314,6 @@ export function createResearchEngine(): ResearchEngine {
                 { tsCode: "688256.SH", name: "寒武纪", weight: 25 },
               ];
       const replay = await replayCurrentWeights({
-        market,
         holdings,
         period: plan.period,
         benchmarkTsCode: plan.benchmark,

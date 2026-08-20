@@ -30,8 +30,16 @@ module.exports = {
         "components/ 不得直接访问 Prisma 或 Tushare。请经 lib/hooks 或 /api/* 取数，行情走 getMarketData() 端口。",
       from: { path: "^components/" },
       to: {
-        path: "(lib/db|@alpha/alphabase/market/tushareClient|@alpha/alphabase/market/tushareAdapter|@prisma/client)",
+        path: "(lib/db|@alpha/alphabase/tushare|@alpha/alphabase/market/tushareClient|@alpha/alphabase/market/tushareAdapter|@prisma/client)",
       },
+    },
+    {
+      name: "alphax-no-alphabase-provider-runtime",
+      severity: "error",
+      comment:
+        "AlphaX 运行时代码不得直接导入 AlphaBase Provider/Tushare 实现；必须通过 lib/alphabase/client 的私有 HTTP 契约调用独立服务。",
+      from: { path: "^(app|lib)/" },
+      to: { path: "(@alpha/alphabase/(market($|/)|tushare($|/)|src/market)|\.\./alphabase/src/(market|tushare)(/|$))" },
     },
     {
       name: "genui-renderer-is-pure",

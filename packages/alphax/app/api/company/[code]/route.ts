@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { buildCompanyProfileFromMarket } from "@alpha/alphabase/company/buildFromMarket";
+import { buildCompanyProfileFromMarket } from "@/lib/alphabase/client";
 
 export const runtime = "nodejs";
 

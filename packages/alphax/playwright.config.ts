@@ -13,12 +13,20 @@ export default defineConfig({
   ...(reuse
     ? {}
     : {
-        webServer: {
-          command: `AUTH_TRUST_HOST=true AUTH_TEST_MODE=true NEXTAUTH_URL=${baseURL} NEXTAUTH_SECRET=e2e-playwright-secret DATABASE_URL="${process.env.DATABASE_URL ?? "file:./prisma/alphax.db"}" MARKET_DATA_PROVIDER=fixture npm run start -- -p 3021`,
-          url: baseURL,
-          reuseExistingServer: false,
-          timeout: 120_000,
-        },
+        webServer: [
+          {
+            command: "ALPHABASE_HOST=127.0.0.1 ALPHABASE_PORT=4311 ALPHABASE_SERVICE_TOKEN=e2e-alphabase-secret MARKET_DATA_PROVIDER=fixture npm run service -w @alpha/alphabase",
+            url: "http://127.0.0.1:4311/internal/v1/health/ready",
+            reuseExistingServer: false,
+            timeout: 120_000,
+          },
+          {
+            command: `AUTH_TRUST_HOST=true AUTH_TEST_MODE=true NEXTAUTH_URL=${baseURL} NEXTAUTH_SECRET=e2e-playwright-secret DATABASE_URL="${process.env.DATABASE_URL ?? "file:./prisma/alphax.db"}" ALPHABASE_URL=http://127.0.0.1:4311 ALPHABASE_SERVICE_TOKEN=e2e-alphabase-secret npm run start -- -p 3021`,
+            url: baseURL,
+            reuseExistingServer: false,
+            timeout: 120_000,
+          },
+        ],
       }),
   use: {
     baseURL,

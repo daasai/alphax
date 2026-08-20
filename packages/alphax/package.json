@@ -23,6 +23,7 @@
     "test:e2e:update-snapshots": "playwright test --update-snapshots"
   },
   "dependencies": {
+    "@alpha/contracts": "*",
     "@alpha/alphabase": "*",
     "@auth/prisma-adapter": "^2.11.3",
     "@prisma/client": "5.22.0",

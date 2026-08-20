@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { getMarketData } from "@alpha/alphabase/market";
-import { resolveMarketProvider } from "@alpha/alphabase/market/provider";
+import { getMarketData, resolveMarketProvider } from "@/lib/alphabase/client";
 import { yyyymmdd } from "@alpha/alphabase/utils/dates";
 
 const INDICES = [
@@ -12,15 +11,11 @@ const INDICES = [
 
 export async function GET() {
   try {
-    const provider = resolveMarketProvider();
+    const provider = await resolveMarketProvider();
     const market = getMarketData();
-    const end = yyyymmdd();
     const start = yyyymmdd(new Date(Date.now() - 10 * 86400000));
 
-    let asOf = end;
-    if (provider === "tushare") {
-      asOf = await market.getLatestTradeDate();
-    }
+    const asOf = await market.getLatestTradeDate();
 
     const cards = await Promise.all(
       INDICES.map(async (idx) => {
