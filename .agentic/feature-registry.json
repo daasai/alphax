@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-20T04:58:00.000Z",
+  "updatedAt": "2026-08-20T07:30:00.000Z",
   "features": [
     {
       "featureId": "001-agentic-coding-scaffold",
@@ -26,18 +26,22 @@
     {
       "featureId": "002-e2e-quality-recovery",
       "number": 2,
-      "status": "active",
+      "status": "superseded",
       "specPath": "specs/002-e2e-quality-recovery",
       "registrySource": "main",
       "workspace": "/Users/shawn/Nexus/Alpha/.worktrees/002-e2e-quality-recovery",
       "branch": "feature/002-e2e-quality-recovery",
       "readyAt": null,
       "mergedAt": null,
-      "completedAt": null,
+      "completedAt": "2026-08-20T07:30:00.000Z",
       "mergeCommit": null,
-      "supersededBy": null,
+      "supersededBy": "007-visible-outcome-gate",
       "blockers": [],
-      "reconciliation": null
+      "reconciliation": {
+        "state": "superseded-after-mainline-recovery",
+        "approvedAt": "2026-08-20",
+        "basis": "Feature 003 delivered the product recovery and Feature 007 established the stronger visible-outcome/full-suite gate; current main passes 51/51 E2E while Feature 002 has no branch commits and remains blocked on obsolete 47-test visual decisions."
+      }
     },
     {
       "featureId": "003-v3-agent-workbench-loop",

@@ -1,12 +1,21 @@
 {
   "schemaVersion": 3,
   "featureId": "002-e2e-quality-recovery",
-  "status": "active",
+  "status": "superseded",
+  "supersededBy": "007-visible-outcome-gate",
+  "completedAt": "2026-08-20T07:30:00.000Z",
+  "reconciliation": {
+    "state": "superseded-after-mainline-recovery",
+    "approvedAt": "2026-08-20",
+    "basis": "Feature 003 absorbed the product and E2E recovery; Feature 007 added the visible-outcome integrity gate and closed on the current 51-scenario suite. The isolated Feature 002 branch has no commits ahead of main and its remaining visual decisions describe the obsolete 47-test baseline.",
+    "preservation": "The dirty isolated worktree is retained as historical evidence and was not merged, reset, or deleted."
+  },
   "risk": {
     "planned": "C2"
   },
   "scope": {
     "include": [
+      ".agentic/feature-registry.json",
       ".specify/feature.json",
       "packages/alphax/e2e",
       "packages/alphax/playwright.config.ts",
@@ -46,8 +55,9 @@
     }
   },
   "limitations": [
-    "Product-source changes are outside the initial scope and require a documented scope amendment plus renewed C2 approval.",
-    "Visual snapshots cannot be updated until each page-level decision is approved."
+    "Feature 002 was not merged independently; its useful outcomes were absorbed by Features 003 and 007.",
+    "The isolated worktree remains intentionally untouched because it contains uncommitted historical investigation artifacts.",
+    "No deferred Feature 002 visual snapshot is approved as the V3 product contract."
   ],
   "rollback": "Revert only Feature 002 test-infrastructure, expectation, and individually approved snapshot changes; no schema or production data changes are permitted."
 }
