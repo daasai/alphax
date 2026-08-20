@@ -1,24 +1,26 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-20T02:48:41.000Z",
+  "updatedAt": "2026-08-20T04:10:17.000Z",
   "features": [
     {
       "featureId": "001-agentic-coding-scaffold",
       "number": 1,
-      "status": "awaiting-approval",
+      "status": "completed",
       "specPath": "specs/001-agentic-coding-scaffold",
       "registrySource": "main",
       "workspace": "/Users/shawn/Nexus/Alpha/alpha",
       "branch": "main",
-      "readyAt": null,
-      "mergedAt": null,
-      "completedAt": null,
-      "mergeCommit": null,
+      "readyAt": "2026-08-17T08:16:45.667Z",
+      "mergedAt": "2026-08-17T08:55:40.000Z",
+      "completedAt": "2026-08-20T04:10:17.000Z",
+      "mergeCommit": "843d1a7",
       "supersededBy": null,
-      "blockers": ["historical-merge-approval"],
+      "blockers": [],
       "reconciliation": {
-        "state": "integrated-unreconciled",
-        "reason": "Tasks and evidence are complete and the scaffold is integrated, but the persisted merge approval is false."
+        "state": "historically-reconciled",
+        "previousState": "integrated-unreconciled",
+        "approvedAt": "2026-08-20",
+        "reason": "The user explicitly ratified Feature 001 as completed after confirming its historical integration."
       }
     },
     {
