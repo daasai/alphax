@@ -4,7 +4,7 @@ import type { QueryPlanner } from "@alpha/alphabase/domain/contracts";
 import { queryPlanSchema, type QueryPlan } from "@alpha/alphabase/domain/types";
 import { createDeterministicPlanner } from "@/lib/ai/deterministicPlanner";
 import { resolveSecurityMention } from "@/lib/ai/entityResolver";
-import { getMarketData } from "@alpha/alphabase/market";
+import { getMarketData } from "@/lib/alphabase/client";
 import { yearsAgoYmd, yyyymmdd } from "@alpha/alphabase/utils/dates";
 
 const SYSTEM_PROMPT = `你是 A 股研究查询结构化规划器，只能通过工具输出结构化计划。

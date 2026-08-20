@@ -2,7 +2,7 @@ import type { QueryPlanner } from "@alpha/alphabase/domain/contracts";
 import type { Filter, MetricId, QueryPlan } from "@alpha/alphabase/domain/types";
 import { resolveSecurityMention } from "@/lib/ai/entityResolver";
 import { buildGuideClarify, isGuideIntent, isTradeIntent } from "@/lib/guide";
-import { getMarketData } from "@alpha/alphabase/market";
+import { getMarketData } from "@/lib/alphabase/client";
 import { yearsAgoYmd, yyyymmdd } from "@alpha/alphabase/utils/dates";
 
 const METRIC_ALIASES: Array<{ keys: string[]; metric: MetricId }> = [
