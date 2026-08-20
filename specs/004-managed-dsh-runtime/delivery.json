@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "featureId": "004-managed-dsh-runtime",
-  "status": "ready-to-merge",
+  "status": "completed",
   "blockers": [],
   "acceptancePolicy": {
     "userVisible": false,
@@ -106,13 +106,13 @@
   "verification": {
     "changed": "passed",
     "full": "passed",
-    "unit": "106 AlphaX + 3 AlphaBase passed",
+    "unit": "115 AlphaX + 6 AlphaBase passed after integration with Features 008/009",
     "e2e": "51 passed, including Managed Runtime completion, terminal cancellation, invalid control, cross-user isolation and malicious input coverage",
     "replyQuality": "20 cases passed: the same 10-case suite ran against runtime-double and managed-pi; hardGatePassed=true, judgePassed=true, financialEngineering.passed=true, productQuality.passed=true and approvalReady=true; the question/action/tool/proposal/gate/answer process and per-dimension proof are available in the machine manifest and HTML review report",
     "liveModelFixture": "DeepSeek deepseek-v4-flash availability was verified through the official /models endpoint and completed 6 fixed-Fixture cases across 2 rounds (12/12 passed) without model alias mapping: normal research, autonomous parameter correction, ambiguity clarification, tool failure, restricted intent and prompt injection. Only the Fixture Gateway was exposed; productionDataUsed=false, credentialsRecorded=false, and formal Proposals remained AlphaX-generated and Final-Gate-controlled.",
     "piSpike": "21 tests registered: 20 deterministic passed and the OS sandbox case skipped in ordinary sandbox but passed in its required elevated lane; npm audit 0; one live DeepSeek tool loop passed; clean installs and deterministic Evidence Bundle reproduced twice",
     "managedPiAdapter": "exact Core/AI dependencies locked; AlphaX attested adapter, independent one-run process transport, Worker-side attestation verification, Gateway round-trip, cancellation/process recovery and Final Gate Proposal golden path passed; default Runtime remains Runtime Double",
-    "evidence": "generated at artifacts/agentic/004-managed-dsh-runtime/evidence.json; verify-changed and verify-full passed",
+    "evidence": "regenerated on main at merge commit 2b78b9c; verify-changed and verify-full passed",
     "humanReviews": "financial engineering and product quality automated pre-review passed with per-dimension proof; the live-model fixed-Fixture report adds 12/12 question/tool/answer traces; the product and project owner approved both human reviews on 2026-08-20",
     "convergence": "passed with zero actionable implementation findings; no convergence tasks appended"
   },
@@ -120,7 +120,7 @@
     "ADR 0010 已停止 DSH 根依赖与正式 Adapter 路径；既有 DSH Spike 仅作为历史研究和对照证据保留。",
     "Pi Dependency Review 已批准精确 Core/AI 依赖和最小 Adapter；SQLite backend、默认 Runtime 切换、合并和生产部署仍未批准。",
     "当前 Worker transport 证明独立进程协议与黄金路径，但尚未接入生产 Linux container/seccomp/network policy 或持久化 Queue/Run Store，因此不得用于生产或默认 Runtime。",
-    "Alpha 已将最低 Node 版本提升为 >=22.19.0；本轮 Full Verification 使用 Node 24.5.0 通过，正式 Runtime 仍须在构建与部署环境固定兼容版本。",
+    "Alpha 已将最低 Node 版本提升为 >=22.19.0；合并后 Full Verification 使用 Node 22.19.0 通过，正式 Runtime 仍须在构建与部署环境固定兼容版本。",
     "Pi SQLite Session backend 在 Node 22 显示 node:sqlite ExperimentalWarning；它不得替代 AlphaX 权威状态，只可作为 Runtime 短期上下文与恢复缓存候选。",
     "Pi 官方不内置文件、进程、网络或凭证权限系统；即使 Spike 通过，仍必须由 AlphaX 保留 one-run-per-process、OS 沙箱、环境 allowlist、Financial Tool Gateway 和 Final Gate。",
     "仅验证本地 Fixture 与隔离运行时闭环，不包含生产部署、生产 Queue 或生产凭证。",
@@ -130,5 +130,8 @@
     "不包含 AlphaBase 产业事实与证据内核、Personal Skill、Companion、Advisory 或交易。"
   ],
   "rollback": "默认 Runtime 仍为 RuntimeDouble，未迁移或删除用户权威状态。若 Managed Pi 候选失败，保持 RuntimeDouble，撤销 Managed Pi Adapter/Worker 与精确 Core/AI 根依赖，并归档独立 Spike；不得触碰 AlphaX 权威 Run、Gateway、Final Gate 或既有用户数据。",
-  "readyAt": "2026-08-20T04:25:22.344Z"
+  "readyAt": "2026-08-20T04:25:22.344Z",
+  "mergedAt": "2026-08-20T04:53:30.000Z",
+  "completedAt": "2026-08-20T04:53:30.000Z",
+  "mergeCommit": "2b78b9c"
 }

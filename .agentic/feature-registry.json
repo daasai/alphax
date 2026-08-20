@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-20T04:44:00.000Z",
+  "updatedAt": "2026-08-20T04:53:30.000Z",
   "features": [
     {
       "featureId": "001-agentic-coding-scaffold",
@@ -60,21 +60,19 @@
     {
       "featureId": "004-managed-dsh-runtime",
       "number": 4,
-      "status": "ready-to-merge",
+      "status": "completed",
       "specPath": "specs/004-managed-dsh-runtime",
       "registrySource": "main",
-      "workspace": "/Users/shawn/Nexus/Alpha/.worktrees/004-managed-dsh-runtime",
-      "branch": "feature/004-managed-dsh-runtime",
+      "workspace": "/Users/shawn/Nexus/Alpha/alpha",
+      "branch": "main",
       "readyAt": "2026-08-20T04:25:22.344Z",
-      "mergedAt": null,
-      "completedAt": null,
-      "mergeCommit": null,
+      "mergedAt": "2026-08-20T04:53:30.000Z",
+      "completedAt": "2026-08-20T04:53:30.000Z",
+      "mergeCommit": "2b78b9c",
       "supersededBy": null,
-      "blockers": [
-        "commit-and-merge"
-      ],
+      "blockers": [],
       "reconciliation": {
-        "state": "implementation-committed-and-approved",
+        "state": "merged-and-verified-on-main",
         "approvedAt": "2026-08-20"
       }
     },
