@@ -1,14 +1,14 @@
 {
   "schemaVersion": 3,
   "reconciliation": {
-    "state": "delivery-record-behind-historical-validation",
-    "reason": "Historical validation exists, but tasks, evidence and merge approval are not reconciled in this delivery record."
+    "state": "historical-validation-reconciled",
+    "reason": "隔离 worktree 中的历史实现、7 项测试和 3/4 live probe 结果已回收并在 main 重新验证。"
   },
   "featureId": "006-evidence-graph-factory-spike",
-  "status": "active",
+  "status": "completed",
   "risk": {
     "planned": "C2",
-    "actual": "C0",
+    "actual": "C1",
     "effective": "C2",
     "classifiedAt": "2026-08-19"
   },
@@ -34,10 +34,49 @@
       "basis": "用户明确要求“请启动spike，验证该方案”，批准 006-evidence-graph-factory-spike 的隔离 C2 实施；不包含 commit、merge、deploy、采购或生产动作。"
     },
     "merge": {
-      "approved": false
+      "approved": true,
+      "approvedAt": "2026-08-20",
+      "basis": "用户明确要求按推荐顺序完成工作，包含 Feature 006 的验证、集成与状态收口。"
     },
     "production": {
       "approved": false
     }
-  }
+  },
+  "acceptancePolicy": {
+    "userVisible": false
+  },
+  "limitations": [
+    "live probe 于 2026-08-19 验证 3/4 数据集；anns_d 因 PermissionDenied 保持 unverified。",
+    "探针摘要只保留状态、行数、字段完备率和哈希，原始响应与凭据不进入 Git。",
+    "本 Feature 是隔离 Spike，不修改 AlphaBase 运行时、生产数据或数据库 schema；不授权采购、push 或部署。"
+  ],
+  "rollback": "删除 experiments/evidence-graph-factory-spike 并回退本 Feature 的规格/Registry 状态；不会影响正式运行时或生产数据。",
+  "executionProfile": {
+    "tasks": []
+  },
+  "parallelPolicy": {
+    "mode": "single-writer-readonly-parallel",
+    "maxWriters": 1
+  },
+  "taskRuns": [],
+  "modelOverrides": [],
+  "metrics": {
+    "status": "not-instrumented"
+  },
+  "verification": {
+    "spikeUnit": "7 passed",
+    "liveProbe": "3 passed; anns_d unverified due PermissionDenied",
+    "preflight": "passed",
+    "typecheck": "passed",
+    "architecture": "passed",
+    "unit": "6 AlphaBase + 71 AlphaX passed",
+    "changed": "passed",
+    "full": "passed: build + 50 E2E tests",
+    "evidence": "generated"
+  },
+  "readyAt": "2026-08-20T04:43:21.645Z",
+  "mergedAt": "2026-08-20T04:44:00.000Z",
+  "completedAt": "2026-08-20T04:44:00.000Z",
+  "mergeCommit": "ced98fb",
+  "blockers": []
 }

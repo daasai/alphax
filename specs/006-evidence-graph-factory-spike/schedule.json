@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "featureId": "006-evidence-graph-factory-spike",
+  "ok": true,
+  "errors": [],
+  "mode": "single-writer-readonly-parallel",
+  "writerTaskCount": 0,
+  "waves": [
+    {
+      "wave": 0,
+      "tasks": []
+    },
+    {
+      "wave": 1,
+      "tasks": []
+    },
+    {
+      "wave": 2,
+      "tasks": []
+    },
+    {
+      "wave": 3,
+      "tasks": []
+    },
+    {
+      "wave": 4,
+      "tasks": []
+    }
+  ]
+}

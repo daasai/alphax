@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-20T04:38:00.000Z",
+  "updatedAt": "2026-08-20T04:44:00.000Z",
   "features": [
     {
       "featureId": "001-agentic-coding-scaffold",
@@ -97,19 +97,19 @@
     {
       "featureId": "006-evidence-graph-factory-spike",
       "number": 6,
-      "status": "active",
+      "status": "completed",
       "specPath": "specs/006-evidence-graph-factory-spike",
       "registrySource": "main",
-      "workspace": "/Users/shawn/Nexus/Alpha/.worktrees/006-evidence-graph-factory-spike",
-      "branch": "feature/006-evidence-graph-factory-spike",
-      "readyAt": null,
-      "mergedAt": null,
-      "completedAt": null,
-      "mergeCommit": null,
+      "workspace": "/Users/shawn/Nexus/Alpha/alpha",
+      "branch": "main",
+      "readyAt": "2026-08-20T04:43:21.645Z",
+      "mergedAt": "2026-08-20T04:44:00.000Z",
+      "completedAt": "2026-08-20T04:44:00.000Z",
+      "mergeCommit": "ced98fb",
       "supersededBy": null,
       "blockers": [],
       "reconciliation": {
-        "state": "delivery-record-behind-historical-validation"
+        "state": "historical-validation-reconciled"
       }
     },
     {
