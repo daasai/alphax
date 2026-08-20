@@ -10,9 +10,10 @@
   ],
   "scripts": {
     "dev": "npm run dev -w alphax",
+    "dev:alphabase": "npm run service -w @alpha/alphabase",
     "build": "npm run build -w alphax",
     "lint": "npm run lint -w alphax",
-    "typecheck": "npm run typecheck -w @alpha/alphabase && npm run typecheck -w alphax",
+    "typecheck": "npm run typecheck -w @alpha/contracts && npm run typecheck -w @alpha/alphabase && npm run typecheck -w alphax",
     "typecheck:baseline": "node scripts/agentic/typecheck-baseline.mjs",
     "arch:lint": "npm run arch:lint -w alphax",
     "test": "npm run test -w alphax",
@@ -24,16 +25,25 @@
     "agentic:context": "node scripts/agentic/build-context.mjs",
     "agentic:workspace": "node scripts/agentic/create-workspace.mjs",
     "agentic:risk": "node scripts/agentic/classify-change.mjs",
+    "agentic:route": "node scripts/agentic/route.mjs",
+    "agentic:schedule": "node scripts/agentic/schedule.mjs",
+    "agentic:metrics": "node scripts/agentic/metrics.mjs",
+    "agentic:prepare-e2e": "node scripts/agentic/prepare-e2e.mjs",
     "agentic:ci": "node scripts/agentic/ci-guard.mjs",
     "agentic:evidence": "node scripts/agentic/collect-evidence.mjs",
+    "agentic:feature-integrity": "node scripts/agentic/feature-integrity.mjs",
+    "agentic:registry": "node scripts/agentic/feature-registry.mjs",
     "agentic:close": "node scripts/agentic/close-feature.mjs",
     "verify:quick": "node scripts/agentic/verify.mjs quick",
+    "verify:preflight": "node scripts/agentic/preflight.mjs",
+    "verify:task": "node scripts/agentic/verify-task.mjs",
     "verify:changed": "node scripts/agentic/verify.mjs changed",
     "verify:full": "node scripts/agentic/verify.mjs full",
     "verify:release": "node scripts/agentic/verify.mjs release",
     "verify:dsh-reply-quality": "node scripts/agentic/verify-dsh-reply-quality.mjs",
     "verify:live-model-fixture": "node --env-file-if-exists=.env scripts/agentic/verify-live-model-fixture.mjs",
     "demo:dsh-spike": "npm --prefix spikes/dsh-dependency-rc7 run demo --",
-    "demo:dsh-spike:live": "npm --prefix spikes/dsh-dependency-rc7 run demo:live --"
+    "demo:dsh-spike:live": "npm --prefix spikes/dsh-dependency-rc7 run demo:live --",
+    "test:agentic": "node --test scripts/agentic/tests/*.test.mjs"
   }
 }

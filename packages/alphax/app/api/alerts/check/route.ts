@@ -46,7 +46,7 @@ export async function POST(req: Request) {
   if (conditions.length > 0 && tsCodes.length > 0) {
     const market = getMarketData();
     const snapshot = await market.getSnapshot({ tsCodes, limit: tsCodes.length });
-    newAlerts = evaluateConditions(conditions, snapshot.rows, snapshot.asOf, knownAlertIds);
+    newAlerts = await evaluateConditions(conditions, snapshot.rows, snapshot.asOf, knownAlertIds);
 
     if (newAlerts.length > 0) {
       await prisma.alert.createMany({

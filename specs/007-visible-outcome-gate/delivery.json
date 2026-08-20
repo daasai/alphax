@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 3,
+  "featureId": "007-visible-outcome-gate",
+  "status": "verifying",
+  "blockers": ["full-verification", "evidence", "merge-approval"],
+  "risk": { "planned": "C2", "actual": "C2", "effective": "C2", "classifiedAt": "2026-08-19" },
+  "scope": { "include": ["AGENTS.md", "package.json", "packages/alphax/eslint.config.mjs", "scripts/agentic", "specs/003-v3-agent-workbench-loop/delivery.json", "specs/007-visible-outcome-gate"] },
+  "acceptancePolicy": { "userVisible": false },
+  "requiredGates": ["doctor", "agentic-unit", "feature-integrity", "verify-changed", "merge-approval"],
+  "approvals": { "implementation": { "approved": true, "approvedAt": "2026-08-19", "basis": "User approved the C2 visible-outcome gate plan." }, "merge": { "approved": false }, "production": { "approved": false } },
+  "rollback": "Revert Feature 007 governance files; Feature 003 remains reopened until its product acceptance is repaired."
+}

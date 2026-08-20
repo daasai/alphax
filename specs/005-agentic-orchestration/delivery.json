@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 3,
+  "featureId": "005-agentic-orchestration",
+  "status": "completed",
+  "completedAt": "2026-08-19T06:10:37Z",
+  "mergeCommit": "09e4a38",
+  "risk": {
+    "planned": "C2",
+    "actual": "C2",
+    "effective": "C2",
+    "classifiedAt": "2026-08-19"
+  },
+  "scope": {
+    "include": [
+      ".agentic",
+      ".agents/skills/alpha-deliver-feature",
+      ".github/workflows/ci.yml",
+      "scripts/agentic",
+      "package.json",
+      "docs/adr/0010-adopt-task-aware-model-routing-and-single-writer-orchestration.md",
+      "specs/005-agentic-orchestration"
+    ]
+  },
+  "requiredGates": [
+    "doctor",
+    "risk",
+    "implementation-approval",
+    "route",
+    "schedule",
+    "preflight",
+    "agentic-unit",
+    "verify-changed",
+    "evidence",
+    "merge-approval"
+  ],
+  "approvals": {
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-19",
+      "basis": "用户明确要求 IMPLEMENT THIS PLAN，批准 005-agentic-orchestration 的 C2 脚手架实施；不包含 commit、merge、deploy 或生产动作。"
+    },
+    "merge": {
+      "approved": true,
+      "approvedAt": "2026-08-19",
+      "basis": "用户明确要求‘请部署到项目，在后续 feature 中验证’，批准将 005-agentic-orchestration 合并到本地项目主分支；不包含远端 push 或生产部署。"
+    },
+    "production": {
+      "approved": false
+    }
+  },
+  "executionProfile": {
+    "tasks": [
+      {
+        "id": "T001",
+        "taskKind": "product-design",
+        "complexity": "high",
+        "risk": "C2",
+        "ambiguity": "medium",
+        "writeMode": "read-only",
+        "dependencies": [],
+        "ownedPaths": [],
+        "acceptanceChecks": [
+          "agentic-unit"
+        ],
+        "recommendedModel": "gpt-5.6-sol",
+        "reasoningEffort": "high",
+        "overrideReason": null
+      },
+      {
+        "id": "T008",
+        "taskKind": "test-design",
+        "complexity": "medium",
+        "risk": "C1",
+        "ambiguity": "low",
+        "writeMode": "read-only",
+        "dependencies": [
+          "T001"
+        ],
+        "ownedPaths": [],
+        "acceptanceChecks": [
+          "agentic-unit"
+        ],
+        "recommendedModel": "gpt-5.6-luna",
+        "reasoningEffort": "low",
+        "overrideReason": null
+      },
+      {
+        "id": "T009",
+        "taskKind": "architecture",
+        "complexity": "high",
+        "risk": "C2",
+        "ambiguity": "medium",
+        "writeMode": "single-writer",
+        "dependencies": [
+          "T008"
+        ],
+        "ownedPaths": [
+          ".agentic/orchestration-policy.json"
+        ],
+        "acceptanceChecks": [
+          "agentic-unit"
+        ],
+        "recommendedModel": "gpt-5.6-sol",
+        "reasoningEffort": "high",
+        "overrideReason": null
+      },
+      {
+        "id": "T020",
+        "taskKind": "research",
+        "complexity": "medium",
+        "risk": "C0",
+        "ambiguity": "medium",
+        "writeMode": "read-only",
+        "dependencies": [],
+        "ownedPaths": [],
+        "acceptanceChecks": [
+          "agentic-unit"
+        ],
+        "recommendedModel": "gpt-5.6-luna",
+        "reasoningEffort": "low",
+        "overrideReason": null
+      },
+      {
+        "id": "T010",
+        "taskKind": "implementation",
+        "complexity": "medium",
+        "risk": "C2",
+        "ambiguity": "low",
+        "writeMode": "single-writer",
+        "dependencies": [
+          "T009"
+        ],
+        "ownedPaths": [
+          "scripts/agentic"
+        ],
+        "acceptanceChecks": [
+          "agentic-unit",
+          "typecheck",
+          "architecture"
+        ],
+        "recommendedModel": "gpt-5.6-terra",
+        "reasoningEffort": "medium",
+        "overrideReason": null
+      },
+      {
+        "id": "T021",
+        "taskKind": "verification",
+        "complexity": "low",
+        "risk": "C1",
+        "ambiguity": "low",
+        "writeMode": "read-only",
+        "dependencies": [
+          "T020"
+        ],
+        "ownedPaths": [],
+        "acceptanceChecks": [
+          "agentic-unit",
+          "typecheck",
+          "architecture",
+          "copy"
+        ],
+        "recommendedModel": "gpt-5.6-luna",
+        "reasoningEffort": "low",
+        "overrideReason": null
+      },
+      {
+        "id": "T023",
+        "taskKind": "final-review",
+        "complexity": "high",
+        "risk": "C2",
+        "ambiguity": "low",
+        "writeMode": "read-only",
+        "dependencies": [
+          "T021"
+        ],
+        "ownedPaths": [],
+        "acceptanceChecks": [
+          "agentic-unit",
+          "typecheck",
+          "architecture",
+          "copy"
+        ],
+        "recommendedModel": "gpt-5.6-sol",
+        "reasoningEffort": "high",
+        "overrideReason": null
+      }
+    ],
+    "singleWriter": {
+      "agentRole": "implementation-owner",
+      "model": "gpt-5.6-terra",
+      "worktree": "/Users/shawn/Nexus/Alpha/.worktrees/005-agentic-orchestration"
+    }
+  },
+  "parallelPolicy": {
+    "mode": "single-writer-readonly-parallel",
+    "maxWriters": 1,
+    "waves": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "sharedStateChecks": [
+      "build",
+      "e2e"
+    ]
+  },
+  "taskRuns": [
+    {
+      "taskId": "T010",
+      "category": "active",
+      "queuedAt": null,
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": null,
+      "model": "unreported-current-agent",
+      "reasoningEffort": "unknown",
+      "retries": 0,
+      "blockedReason": "任务级时间采集在本 Feature 实施开始后才可用，未反向编造开始时间。"
+    },
+    {
+      "taskId": "T010",
+      "category": "verification",
+      "startedAt": "2026-08-19T02:27:38.656Z",
+      "endedAt": "2026-08-19T02:27:48.031Z",
+      "durationMs": 9375,
+      "model": "unreported-current-agent",
+      "reasoningEffort": "unknown",
+      "retries": 0,
+      "blockedReason": null
+    },
+    {
+      "taskId": "T021",
+      "category": "verification",
+      "startedAt": "2026-08-19T04:06:13.184Z",
+      "endedAt": "2026-08-19T04:07:20.830Z",
+      "durationMs": 67646,
+      "model": "unreported-current-agent",
+      "reasoningEffort": "unknown",
+      "retries": 1,
+      "check": "e2e-full",
+      "blockedReason": "首次 full 发现 SQLite URL 相对 schema 解析错误，修正后 50/50 E2E 通过。"
+    }
+  ],
+  "modelOverrides": [],
+  "metrics": {
+    "status": "instrumentation-ready-pilot-pending",
+    "targetCycleReductionPercent": 30,
+    "pilotSampleCount": 3
+  },
+  "verification": {
+    "preflight": "passed",
+    "route": "passed",
+    "schedule": "passed",
+    "agenticUnit": "9 passed",
+    "changed": "passed",
+    "full": "passed",
+    "unit": "3 AlphaBase + 62 AlphaX passed",
+    "e2e": "50 passed with isolated agentic-e2e.db",
+    "build": "passed"
+  },
+  "limitations": [
+    "本 Feature 只实现本地确定性路由与编排合同，不调用模型 API 或自动创建 Agent。",
+    "历史样本缺少完整任务级时间戳，只能形成不完整回溯基线，不得声称已实现 30% 提速。",
+    "历史 004 编号冲突已由 Feature 011 迁移：Managed Runtime 保留 004，Industry Graph Spike 改为 010 并由 006 取代。"
+  ],
+  "rollback": "恢复 package、CI、verify 和 Skill 修改，移除新增 orchestration 策略、脚本、测试及 005 Feature 文件；不影响应用、数据库和既有 Feature 证据。",
+  "readyAt": "2026-08-19T06:00:25.950Z",
+  "mergedAt": "2026-08-19T06:10:37.000Z"
+}

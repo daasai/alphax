@@ -1,7 +1,17 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "featureId": "001-agentic-coding-scaffold",
-  "status": "active",
+  "status": "completed",
+  "readyAt": "2026-08-17T08:16:45.667Z",
+  "mergedAt": "2026-08-17T08:55:40.000Z",
+  "completedAt": "2026-08-20T04:10:17.000Z",
+  "mergeCommit": "843d1a7",
+  "reconciliation": {
+    "state": "historically-reconciled",
+    "previousState": "integrated-unreconciled",
+    "approvedAt": "2026-08-20",
+    "reason": "The user explicitly ratified Feature 001 as completed after confirming its historical integration."
+  },
   "risk": {
     "planned": "C2"
   },
@@ -39,7 +49,9 @@
       "basis": "User explicitly requested construction of the approved scaffold."
     },
     "merge": {
-      "approved": false
+      "approved": true,
+      "approvedAt": "2026-08-20",
+      "basis": "用户明确追认 Feature 001 completed。"
     },
     "production": {
       "approved": false

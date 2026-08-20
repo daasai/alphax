@@ -1,11 +1,16 @@
 import { existsSync, mkdirSync } from "node:fs";
 import { basename, dirname, resolve } from "node:path";
 import { deliveryFor, featureIdFromArgs, git, projectConfig, writeJson } from "./lib.mjs";
+import { readFeatureRegistry, validateFeatureRegistry } from "./feature-registry-lib.mjs";
 
 const args = process.argv.slice(2);
 const featureId = featureIdFromArgs(args);
 if (!featureId) throw new Error("Feature ID is required.");
 const { feature } = deliveryFor(featureId);
+const registry = readFeatureRegistry();
+const registryValidation = validateFeatureRegistry(registry);
+if (!registryValidation.ok) throw new Error(`Feature Registry is invalid.\n${registryValidation.errors.join("\n")}`);
+if (!registry.features.some((entry) => entry.featureId === feature.id)) throw new Error(`Feature ${feature.id} is not reserved in the Registry.`);
 const create = args.includes("--create");
 const current = args.includes("--current");
 if (!create && !current) throw new Error("Choose --create for an isolated worktree or --current for bootstrap only.");

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { getMarketData } from "@alpha/alphabase/market";
-import { percentileRank } from "@alpha/alphabase/analytics/returns";
+import { getMarketData } from "@/lib/alphabase/client";
+import { percentileRank } from "@/lib/alphabase/client";
 import { yearsAgoYmd, yyyymmdd } from "@alpha/alphabase/utils/dates";
 
 export const runtime = "nodejs";
@@ -51,7 +51,7 @@ export async function GET(
 
   const lastPe = pe.points.at(-1)?.value;
   const pePct =
-    lastPe == null ? null : percentileRank(
+    lastPe == null ? null : await percentileRank(
       pe.points.map((p) => p.value),
       lastPe,
     );

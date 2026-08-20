@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 3,
+  "featureId": "010-industry-graph-spike",
+  "status": "superseded",
+  "supersededBy": "006-evidence-graph-factory-spike",
+  "completedAt": "2026-08-20T00:00:00.000Z",
+  "reconciliation": {
+    "state": "renumbered-from-004",
+    "approvedAt": "2026-08-20"
+  },
+  "risk": {
+    "planned": "C2",
+    "actual": "C0",
+    "effective": "C2",
+    "classifiedAt": "2026-08-18"
+  },
+  "scope": {
+    "include": [
+      "docs/research/22-alphabase-industry-graph-scheme-a-spike-plan-2026-08-18.md",
+      "experiments/industry-graph-spike",
+      "specs/010-industry-graph-spike"
+    ]
+  },
+  "context": {
+    "documents": [
+      "AGENTS.md",
+      ".specify/memory/constitution.md",
+      "docs/adr/0006-alphax-agent-control-plane-dsh-runtime.md",
+      "docs/adr/0009-expand-seed-alphabase-tushare-data-service-authority.md",
+      "docs/prd/v0.5-alphabase-industry-evidence-monitoring-design-v0.1.md",
+      "docs/research/22-alphabase-industry-graph-scheme-a-spike-plan-2026-08-18.md"
+    ]
+  },
+  "requiredGates": [
+    "doctor",
+    "risk",
+    "implementation-approval",
+    "fixture-unit",
+    "replay",
+    "provider-permission",
+    "security-isolation",
+    "verify-changed",
+    "evidence",
+    "merge-approval"
+  ],
+  "approvals": {
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-18",
+      "basis": "用户明确要求继续，直到彻底验证 Spike，并搭建可体验的 Spike Demo；批准范围仅限本 Feature 的隔离实验目录、fixture、Demo 与已有授权下的低频只读探针。"
+    },
+    "merge": {
+      "approved": false
+    },
+    "production": {
+      "approved": false
+    }
+  },
+  "limitations": [
+    "不修改 AlphaBase 正式包、生产配置、正式存储或用户接口。",
+    "不申请账户、不购买额度、不绕过登录、不共享供应商凭证。",
+    "授权未确认时，不保存第三方原始响应，仅保留允许的脱敏摘要、字段清单和统计。",
+    "产业关系不构成财务、价格或投资影响结论。"
+  ],
+  "rollback": "删除 experiments/industry-graph-spike 和本 Feature 的文档/证据目录即可完整回退；不涉及 schema、迁移、生产数据或运行时依赖。"
+}

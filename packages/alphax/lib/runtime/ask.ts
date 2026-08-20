@@ -10,6 +10,7 @@ import {
   type ResearchResult,
 } from "@alpha/alphabase/domain/types";
 import { sha256 } from "@alpha/alphabase/utils/hash";
+import { resolveMarketProvider } from "@/lib/alphabase/client";
 
 export interface AskResearchResult {
   runId: string;
@@ -115,7 +116,7 @@ export async function askResearch(
     timelineEvent: { at: new Date().toISOString(), status: "completed" },
   });
 
-  const marketProvider = process.env.MARKET_DATA_PROVIDER ?? "unset";
+  const marketProvider = await resolveMarketProvider();
   const providerMode = plannerMode === "llm" ? "llm" : marketProvider;
 
   return {

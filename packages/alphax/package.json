@@ -27,6 +27,7 @@
     "test:e2e:update-snapshots": "playwright test --update-snapshots"
   },
   "dependencies": {
+    "@alpha/contracts": "*",
     "@alpha/alphabase": "*",
     "@auth/prisma-adapter": "^2.11.3",
     "@earendil-works/pi-agent-core": "0.84.2",

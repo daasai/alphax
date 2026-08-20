@@ -19,7 +19,7 @@ A 股 AI 原生研究工作台。Monorepo 结构：**AlphaX**（用户系统 + A
 
 - `app/` `components/` — 页面、Route Handlers、UI
 - `lib/ai/` `lib/engine/` `lib/runtime/` — Agent 规划与研究编排（持有用户上下文）
-- `lib/alphabase/client.ts` — 调用 AlphaBase 数据层
+- `lib/alphabase/client.ts` — 通过私有 HTTP 调用独立 AlphaBase 服务；禁止进程内 Provider 回退
 - `lib/auth.ts` `proxy.ts` `prisma/` — 用户态
 
 **AlphaBase**（`packages/alphabase/`）
@@ -36,6 +36,7 @@ A 股 AI 原生研究工作台。Monorepo 结构：**AlphaX**（用户系统 + A
 3. 用户持仓、对话、判断前提留在 AlphaX；AlphaBase 对业务意图零感知
 4. 对外文案禁止「买入推荐」「卖出推荐」「稳赚」「必涨」（护栏：`npm run check:copy`）
 5. Tushare token 不得进 git；CI 默认 `MARKET_DATA_PROVIDER=fixture`
+6. AlphaX 运行时代码不得直接导入 AlphaBase market/tushare Provider；正式金融取数必须经 `lib/alphabase/client.ts` 调用独立进程（护栏：`arch:lint`）
 
 ### 程序化检查（完成任务前必须全部通过）
 
@@ -46,6 +47,12 @@ npm run arch:lint
 MARKET_DATA_PROVIDER=fixture npm run lint
 MARKET_DATA_PROVIDER=fixture npm run test
 ```
+
+### 用户可见结果验收
+
+- 对用户可见的持久化、投影、刷新或恢复能力，验收必须断言用户可读的内容、数据状态、证据/截止时间与可用动作；组件 ID、版本号、`live` 标记、HTTP 成功或数据库记录不能替代结果验收。
+- 每个用户故事在 `delivery.json` 的 `acceptanceFlows` 中声明路由、前置状态、对应 E2E 和至少一个用户可见断言。关闭前的 `agentic:feature-integrity` 必须校验这些绑定以及任务/证据中引用的文件真实存在。
+- 若实现只能保存 Definition 或引用，必须明确标为“结构保存”或未完成；不得宣称为可恢复、可用或自动更新的工作台。
 
 ### 架构变更规约
 

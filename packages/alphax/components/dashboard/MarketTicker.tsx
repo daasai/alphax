@@ -81,7 +81,7 @@ export function MarketTicker() {
   return (
     <div>
       <div className="mb-2 flex flex-wrap items-center gap-2 text-[11px] text-on-surface-variant">
-        <span>
+        <span data-testid="timestamp">
           数据截至 {asOf ?? "—"} ·{" "}
           {provider === "tushare" ? (
             "Tushare 实时"

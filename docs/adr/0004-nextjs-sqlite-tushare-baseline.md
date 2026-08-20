@@ -1,7 +1,7 @@
 # ADR 0004｜采用 Next.js 单体 + Prisma/SQLite + Tushare 适配器作为运行基线
 
 日期: 2026-08-13
-状态: Accepted
+状态: Superseded by [0013](0013-separate-alphax-alphabase-processes.md)
 
 ## 上下文（Context）
 

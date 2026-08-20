@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "featureId": "009-split-alphax-alphabase-processes",
+  "ok": true,
+  "errors": [],
+  "mode": "single-writer-readonly-parallel",
+  "writerTaskCount": 3,
+  "waves": [
+    {
+      "wave": 0,
+      "tasks": [
+        "T001"
+      ]
+    },
+    {
+      "wave": 1,
+      "tasks": []
+    },
+    {
+      "wave": 2,
+      "tasks": [
+        "T002",
+        "T004",
+        "T008"
+      ]
+    },
+    {
+      "wave": 3,
+      "tasks": [
+        "T015"
+      ]
+    },
+    {
+      "wave": 4,
+      "tasks": []
+    }
+  ]
+}

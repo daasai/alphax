@@ -30,18 +30,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Test mode is not enabled" }, { status: 403 });
   }
 
-  const body = await request.json().catch(() => ({})) as { name?: string };
+  const body = await request.json().catch(() => ({})) as { name?: string; testIdentity?: string };
   const name = (body.name ?? "").trim();
+  const testIdentity = body.testIdentity?.trim();
 
   if (!name) {
     return NextResponse.json({ error: "name is required" }, { status: 400 });
   }
 
   // Find or create test user
-  let user = await prisma.user.findFirst({ where: { name } });
+  let user = await prisma.user.findFirst({ where: testIdentity ? { email: `${testIdentity}@e2e.local` } : { name } });
   if (!user) {
     user = await prisma.user.create({
-      data: { name, image: null },
+      data: { name, image: null, email: testIdentity ? `${testIdentity}@e2e.local` : null },
     });
   }
 

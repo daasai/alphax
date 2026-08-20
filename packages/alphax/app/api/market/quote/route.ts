@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { getMarketData } from "@alpha/alphabase/market";
-import { resolveMarketProvider } from "@alpha/alphabase/market/provider";
+import { getMarketData, resolveMarketProvider } from "@/lib/alphabase/client";
 
 export async function GET(request: Request) {
   try {
@@ -15,7 +14,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "codes query param required" }, { status: 400 });
     }
 
-    const provider = resolveMarketProvider();
+    const provider = await resolveMarketProvider();
     const market = getMarketData();
     const snapshots = await market.getSnapshot({ tsCodes: codes, limit: codes.length });
 

@@ -10,7 +10,7 @@ export function AlertsCard() {
 
   if (!top) {
     return (
-      <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
+      <div data-testid="alerts-card" className="rounded-xl border border-outline-variant bg-surface-container-lowest p-4">
         <div className="text-xs font-medium text-on-surface-variant">事实变化</div>
         <div className="font-display mt-2 text-base font-semibold text-on-surface">暂无新提醒</div>
         <p className="mt-1 text-sm text-on-surface-variant">
@@ -25,6 +25,7 @@ export function AlertsCard() {
 
   return (
     <Link
+      data-testid="alerts-card"
       href="/notifications"
       className="block rounded-xl border border-primary/30 bg-surface-container-lowest p-4 hover:border-primary/50"
     >

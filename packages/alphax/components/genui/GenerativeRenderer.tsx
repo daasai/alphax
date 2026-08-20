@@ -9,7 +9,7 @@ function Status({ state }: { state?: string }) {
 
 export function GenerativeRenderer({ node, isSelected = false, onSelect }: { node: ComponentNode; isSelected?: boolean; onSelect?: (id: string) => void }) {
   const props = node.props as Record<string, unknown>;
-  const selected = node.persistable;
+  const selected = node.persistable && Boolean(onSelect);
   const blocked = node.state === "failed" || node.state === "conflict";
   return (
     <section className="rounded-2xl border border-outline-variant/60 bg-surface-container-lowest p-4 shadow-sm" aria-labelledby={`${node.id}-title`}>

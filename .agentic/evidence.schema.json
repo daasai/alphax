@@ -12,7 +12,19 @@
     "reports": { "type": "array" },
     "limitations": { "type": "array" },
     "rollback": { "type": "string", "minLength": 1 },
-    "approvals": { "type": "object" }
+    "approvals": { "type": "object" },
+    "orchestration": {
+      "type": "object",
+      "properties": {
+        "policy": { "type": "string" },
+        "executionProfile": { "type": "object" },
+        "parallelPolicy": { "type": "object" },
+        "modelOverrides": { "type": "array" },
+        "schedule": { "type": ["string", "null"] },
+        "metrics": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
   },
   "additionalProperties": true
 }

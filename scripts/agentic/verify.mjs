@@ -29,11 +29,14 @@ function validateFeature() {
   if (missing.length) throw new Error(`Missing Feature artifacts: ${missing.join(", ")}`);
   if (value.status === "draft") throw new Error("Feature delivery status is still draft.");
   execute(run("risk", process.execPath, ["scripts/agentic/classify-change.mjs", feature.id], { capture: true }));
+  execute(run("preflight", process.execPath, ["scripts/agentic/preflight.mjs", feature.id], { capture: true }));
+  execute(run("feature-integrity", process.execPath, ["scripts/agentic/feature-integrity.mjs", feature.id], { capture: true }));
   return value;
 }
 
 function quick() {
   execute(run("doctor", process.execPath, ["scripts/agentic/doctor.mjs", "--json"], { capture: true }));
+  execute(npmRun("agentic-unit", "test:agentic"));
   execute(npmRun("typecheck-baseline", "typecheck:baseline"));
   execute(npmRun("architecture", "arch:lint"));
   execute(npmRun("unit", "test:unit"));
@@ -46,15 +49,16 @@ try {
   if (mode === "changed" || mode === "release" || (mode === "full" && featureId)) {
     delivery = validateFeature();
   }
+  if (["changed", "full", "release"].includes(mode)) execute(run("lint-baseline", process.execPath, ["scripts/agentic/lint-baseline.mjs"]));
   quick();
   if (delivery?.requiredGates?.includes("dsh-reply-quality-evaluation")) {
     execute(npmRun("dsh-reply-quality", "verify:dsh-reply-quality"));
   }
   if (mode === "changed") execute(npmRun("build", "build"));
   if (mode === "full" || mode === "release") {
-    execute(run("lint-baseline", process.execPath, ["scripts/agentic/lint-baseline.mjs"]));
     execute(npmRun("build", "build"));
-    execute(npmRun("e2e", "test:e2e"));
+    execute(run("prepare-e2e", process.execPath, ["scripts/agentic/prepare-e2e.mjs"], { capture: true }));
+    execute(npmRun("e2e", "test:e2e", [], { env: { DATABASE_URL: "file:./agentic-e2e.db" } }));
   }
   if (mode === "release") {
     if (!delivery.rollback?.trim()) throw new Error("Release requires rollback guidance in delivery.json.");

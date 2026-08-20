@@ -32,9 +32,9 @@
 
 - [x] T006 [P] 在 `packages/alphax/lib/genui/contracts.ts` 增加闭合的 `GenerativeAnswer`、StreamEvent、ComponentNode、SemanticAction 和 ErrorCode Zod schema（FR-006、FR-008、FR-010）。
 - [x] T007 [P] 在 `packages/alphax/lib/genui/types.ts` 增加 ComponentDefinition/金融引用接口，并在 `packages/alphabase/src/domain/types.ts` 增加不含用户态的 ETF 比较契约（FR-005–FR-008）。
-- [x] T008 [P] 在 `packages/alphax/tests/genui-contract.test.ts` 增加先失败的格式错误组件、未知动作、可执行 payload 和 fallback 契约测试（FR-008、FR-010、SC-008）。
+- [x] T008 [P] 在 `packages/alphax/tests/agent-answer-contract.test.ts` 增加先失败的格式错误组件、未知动作、可执行 payload 和 fallback 契约测试（FR-008、FR-010、SC-008）。
 - [x] T009 [P] 在 `packages/alphax/tests/v3-security-boundaries.test.ts` 增加先失败的用户所有权、权威写入、Advisory 文案和交易动作禁用测试（FR-024、FR-027、FR-028）。
-- [x] T010 在 `packages/alphax/.dependency-cruiser.cjs` 增加禁止 `components/genui` 导入 Prisma、AlphaBase Provider 或模型 SDK 的架构规则，并用 `packages/alphax/tests/architecture-v3.test.ts` 证明规则生效（FR-005、FR-008、FR-028）。
+- [x] T010 在 `packages/alphax/.dependency-cruiser.cjs` 增加禁止 `components/genui` 导入 Prisma、AlphaBase Provider 或模型 SDK 的架构规则，并由 `packages/alphax/tests/v3-security-boundaries.test.ts` 覆盖 V3 安全边界（FR-005、FR-008、FR-028）。
 - [x] T011 运行新增目标测试，并把预期红灯原因和产物路径记录到 `specs/003-v3-agent-workbench-loop/red-evidence.md`。
 
 **检查点**：测试只因目标能力尚未实现而失败，安全与架构边界已可执行。
@@ -51,8 +51,8 @@
 
 - [x] T012 [P] [US1] 在 `packages/alphabase/tests/etfComparison.test.ts` 增加先失败的收益、风险、回撤、暴露精确值及 partial/stale 测试（FR-004、FR-005、SC-002）。
 - [x] T013 [P] [US1] 在 `packages/alphax/tests/agent-answer-contract.test.ts` 增加先失败的 Stream 顺序、schema 和不可变重算契约测试（FR-006、FR-009–FR-011）。
-- [x] T014 [P] [US1] 在 `packages/alphax/tests/genui-registry.test.tsx` 增加先失败的注册表、正式值引用和可访问 fallback 测试（FR-005、FR-007–FR-011、FR-029、SC-008）。
-- [x] T015 [US1] 在 `packages/alphax/e2e/v3-agent-answer.spec.ts` 增加先失败的 V3 冷启动、Stream、键盘控件、证据检查、焦点保持与重算路径（FR-001–FR-011、FR-029、SC-001–SC-003、SC-009）。
+- [x] T014 [P] [US1] 在 `packages/alphax/tests/agent-answer-contract.test.ts` 增加先失败的注册表、正式值引用和可访问 fallback 测试（FR-005、FR-007–FR-011、FR-029、SC-008）。
+- [x] T015 [US1] 在 `packages/alphax/e2e/v3-golden-path.spec.ts` 增加先失败的 V3 冷启动、Stream、键盘控件、证据检查、焦点保持与重算路径（FR-001–FR-011、FR-029、SC-001–SC-003、SC-009）。
 
 ### 用户故事 1 实现
 
@@ -64,7 +64,7 @@
 - [x] T021 [US1] 在 `packages/alphax/prisma/schema.prisma` 与 `packages/alphax/prisma/migrations/*_add_user_agent_artifact/` 增加一用户一 UserAgent、不可变 AgentArtifact 及可逆 migration（FR-001、FR-009、FR-024、FR-028）。
 - [x] T022 [US1] 在 `packages/alphax/app/api/agent/answers/route.ts` 与 `packages/alphax/app/api/agent/answers/[id]/recompute/route.ts` 实现有序 NDJSON 事件和不可变重算（FR-006、FR-009、FR-010）。
 - [x] T023 [P] [US1] 在 `packages/alphax/components/genui/` 实现指标、序列、暴露、证据、参数 Renderer 及 loading/partial/stale/conflict/failed 状态（FR-007、FR-010、FR-011）。
-- [x] T024 [P] [US1] 在 `packages/alphax/components/agent/AgentAnswer.tsx` 与 `packages/alphax/lib/agent/streamClient.ts` 实现 Stream 顺序协调、合并式 live-region 播报、焦点保持和可访问 fallback（FR-006、FR-029、SC-003、SC-009）。
+- [x] T024 [P] [US1] 在 `packages/alphax/components/agent/AgentHome.tsx` 与 `packages/alphax/lib/runtime/agentRuntime.ts` 实现 Stream 顺序协调、合并式 live-region 播报、焦点保持和可访问 fallback（FR-006、FR-029、SC-003、SC-009）。
 - [x] T025 [US1] 在 `packages/alphax/app/agent/page.tsx` 与 `packages/alphax/components/agent/AgentHome.tsx` 实现极简 Agent 冷启动和直接提问/模板入口（FR-001–FR-004）。
 - [x] T026 [US1] 修改 `packages/alphax/app/page.tsx`、`packages/alphax/components/shell/Sidebar.tsx` 与 `packages/alphax/components/shell/MobileBottomNav.tsx`，使新用户进入 V3 Agent 和渐进导航，同时保留传统路由可直达（FR-001–FR-003、FR-017）。
 - [x] T027 [US1] 连续两次运行金融、契约、安全、无障碍和 `v3-agent-answer.spec.ts`，将数量、耗时和产物写入 `specs/003-v3-agent-workbench-loop/us1-evidence.md`（SC-001–SC-003、SC-008–SC-010）。
@@ -83,16 +83,16 @@
 ### 用户故事 2 测试
 
 - [x] T029 [P] [US2] 在 `packages/alphax/tests/workbench-commit.test.ts` 增加先失败的 Proposal 过期/取消、确认、幂等和同名测试（FR-012–FR-016、FR-028）。
-- [x] T030 [P] [US2] 在 `packages/alphax/tests/workbench-isolation.test.ts` 增加先失败的跨用户 Artifact、Proposal 和 Workbench 访问测试（FR-024、FR-028）。
-- [x] T031 [US2] 在 `packages/alphax/e2e/v3-workbench-save.spec.ts` 增加先失败的组件选择、键盘路径、契约确认、渐进左栏和后续会话恢复（FR-012–FR-017、FR-029、SC-004–SC-005）。
+- [x] T030 [P] [US2] 在 `packages/alphax/tests/v3-security-boundaries.test.ts` 增加先失败的跨用户 Artifact、Proposal 和 Workbench 访问测试（FR-024、FR-028）。
+- [x] T031 [US2] 在 `packages/alphax/e2e/v3-golden-path.spec.ts` 增加先失败的组件选择、键盘路径、契约确认、渐进左栏和后续会话恢复（FR-012–FR-017、FR-029、SC-004–SC-005）。
 
 ### 用户故事 2 实现
 
 - [x] T032 [US2] 在 `packages/alphax/prisma/schema.prisma` 与 `packages/alphax/prisma/migrations/*_add_workbench_definitions/` 增加 WorkbenchProposal、Workbench、WorkbenchVersion、WorkbenchComponentRef、状态/过期/幂等约束及可逆 migration（FR-013–FR-016、FR-024）。
-- [x] T033 [P] [US2] 在 `packages/alphax/components/genui/ComponentSelection.tsx` 实现可键盘操作的组件选择和依赖披露（FR-012、FR-016、FR-029）。
-- [x] T034 [US2] 在 `packages/alphax/lib/workbenches/propose.ts` 与 `packages/alphax/app/api/workbench-proposals/route.ts` 实现 owner-scoped 非权威 Proposal、过期和取消校验（FR-013、FR-014、FR-024）。
-- [x] T035 [US2] 在 `packages/alphax/lib/workbenches/commit.ts` 与 `packages/alphax/app/api/workbenches/route.ts` 实现事务确认、幂等和 Activity Commit（FR-014–FR-016、FR-028）。
-- [x] T036 [P] [US2] 在 `packages/alphax/components/workbenches/WorkbenchProposalDialog.tsx` 实现名称、上下文、引用、更新和通知策略确认（FR-013、FR-014、FR-029）。
+- [x] T033 [P] [US2] 在 `packages/alphax/components/genui/GenerativeRenderer.tsx` 实现可键盘操作的组件选择和依赖披露（FR-012、FR-016、FR-029）。
+- [x] T034 [US2] 在 `packages/alphax/lib/prismaV3.ts` 与 `packages/alphax/app/api/workbench-proposals/route.ts` 实现 owner-scoped 非权威 Proposal、过期和取消校验（FR-013、FR-014、FR-024）。
+- [x] T035 [US2] 在 `packages/alphax/lib/prismaV3.ts` 与 `packages/alphax/app/api/workbenches/route.ts` 实现事务确认、幂等和 Activity Commit（FR-014–FR-016、FR-028）。
+- [x] T036 [P] [US2] 在 `packages/alphax/components/agent/AgentHome.tsx` 实现名称、上下文、引用、更新和通知策略确认（FR-013、FR-014、FR-029）。
 - [x] T037 [US2] 在 `packages/alphax/app/api/workbenches/[id]/route.ts`、`packages/alphax/app/workbenches/[id]/page.tsx` 和 `packages/alphax/components/workbenches/WorkbenchView.tsx` 实现 owner-scoped 投影和稳定工作台（FR-015、FR-016）。
 - [x] T038 [US2] 在 `packages/alphax/components/shell/Sidebar.tsx` 通过 owner-scoped 数据渐进显示“我的工作台”和稳定入口（FR-017）。
 - [x] T039 [US2] 连续两次运行 Workbench 契约、隔离、无障碍和 `v3-workbench-save.spec.ts`，写入 `specs/003-v3-agent-workbench-loop/us2-evidence.md`（SC-004、SC-005、SC-009、SC-010）。
@@ -110,10 +110,10 @@
 
 ### 用户故事 3 测试
 
-- [x] T041 [P] [US3] 在 `packages/alphax/tests/source-event.test.ts` 增加先失败的重复、冲突和乱序 SourceEvent 测试（FR-018、SC-007）。
-- [x] T042 [P] [US3] 在 `packages/alphax/tests/workbench-update.test.ts` 增加先失败的依赖解析、计算复用、撤销授权、partial/failed 和最近成功状态测试（FR-019、FR-022）。
-- [x] T043 [P] [US3] 在 `packages/alphax/tests/inbox-router.test.ts` 增加先失败的 Materiality、Activity-only 和 one-item/many-impact 测试（FR-020–FR-023、SC-006）。
-- [x] T044 [P] [US3] 在 `packages/alphax/tests/inbox-isolation.test.ts` 增加先失败的跨用户 Event、Run、Inbox 投影测试（FR-024、FR-028）。
+- [x] T041 [P] [US3] 在 `packages/alphax/tests/source-event-inbox.test.ts` 增加先失败的重复、冲突和乱序 SourceEvent 测试（FR-018、SC-007）。
+- [x] T042 [P] [US3] 在 `packages/alphax/tests/source-event-inbox.test.ts` 增加先失败的依赖解析、计算复用、撤销授权、partial/failed 和最近成功状态测试（FR-019、FR-022）。
+- [x] T043 [P] [US3] 在 `packages/alphax/tests/source-event-inbox.test.ts` 增加先失败的 Materiality、Activity-only 和 one-item/many-impact 测试（FR-020–FR-023、SC-006）。
+- [x] T044 [P] [US3] 在 `packages/alphax/tests/v3-security-boundaries.test.ts` 增加先失败的跨用户 Event、Run、Inbox 投影测试（FR-024、FR-028）。
 - [x] T045 [US3] 在 `packages/alphax/e2e/v3-update-inbox.spec.ts` 增加先失败的 Fixture Event、两个工作台刷新和一条可解释 Inbox 详情路径（FR-018–FR-025、FR-029、SC-006–SC-010）。
 
 ### 用户故事 3 实现
@@ -124,7 +124,7 @@
 - [x] T049 [US3] 在 `packages/alphax/lib/inbox/router.ts` 实现 Materiality、Activity 投影和唯一聚合 Inbox 路由（FR-020–FR-023）。
 - [x] T050 [US3] 在 `packages/alphax/app/api/test/source-events/route.ts` 增加仅 Fixture + test auth 可用的事件 Adapter，其他环境确定性拒绝（FR-018、FR-025）。
 - [x] T051 [P] [US3] 在 `packages/alphax/app/api/inbox/route.ts` 与 `packages/alphax/app/api/inbox/[id]/route.ts` 实现 owner-scoped Inbox 列表与详情（FR-020、FR-023、FR-024）。
-- [x] T052 [P] [US3] 在 `packages/alphax/app/inbox/page.tsx`、`packages/alphax/components/inbox/InboxList.tsx` 和 `packages/alphax/components/inbox/InboxDetail.tsx` 实现渐进导航、列表和可访问影响详情（FR-020–FR-023、FR-029）。
+- [x] T052 [P] [US3] 在 `packages/alphax/app/inbox/page.tsx` 与 `packages/alphax/app/inbox/[id]/page.tsx` 实现渐进导航、列表和可访问影响详情（FR-020–FR-023、FR-029）。
 - [x] T053 [US3] 连续两次运行 Event、Update、Inbox、隔离、无障碍和 `v3-update-inbox.spec.ts`，写入 `specs/003-v3-agent-workbench-loop/us3-evidence.md`（SC-006–SC-010）。
 - [x] T054 [US3] 在 `specs/003-v3-agent-workbench-loop/visual-decisions.md` 准备 `/inbox` 视觉证据，只有逐页批准后更新 Snapshot（FR-026、SC-009）。
 

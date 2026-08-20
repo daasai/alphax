@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 3,
+  "featureId": "011-feature-registry-normalization",
+  "status": "completed",
+  "readyAt": "2026-08-20T02:45:00.000Z",
+  "mergedAt": "2026-08-20T02:48:41.000Z",
+  "completedAt": "2026-08-20T02:48:41.000Z",
+  "mergeCommit": "e98a169",
+  "blockers": [],
+  "risk": {
+    "planned": "C2",
+    "actual": "C2",
+    "effective": "C2",
+    "classifiedAt": "2026-08-20"
+  },
+  "scope": {
+    "include": [
+      ".agentic/feature-registry.json",
+      ".agentic/feature-registry.schema.json",
+      ".agentic/workspaces/010-industry-graph-spike.json",
+      ".agents/skills/alpha-deliver-feature/SKILL.md",
+      ".agents/skills/speckit-specify/SKILL.md",
+      "scripts/agentic",
+      "package.json",
+      "docs/development/agentic-delivery.md",
+      "specs/001-agentic-coding-scaffold/delivery.json",
+      "specs/002-e2e-quality-recovery/delivery.json",
+      "specs/003-v3-agent-workbench-loop/delivery.json",
+      "specs/004-managed-dsh-runtime",
+      "specs/005-agentic-orchestration",
+      "specs/006-evidence-graph-factory-spike/delivery.json",
+      "specs/007-visible-outcome-gate/delivery.json",
+      "specs/008-tushare-multi-credential-adapter/delivery.json",
+      "specs/009-split-alphax-alphabase-processes/delivery.json",
+      "specs/010-industry-graph-spike",
+      "specs/011-feature-registry-normalization"
+    ]
+  },
+  "requiredGates": [
+    "doctor",
+    "registry",
+    "negative-validation",
+    "agentic-unit",
+    "architecture",
+    "verify-changed",
+    "evidence",
+    "merge-approval"
+  ],
+  "approvals": {
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-20",
+      "basis": "用户批准 Feature Registry 整理方案，并明确同意保留 Managed Runtime 为 004、将 Industry Graph Spike 迁为 010 且由 006 取代。"
+    },
+    "merge": {
+      "approved": true,
+      "approvedAt": "2026-08-20",
+      "basis": "用户明确批准 commit/merge Feature 011。"
+    },
+    "production": {
+      "approved": false
+    }
+  },
+  "limitations": [
+    "001 缺少明确的历史合并审批，本 Feature 仅登记 integrated-unreconciled，不追认为 completed。",
+    "004-managed-dsh-runtime 的规格已登记到主线，但运行时实现仍在独立工作树中；本 Feature 不合并或关闭该运行时实现。",
+    "本 Feature 不清理任何包含用户修改的历史 worktree。"
+  ],
+  "verification": {
+    "registry": "passed: 11 Features, no identity conflicts; next number 012",
+    "negativeValidation": "passed: duplicate number, invalid status, unregistered worktree Feature and completed without Git facts are rejected",
+    "agenticUnit": "15 passed",
+    "typecheckBaseline": "passed: 0 remaining violations",
+    "architecture": "passed: 270 modules, 844 dependencies, no new violations",
+    "unit": "6 AlphaBase and 71 AlphaX passed",
+    "copy": "passed",
+    "build": "passed",
+    "changed": "passed"
+  },
+  "rollback": "使用 /tmp/alpha-feature-registry-before-9obrC0 中的迁移前快照恢复 Registry 文件和 010 重编号；保留任务开始前已有的用户修改。",
+  "executionProfile": {
+    "tasks": []
+  },
+  "parallelPolicy": {
+    "mode": "single-writer-readonly-parallel",
+    "maxWriters": 1
+  },
+  "taskRuns": [],
+  "modelOverrides": [],
+  "metrics": {
+    "status": "not-instrumented"
+  }
+}

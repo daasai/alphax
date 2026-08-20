@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getMarketData } from "@alpha/alphabase/market";
+import { getMarketData, resolveMarketProvider } from "@/lib/alphabase/client";
 
 export async function GET(request: Request) {
   try {
@@ -10,7 +10,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ results: [] });
     }
 
-    const provider = process.env.MARKET_DATA_PROVIDER;
+    const provider = await resolveMarketProvider();
     const market = getMarketData();
     const results = await market.searchSecurities(q);
 

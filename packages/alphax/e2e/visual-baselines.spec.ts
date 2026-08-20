@@ -7,7 +7,7 @@
  * at 1280×800 desktop viewport in fixture mode.
  */
 import { test, expect } from "@playwright/test";
-import { loginAsTestUser } from "./helpers/auth";
+import { ensureE2EDemoData, loginAsTestUser, resetClientStore } from "./helpers/auth";
 
 const ROUTES = [
   { path: "/dashboard", label: "Dashboard" },
@@ -19,13 +19,30 @@ const ROUTES = [
   { path: "/trade", label: "Trade" },
   { path: "/history", label: "History" },
 ];
+const VISUAL_IDENTITY = "visual-baseline";
+
+async function seedDashboardAlert(page: import("@playwright/test").Page) {
+  const response = await page.request.post("/api/alerts/check", {
+    data: {
+      conditions: [{ object: "新易盛 (300502.SZ)", metricOrSource: "PCT_CHG", operator: "≥", threshold: "-999", frequency: "手动刷新", limitations: "视觉基线固定状态" }],
+      knownAlertIds: [],
+      sendEmail: false,
+    },
+  });
+  expect(response.ok()).toBeTruthy();
+}
 
 test.describe("Visual baselines — 8 primary work surfaces", () => {
   test.use({ viewport: { width: 1280, height: 800 } });
 
   for (const { path, label } of ROUTES) {
     test(`${label} layout baseline`, async ({ page }) => {
-      await loginAsTestUser(page);
+      await loginAsTestUser(page, "E2E Test User", VISUAL_IDENTITY);
+      await resetClientStore(page);
+      if (path === "/dashboard") {
+        await ensureE2EDemoData(page, "E2E Test User", VISUAL_IDENTITY);
+        await seedDashboardAlert(page);
+      }
       await page.goto(path);
       // Wait for content to stabilize (skeleton → content or nav landmarks)
       await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {});
@@ -38,6 +55,7 @@ test.describe("Visual baselines — 8 primary work surfaces", () => {
         // Mask dynamic timestamp / badge text to avoid false positives
         mask: [
           page.locator('[data-testid="timestamp"]'),
+          page.getByTestId("alerts-card"),
           page.locator(".animate-pulse"),
         ],
       });

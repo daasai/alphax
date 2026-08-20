@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 3,
+  "featureId": "009-split-alphax-alphabase-processes",
+  "status": "completed",
+  "risk": {
+    "planned": "C2",
+    "actual": "C2",
+    "effective": "C2",
+    "classifiedAt": "2026-08-19"
+  },
+  "scope": {
+    "include": [
+      "packages/contracts",
+      "packages/alphabase/src/http",
+      "packages/alphabase/tests",
+      "packages/alphabase/.env.example",
+      "packages/alphabase/package.json",
+      "packages/alphax/lib/alphabase",
+      "packages/alphax/app/api",
+      "packages/alphax/lib/engine",
+      "packages/alphax/tests",
+      "packages/alphax/.env.example",
+      "packages/alphax/.dependency-cruiser.cjs",
+      "packages/alphax/lib/runtime/ask.ts",
+      "packages/alphax/playwright.config.ts",
+      "packages/alphax/vitest.config.ts",
+      "packages/alphax/package.json",
+      "package-lock.json",
+      "package.json",
+      "AGENTS.md",
+      "docs/adr/0004-nextjs-sqlite-tushare-baseline.md",
+      "docs/adr/0013-separate-alphax-alphabase-processes.md",
+      "docs/architecture/c4.md",
+      "docs/README.md",
+      "specs/009-split-alphax-alphabase-processes"
+    ]
+  },
+  "acceptancePolicy": {
+    "userVisible": false
+  },
+  "requiredGates": [
+    "doctor",
+    "risk",
+    "implementation-approval",
+    "route",
+    "schedule",
+    "preflight",
+    "task-tests",
+    "architecture-negative-test",
+    "verify-changed",
+    "evidence",
+    "merge-approval"
+  ],
+  "approvals": {
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-19",
+      "basis": "用户批准双进程迁移计划和 ADR 方向，并明确要求启动新的 Feature 完成迁移；不包含 commit、merge、deploy 或生产切换。"
+    },
+    "merge": {
+      "approved": true,
+      "approvedAt": "2026-08-20",
+      "basis": "用户明确批准 Feature 009 合并/关闭。"
+    },
+    "production": {
+      "approved": false
+    }
+  },
+  "executionProfile": {
+    "tasks": [
+      {
+        "id": "T001",
+        "taskKind": "product-design",
+        "complexity": "medium",
+        "risk": "C1",
+        "ambiguity": "low",
+        "writeMode": "read-only",
+        "dependencies": [],
+        "ownedPaths": [],
+        "acceptanceChecks": [
+          "architecture"
+        ],
+        "recommendedModel": "gpt-5.6-sol",
+        "reasoningEffort": "high"
+      },
+      {
+        "id": "T002",
+        "taskKind": "architecture",
+        "complexity": "high",
+        "risk": "C2",
+        "ambiguity": "low",
+        "writeMode": "single-writer",
+        "dependencies": [
+          "T001"
+        ],
+        "ownedPaths": [
+          "docs/adr",
+          "docs/architecture",
+          "AGENTS.md"
+        ],
+        "acceptanceChecks": [
+          "architecture"
+        ],
+        "recommendedModel": "gpt-5.6-sol",
+        "reasoningEffort": "high"
+      },
+      {
+        "id": "T004",
+        "taskKind": "implementation",
+        "complexity": "high",
+        "risk": "C2",
+        "ambiguity": "medium",
+        "writeMode": "single-writer",
+        "dependencies": [
+          "T002"
+        ],
+        "ownedPaths": [
+          "packages/contracts",
+          "packages/alphabase/src/http"
+        ],
+        "acceptanceChecks": [
+          "typecheck",
+          "unit",
+          "architecture"
+        ],
+        "recommendedModel": "gpt-5.6-terra",
+        "reasoningEffort": "high"
+      },
+      {
+        "id": "T008",
+        "taskKind": "implementation",
+        "complexity": "high",
+        "risk": "C2",
+        "ambiguity": "medium",
+        "writeMode": "single-writer",
+        "dependencies": [
+          "T004"
+        ],
+        "ownedPaths": [
+          "packages/alphax/lib/alphabase",
+          "packages/alphax/app/api",
+          "packages/alphax/lib/engine"
+        ],
+        "acceptanceChecks": [
+          "typecheck",
+          "unit",
+          "architecture"
+        ],
+        "recommendedModel": "gpt-5.6-terra",
+        "reasoningEffort": "high"
+      },
+      {
+        "id": "T015",
+        "taskKind": "verification",
+        "complexity": "medium",
+        "risk": "C1",
+        "ambiguity": "low",
+        "writeMode": "read-only",
+        "dependencies": [
+          "T008"
+        ],
+        "ownedPaths": [],
+        "acceptanceChecks": [
+          "typecheck",
+          "unit",
+          "architecture",
+          "copy"
+        ],
+        "recommendedModel": "gpt-5.6-luna",
+        "reasoningEffort": "low"
+      }
+    ],
+    "singleWriter": {
+      "agentRole": "implementation-owner",
+      "model": "gpt-5.6-sol",
+      "worktree": "/Users/shawn/Nexus/Alpha/alpha",
+      "exception": "用户于 2026-08-19 明确批准在当前未清洁工作区实施，并要求保留、兼容全部既有改动。"
+    }
+  },
+  "parallelPolicy": {
+    "mode": "single-writer-readonly-parallel",
+    "maxWriters": 1,
+    "waves": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "sharedStateChecks": [
+      "build",
+      "e2e"
+    ]
+  },
+  "modelOverrides": [],
+  "limitations": [
+    "未 commit、merge、push 或部署；生产进程管理器、网络 ACL 和凭证投放尚未选择或验证。",
+    "V3 ETF Fixture 生成器仍为同步离线 Double，不读取真实 Provider 或凭证；转为正式金融能力前必须迁入 AlphaBase 服务。",
+    "全库原始 lint 仍存在当前工作区既有的 10 个 UI/React 错误；verify:changed 精确基线门禁通过且未新增违规。"
+  ],
+  "rollback": "发布前保留上一版 AlphaX 与 AlphaBase 制品和配置；若双进程切换失败，整体回退到上一版制品，不在 AlphaX 内启用静默本地 Provider 回退。",
+  "verification": {
+    "preflight": "passed",
+    "typecheck": "passed",
+    "architecture": "passed with negative-test proof",
+    "unit": "6 AlphaBase + 71 AlphaX passed",
+    "crossProcess": "passed on loopback: 20260807 and 600519.SH",
+    "changed": "passed",
+    "full": "passed: build + 50 dual-process E2E tests",
+    "evidence": "generated"
+  },
+  "taskRuns": [],
+  "metrics": {
+    "status": "not-instrumented"
+  },
+  "readyAt": "2026-08-20T02:22:07.233Z",
+  "mergedAt": "2026-08-20T03:33:35.000Z",
+  "completedAt": "2026-08-20T03:33:35.000Z",
+  "mergeCommit": "ebb76a0",
+  "blockers": []
+}

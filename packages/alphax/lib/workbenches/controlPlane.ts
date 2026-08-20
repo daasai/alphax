@@ -50,7 +50,8 @@ export function confirmProposal(userId: string, proposalId: string, confirmation
     const source = artifact.answer.components.find((component) => component.id === componentId)!;
     return { slotKey: componentId, componentId, componentType: source.type, componentVersion: source.version, referenceMode: "live" as const };
   });
-  const workbench: Workbench = { id: `workbench-${crypto.randomUUID()}`, userId, name: proposal.name.trim(), purpose: proposal.purpose, version: 1, context: proposal.context, components, updatePolicy: proposal.updatePolicy, notificationPolicy: proposal.notificationPolicy };
+  const renderedComponents = proposal.componentIds.map((id) => artifact.answer.components.find((component) => component.id === id)!).filter(Boolean);
+  const workbench: Workbench = { id: `workbench-${crypto.randomUUID()}`, userId, name: proposal.name.trim(), purpose: proposal.purpose, version: 1, context: proposal.context, components, renderedComponents, dataState: { source: "approved_snapshot", asOf: artifact.answer.context.asOf }, updatePolicy: proposal.updatePolicy, notificationPolicy: proposal.notificationPolicy };
   saveV3State({ ...state, proposals: state.proposals.map((item) => item.id === proposal.id ? { ...item, status: "confirmed" as const } : item), workbenches: [...state.workbenches, workbench], activity: [...state.activity, { id: `activity-${crypto.randomUUID()}`, userId, sourceEventId: proposal.id, action: "workbench_committed" }] });
   return workbench;
 }

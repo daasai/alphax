@@ -25,7 +25,7 @@ export default async function DashboardPage() {
     <div className="flex h-full flex-col">
       <div className="custom-scrollbar flex-1 overflow-y-auto px-4 py-6 pb-36 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-5xl">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-on-surface-variant">
+          <div data-testid="timestamp" className="text-[11px] font-semibold uppercase tracking-[0.08em] text-on-surface-variant">
             {today}
           </div>
           <DashboardGreeting userName={userName} />

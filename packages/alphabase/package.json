@@ -19,14 +19,17 @@
     "./utils/hash": "./src/utils/hash.ts",
     "./client": "./src/client.ts",
     "./services/stockSeries": "./src/services/stockSeries.ts",
+    "./http": "./src/http/server.ts",
     "./mcp": "./src/mcp/server.ts"
   },
   "scripts": {
     "mcp": "tsx src/mcp/server.ts",
+    "service": "tsx src/http/main.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@alpha/contracts": "*",
     "@modelcontextprotocol/sdk": "^1.12.1",
     "zod": "^3.25.76"
   },

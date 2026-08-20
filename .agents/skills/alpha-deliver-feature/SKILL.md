@@ -19,25 +19,37 @@ Use one entry workflow so the user does not need to remember individual Spec Kit
 2. Run `npm run agentic:doctor`. Stop implementation if Doctor fails; report the exact remediation.
 3. Resolve the active Feature:
    - Resume the matching `specs/NNN-name/` Feature when it exists.
-   - Otherwise use `$speckit-specify`, `$speckit-clarify`, `$speckit-plan`,
+   - Otherwise run `npm run agentic:registry -- validate`, obtain the next number with
+     `npm run agentic:registry -- next`, and atomically reserve the exact ID with
+     `npm run agentic:registry -- reserve NNN-name` before using `$speckit-specify`, `$speckit-clarify`, `$speckit-plan`,
      `$speckit-checklist`, `$speckit-tasks`, and `$speckit-analyze` in order.
    - Use the C0 lightweight path only for documentation or verified no-behavior changes.
 4. Run `npm run agentic:context -- <feature-id>` and
    `npm run agentic:risk -- <feature-id>`.
-5. Compare planned and actual risk; use the higher class.
+5. Run `npm run agentic:route -- <feature-id>`,
+   `npm run agentic:schedule -- <feature-id>`, and
+   `npm run verify:preflight -- <feature-id>` before implementation. Treat the model route as an
+   auditable recommendation: any downgrade or deviation requires `overrideReason`. Model choice
+   MUST NOT lower risk, approvals, or deterministic gates. Use one implementation writer per
+   Feature; parallel agents are read-only unless a future approved policy explicitly changes this.
+6. Compare planned and actual risk; use the higher class.
    - C0/C1: continue within the user request.
    - C2: require implementation approval before touching the sensitive surface.
    - C3: prepare a dry run and require approval for every production-affecting action.
    - C4: stop; the action is prohibited.
-6. Prepare an isolated workspace with `npm run agentic:workspace -- <feature-id> -- --create`.
+7. Prepare an isolated workspace with `npm run agentic:workspace -- <feature-id> -- --create`.
    Use `--current` only for initial scaffold bootstrap or an explicitly approved exception.
-7. Implement the smallest coherent task. Preserve unrelated user changes.
-8. Run `npm run verify:quick` after meaningful increments.
-9. Before completion, run:
+8. Implement the smallest coherent task. Preserve unrelated user changes.
+9. Run `npm run verify:task -- <feature-id> <task-id>` for the task's allowlisted checks, then
+   `npm run verify:quick` after meaningful increments.
+10. Before completion, run:
    - `npm run verify:changed -- <feature-id>`
    - `npm run agentic:evidence -- <feature-id>`
-10. Do not claim delivery if any required command, artifact, evidence, or approval is missing.
-11. When ready for merge, run `$speckit-converge`, then
+11. Run `npm run agentic:metrics -- <feature-id>` before collecting final evidence. Do not count
+    approval or external-dependency waits as model execution speed, and do not claim a speedup from
+    an incomplete baseline.
+12. Do not claim delivery if any required command, artifact, evidence, or approval is missing.
+13. When ready for merge, run `$speckit-converge`, then
     `npm run agentic:close -- <feature-id>` only after full verification and required approval.
 
 ## Integrity Rules
@@ -47,3 +59,6 @@ Use one entry workflow so the user does not need to remember individual Spec Kit
 - Never lower risk based only on user-visible simplicity; classify the actual diff.
 - Never commit, push, merge, migrate, deploy, or send external notifications unless explicitly authorized.
 - Persist workflow state in `delivery.json`; do not rely on chat history for completion state.
+- Treat `.agentic/feature-registry.json` as the global identity and lifecycle index. A duplicate
+  number anywhere in a Git worktree, an unregistered Feature, or an invalid lifecycle state blocks
+  every new Feature and close operation until reconciled.

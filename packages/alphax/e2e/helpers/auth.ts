@@ -3,9 +3,9 @@ import { expect, type Page } from "@playwright/test";
 const E2E_USER = "E2E Test User";
 
 /** Log in via test-login API (requires AUTH_TEST_MODE or missing WECHAT_APP_ID). */
-export async function loginAsTestUser(page: Page, name = E2E_USER) {
+export async function loginAsTestUser(page: Page, name = E2E_USER, testIdentity?: string) {
   const res = await page.request.post("/api/auth/test-login", {
-    data: { name },
+    data: { name, testIdentity },
   });
   if (!res.ok()) {
     throw new Error(`test-login failed (${res.status()}): ${await res.text()}`);
@@ -17,8 +17,8 @@ export async function loginAsTestUser(page: Page, name = E2E_USER) {
 }
 
 /** Seed demo portfolio + watchlist for investments e2e when DB is empty. */
-export async function ensureE2EDemoData(page: Page) {
-  await loginAsTestUser(page);
+export async function ensureE2EDemoData(page: Page, name = E2E_USER, testIdentity?: string) {
+  await loginAsTestUser(page, name, testIdentity);
 
   const portfoliosRes = await page.request.get("/api/portfolio");
   const portfolios = (await portfoliosRes.json()) as Array<{ id: string; name: string }>;
