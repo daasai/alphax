@@ -1,8 +1,12 @@
 {
   "schemaVersion": 3,
   "featureId": "004-managed-dsh-runtime",
-  "status": "ready-to-close",
+  "status": "verifying",
   "blockers": [],
+  "acceptancePolicy": {
+    "userVisible": false,
+    "basis": "Feature 004 交付 Runtime、Gateway、Final Gate 与 API 控制面，不新增页面、组件或视觉基线；用户可见 Generative UI 继续沿用 Feature 003 已批准基线。"
+  },
   "reconciliation": {
     "state": "worktree-only-uncommitted"
   },

@@ -58,7 +58,7 @@
     {
       "featureId": "004-managed-dsh-runtime",
       "number": 4,
-      "status": "awaiting-approval",
+      "status": "verifying",
       "specPath": "specs/004-managed-dsh-runtime",
       "registrySource": "main",
       "workspace": "/Users/shawn/Nexus/Alpha/.worktrees/004-managed-dsh-runtime",
@@ -68,8 +68,8 @@
       "completedAt": null,
       "mergeCommit": null,
       "supersededBy": null,
-      "blockers": ["T049", "merge-approval"],
-      "reconciliation": { "state": "implementation-worktree-uncommitted" }
+      "blockers": [],
+      "reconciliation": { "state": "implementation-committed-and-approved", "approvedAt": "2026-08-20" }
     },
     {
       "featureId": "005-agentic-orchestration",
