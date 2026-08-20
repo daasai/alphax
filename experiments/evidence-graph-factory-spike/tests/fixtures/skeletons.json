@@ -1,0 +1,25 @@
+{
+  "taxonomy_version": "seed-skeleton-2026-08-19",
+  "themes": [
+    {"theme_id":"solar","stages":["工业硅","多晶硅","硅片","电池片","组件","逆变器","电站开发","电站运营"],"source_ref":{"locator":"fixture://solar-v1","published_at":"2026-08-19"}},
+    {"theme_id":"energy-storage","stages":["锂资源","正极材料","负极材料","隔膜","电解液","电芯","储能系统","电站运营"],"source_ref":{"locator":"fixture://energy-storage-v1","published_at":"2026-08-19"}},
+    {"theme_id":"semiconductor","stages":["EDA","半导体设备","硅片","材料","晶圆制造","封装测试","芯片设计","终端应用"],"source_ref":{"locator":"fixture://semiconductor-v1","published_at":"2026-08-19"}},
+    {"theme_id":"ai-compute","stages":["电力","数据中心","服务器","加速芯片","高速互连","液冷","云平台","AI应用"],"source_ref":{"locator":"fixture://ai-compute-v1","published_at":"2026-08-19"}},
+    {"theme_id":"robotics","stages":["工业软件","核心零部件","减速器","伺服系统","控制器","机器人本体","系统集成","工业应用"],"source_ref":{"locator":"fixture://robotics-v1","published_at":"2026-08-19"}},
+    {"theme_id":"electric-vehicle","stages":["锂矿","电池材料","动力电池","电驱系统","智能座舱","整车制造","充换电","出行服务"],"source_ref":{"locator":"fixture://electric-vehicle-v1","published_at":"2026-08-19"}},
+    {"theme_id":"consumer-electronics","stages":["材料","精密制造","显示面板","摄像模组","芯片","整机组装","品牌渠道","终端服务"],"source_ref":{"locator":"fixture://consumer-electronics-v1","published_at":"2026-08-19"}},
+    {"theme_id":"innovative-drugs","stages":["靶点发现","药物研发","临床试验","CDMO","原料药","制剂","商业化","医疗服务"],"source_ref":{"locator":"fixture://innovative-drugs-v1","published_at":"2026-08-19"}},
+    {"theme_id":"aerospace","stages":["特种材料","航空发动机","航电系统","机体制造","卫星制造","发射服务","地面设备","应用服务"],"source_ref":{"locator":"fixture://aerospace-v1","published_at":"2026-08-19"}},
+    {"theme_id":"nuclear-power","stages":["铀资源","核燃料","核岛设备","常规岛设备","工程建设","核电运营","电网输配","电力消费"],"source_ref":{"locator":"fixture://nuclear-power-v1","published_at":"2026-08-19"}},
+    {"theme_id":"new-materials","stages":["矿产资源","基础化工","高性能材料","复合材料","加工制造","关键部件","终端装备","循环利用"],"source_ref":{"locator":"fixture://new-materials-v1","published_at":"2026-08-19"}},
+    {"theme_id":"agriculture","stages":["种业","农资","农业机械","种植养殖","加工","冷链物流","品牌渠道","消费终端"],"source_ref":{"locator":"fixture://agriculture-v1","published_at":"2026-08-19"}}
+  ],
+  "company_mappings": [
+    {"company_id":"600519.SH","theme_id":"consumer-electronics","mapping_kind":"candidate","source_ref":{"locator":"fixture://company-mapping-1"}},
+    {"company_id":"300750.SZ","theme_id":"energy-storage","mapping_kind":"candidate","source_ref":{"locator":"fixture://company-mapping-2"}}
+  ],
+  "disclosed_relations": [
+    {"relation_id":"fixture:disclosed:1","from_entity_id":"300750.SZ","to_entity_id":"fixture:energy-storage:stage:6","relation_type":"produces","direction":"downstream","kind":"disclosed","review_status":"confirmed","period_end":"2025-12-31","source_ref":{"locator":"fixture://annual-report-p4"}},
+    {"relation_id":"fixture:candidate:1","from_entity_id":"300750.SZ","to_entity_id":"fixture:company:unknown","relation_type":"supplier_of","direction":"downstream","kind":"candidate","review_status":"candidate","period_end":"2025-12-31","source_ref":{"locator":"fixture://model-candidate"}}
+  ]
+}
