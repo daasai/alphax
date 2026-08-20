@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-20T04:10:17.000Z",
+  "updatedAt": "2026-08-20T04:25:22.344Z",
   "features": [
     {
       "featureId": "001-agentic-coding-scaffold",
@@ -53,23 +53,30 @@
       "mergeCommit": "84b174b",
       "supersededBy": null,
       "blockers": [],
-      "reconciliation": { "state": "historical-state-corrected" }
+      "reconciliation": {
+        "state": "historical-state-corrected"
+      }
     },
     {
       "featureId": "004-managed-dsh-runtime",
       "number": 4,
-      "status": "verifying",
+      "status": "ready-to-merge",
       "specPath": "specs/004-managed-dsh-runtime",
       "registrySource": "main",
       "workspace": "/Users/shawn/Nexus/Alpha/.worktrees/004-managed-dsh-runtime",
       "branch": "feature/004-managed-dsh-runtime",
-      "readyAt": null,
+      "readyAt": "2026-08-20T04:25:22.344Z",
       "mergedAt": null,
       "completedAt": null,
       "mergeCommit": null,
       "supersededBy": null,
-      "blockers": [],
-      "reconciliation": { "state": "implementation-committed-and-approved", "approvedAt": "2026-08-20" }
+      "blockers": [
+        "commit-and-merge"
+      ],
+      "reconciliation": {
+        "state": "implementation-committed-and-approved",
+        "approvedAt": "2026-08-20"
+      }
     },
     {
       "featureId": "005-agentic-orchestration",
@@ -101,7 +108,9 @@
       "mergeCommit": null,
       "supersededBy": null,
       "blockers": [],
-      "reconciliation": { "state": "delivery-record-behind-historical-validation" }
+      "reconciliation": {
+        "state": "delivery-record-behind-historical-validation"
+      }
     },
     {
       "featureId": "007-visible-outcome-gate",
@@ -116,7 +125,11 @@
       "completedAt": null,
       "mergeCommit": null,
       "supersededBy": null,
-      "blockers": ["full-verification", "evidence", "merge-approval"],
+      "blockers": [
+        "full-verification",
+        "evidence",
+        "merge-approval"
+      ],
       "reconciliation": null
     },
     {
@@ -132,7 +145,11 @@
       "completedAt": null,
       "mergeCommit": null,
       "supersededBy": null,
-      "blockers": ["full-verification", "evidence", "merge-approval"],
+      "blockers": [
+        "full-verification",
+        "evidence",
+        "merge-approval"
+      ],
       "reconciliation": null
     },
     {
@@ -165,7 +182,10 @@
       "mergeCommit": null,
       "supersededBy": "006-evidence-graph-factory-spike",
       "blockers": [],
-      "reconciliation": { "state": "renumbered-from-004", "approvedAt": "2026-08-20" }
+      "reconciliation": {
+        "state": "renumbered-from-004",
+        "approvedAt": "2026-08-20"
+      }
     },
     {
       "featureId": "011-feature-registry-normalization",

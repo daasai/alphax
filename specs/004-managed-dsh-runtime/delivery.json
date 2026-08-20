@@ -1,7 +1,7 @@
 {
   "schemaVersion": 3,
   "featureId": "004-managed-dsh-runtime",
-  "status": "verifying",
+  "status": "ready-to-merge",
   "blockers": [],
   "acceptancePolicy": {
     "userVisible": false,
@@ -129,5 +129,6 @@
     "不改变 Feature 003 已批准的用户界面与视觉基线。",
     "不包含 AlphaBase 产业事实与证据内核、Personal Skill、Companion、Advisory 或交易。"
   ],
-  "rollback": "默认 Runtime 仍为 RuntimeDouble，未迁移或删除用户权威状态。若 Managed Pi 候选失败，保持 RuntimeDouble，撤销 Managed Pi Adapter/Worker 与精确 Core/AI 根依赖，并归档独立 Spike；不得触碰 AlphaX 权威 Run、Gateway、Final Gate 或既有用户数据。"
+  "rollback": "默认 Runtime 仍为 RuntimeDouble，未迁移或删除用户权威状态。若 Managed Pi 候选失败，保持 RuntimeDouble，撤销 Managed Pi Adapter/Worker 与精确 Core/AI 根依赖，并归档独立 Spike；不得触碰 AlphaX 权威 Run、Gateway、Final Gate 或既有用户数据。",
+  "readyAt": "2026-08-20T04:25:22.344Z"
 }
