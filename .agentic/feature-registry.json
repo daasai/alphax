@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-20T04:36:43.820Z",
+  "updatedAt": "2026-08-20T04:38:00.000Z",
   "features": [
     {
       "featureId": "001-agentic-coding-scaffold",
@@ -135,19 +135,17 @@
     {
       "featureId": "008-tushare-multi-credential-adapter",
       "number": 8,
-      "status": "ready-to-merge",
+      "status": "completed",
       "specPath": "specs/008-tushare-multi-credential-adapter",
       "registrySource": "main",
       "workspace": "/Users/shawn/Nexus/Alpha/alpha",
       "branch": "main",
       "readyAt": "2026-08-20T04:36:43.820Z",
-      "mergedAt": null,
-      "completedAt": null,
-      "mergeCommit": null,
+      "mergedAt": "2026-08-20T04:38:00.000Z",
+      "completedAt": "2026-08-20T04:38:00.000Z",
+      "mergeCommit": "7ec2e18",
       "supersededBy": null,
-      "blockers": [
-        "commit-and-merge"
-      ],
+      "blockers": [],
       "reconciliation": null
     },
     {

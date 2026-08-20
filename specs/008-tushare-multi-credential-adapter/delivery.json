@@ -1,10 +1,8 @@
 {
   "schemaVersion": 3,
   "featureId": "008-tushare-multi-credential-adapter",
-  "status": "ready-to-merge",
-  "blockers": [
-    "commit-and-merge"
-  ],
+  "status": "completed",
+  "blockers": [],
   "risk": {
     "planned": "C2",
     "actual": "C2",
@@ -84,5 +82,8 @@
     "full": "passed: build + 50 E2E tests",
     "evidence": "generated"
   },
-  "readyAt": "2026-08-20T04:36:43.820Z"
+  "readyAt": "2026-08-20T04:36:43.820Z",
+  "mergedAt": "2026-08-20T04:38:00.000Z",
+  "completedAt": "2026-08-20T04:38:00.000Z",
+  "mergeCommit": "7ec2e18"
 }
