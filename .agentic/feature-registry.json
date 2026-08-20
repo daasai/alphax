@@ -136,17 +136,17 @@
     {
       "featureId": "009-split-alphax-alphabase-processes",
       "number": 9,
-      "status": "ready-to-merge",
+      "status": "completed",
       "specPath": "specs/009-split-alphax-alphabase-processes",
       "registrySource": "main",
       "workspace": "/Users/shawn/Nexus/Alpha/alpha",
       "branch": "main",
       "readyAt": "2026-08-20T02:22:07.233Z",
-      "mergedAt": null,
-      "completedAt": null,
-      "mergeCommit": null,
+      "mergedAt": "2026-08-20T03:33:35.000Z",
+      "completedAt": "2026-08-20T03:33:35.000Z",
+      "mergeCommit": "ebb76a0",
       "supersededBy": null,
-      "blockers": ["commit-and-merge"],
+      "blockers": [],
       "reconciliation": null
     },
     {
