@@ -29,6 +29,10 @@ export function createTushareMarketData(token: string): MarketData {
   const client = new TushareClient(token);
 
   return {
+    getLatestTradeDate() {
+      return getLatestTradeDate(client);
+    },
+
     async searchSecurities(query) {
       const rows = await getStockBasicRows(client);
       const q = query.trim().toLowerCase();

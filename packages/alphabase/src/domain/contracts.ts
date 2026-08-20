@@ -21,6 +21,7 @@ import type {
 } from "./types";
 
 export interface MarketData {
+  getLatestTradeDate(): Promise<string>;
   searchSecurities(query: string): Promise<SecurityRef[]>;
   getSnapshot(query: SnapshotQuery): Promise<MarketSnapshot>;
   getSeries(query: SeriesQuery): Promise<MetricSeries>;

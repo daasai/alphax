@@ -98,6 +98,10 @@ export function createFixtureMarketData(): MarketData {
   const latestDate = daily.reduce((m, r) => (r.trade_date > m ? r.trade_date : m), "00000000");
 
   return {
+    async getLatestTradeDate() {
+      return latestDate;
+    },
+
     async searchSecurities(query: string) {
       const q = query.trim().toLowerCase();
       if (!q) return securities.slice(0, 8).map(toRef);
