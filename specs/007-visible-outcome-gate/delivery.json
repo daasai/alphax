@@ -1,12 +1,81 @@
 {
   "schemaVersion": 3,
   "featureId": "007-visible-outcome-gate",
-  "status": "verifying",
-  "blockers": ["full-verification", "evidence", "merge-approval"],
-  "risk": { "planned": "C2", "actual": "C2", "effective": "C2", "classifiedAt": "2026-08-19" },
-  "scope": { "include": ["AGENTS.md", "package.json", "packages/alphax/eslint.config.mjs", "scripts/agentic", "specs/003-v3-agent-workbench-loop/delivery.json", "specs/007-visible-outcome-gate"] },
-  "acceptancePolicy": { "userVisible": false },
-  "requiredGates": ["doctor", "agentic-unit", "feature-integrity", "verify-changed", "merge-approval"],
-  "approvals": { "implementation": { "approved": true, "approvedAt": "2026-08-19", "basis": "User approved the C2 visible-outcome gate plan." }, "merge": { "approved": false }, "production": { "approved": false } },
-  "rollback": "Revert Feature 007 governance files; Feature 003 remains reopened until its product acceptance is repaired."
+  "status": "completed",
+  "blockers": [],
+  "risk": {
+    "planned": "C2",
+    "actual": "C1",
+    "effective": "C2",
+    "classifiedAt": "2026-08-19"
+  },
+  "scope": {
+    "include": [
+      "AGENTS.md",
+      "package.json",
+      "packages/alphax/eslint.config.mjs",
+      "scripts/agentic",
+      "specs/003-v3-agent-workbench-loop/delivery.json",
+      "specs/007-visible-outcome-gate"
+    ]
+  },
+  "acceptancePolicy": {
+    "userVisible": false
+  },
+  "requiredGates": [
+    "doctor",
+    "agentic-unit",
+    "feature-integrity",
+    "verify-changed",
+    "verify-full",
+    "evidence",
+    "merge-approval"
+  ],
+  "approvals": {
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-19",
+      "basis": "User approved the C2 visible-outcome gate plan."
+    },
+    "merge": {
+      "approved": true,
+      "approvedAt": "2026-08-20",
+      "basis": "用户明确要求按推荐顺序完成工作，包含 Feature 007 的验证与状态收口。"
+    },
+    "production": {
+      "approved": false
+    }
+  },
+  "limitations": [
+    "Feature 007 是治理门禁，不新增用户界面或生产能力。",
+    "实现已随 Feature 003 修复提交 84b174b 集成 main；本轮只补齐独立验证、证据和 Registry 状态。",
+    "不授权 push 或部署。"
+  ],
+  "rollback": "回退 Feature 007 的完整性检查与治理接线；不得回退 Feature 003 已验证的用户可见修复。",
+  "executionProfile": {
+    "tasks": []
+  },
+  "parallelPolicy": {
+    "mode": "single-writer-readonly-parallel",
+    "maxWriters": 1
+  },
+  "taskRuns": [],
+  "modelOverrides": [],
+  "metrics": {
+    "status": "not-instrumented"
+  },
+  "verification": {
+    "featureIntegrity": "passed",
+    "agenticUnit": "15 passed",
+    "typecheck": "passed",
+    "architecture": "passed",
+    "unit": "115 AlphaX + 6 AlphaBase passed",
+    "changed": "passed",
+    "full": "passed: build + 51 E2E tests",
+    "evidence": "generated"
+  },
+  "readyAt": "2026-08-20T04:57:18.034Z",
+  "mergedAt": "2026-08-20T04:58:00.000Z",
+  "completedAt": "2026-08-20T04:58:00.000Z",
+  "mergeCommit": "84b174b"
 }
