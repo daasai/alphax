@@ -191,8 +191,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
               market.getDisclosures({ tsCode, categories: ["announcement", "forecast"], period }),
             ),
           )
-        ).flatMap((r) => r.items);
-        all.sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
+        ).flat();
+        all.sort((a, b) => b.date.localeCompare(a.date));
         return { content: [{ type: "text", text: JSON.stringify(all.slice(0, limit), null, 2) }] };
       }
       case "company_profile": {
@@ -207,17 +207,21 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       }
       case "analytics_returns": {
         const { holdings } = returnsSchema.parse(args);
-        const result = await replayCurrentWeights(market, holdings, {
-          start: yearsAgoYmd(1),
-          end: yyyymmdd(),
+        const result = await replayCurrentWeights({
+          market,
+          holdings,
+          period: {
+            start: yearsAgoYmd(1),
+            end: yyyymmdd(),
+          },
         });
         return { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] };
       }
       case "alerts_evaluate": {
         const { conditions, snapshot, asOf, knownAlertIds = [] } = alertsSchema.parse(args);
         const hits = evaluateConditions(
-          conditions as Parameters<typeof evaluateConditions>[0],
-          snapshot as Parameters<typeof evaluateConditions>[1],
+          conditions as unknown as Parameters<typeof evaluateConditions>[0],
+          snapshot as unknown as Parameters<typeof evaluateConditions>[1],
           asOf,
           knownAlertIds,
         );

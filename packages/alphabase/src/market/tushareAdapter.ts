@@ -15,7 +15,10 @@ import {
   getStockBasicRows,
   toSecurityRef,
 } from "./tushareHelpers";
-import { TushareClient } from "./tushareClient";
+import { TushareIndependentConfigError } from "../tushare/errors";
+import { createTushareGateway } from "../tushare/gateway";
+import type { TushareGatewayConfig, TushareQueryClient } from "../tushare/types";
+import { probeTushareApisLegacy } from "../tushare/probe";
 
 const TUSHARE_SOURCE = {
   id: "src-tushare",
@@ -25,8 +28,8 @@ const TUSHARE_SOURCE = {
   licenseNote: "服务端 token；积分权限范围内使用",
 } as const;
 
-export function createTushareMarketData(token: string): MarketData {
-  const client = new TushareClient(token);
+export function createTushareMarketData(config: TushareGatewayConfig): MarketData {
+  const client = createTushareGateway(config);
 
   return {
     async searchSecurities(query) {
@@ -64,10 +67,14 @@ export function createTushareMarketData(token: string): MarketData {
     getIndexDaily(tsCode: string, period: DateRange) {
       return fetchIndexDaily(client, tsCode, period);
     },
+
+    getLatestTradeDate() {
+      return getLatestTradeDate(client);
+    },
   };
 }
 
-async function loadSnapshot(client: TushareClient, query: SnapshotQuery): Promise<MarketSnapshot> {
+async function loadSnapshot(client: TushareQueryClient, query: SnapshotQuery): Promise<MarketSnapshot> {
   const tradeDate = query.tradeDate ?? (await getLatestTradeDate(client));
   const [stockRows, basicRows, dailyRows] = await Promise.all([
     getStockBasicRows(client),
@@ -157,7 +164,7 @@ async function loadSnapshot(client: TushareClient, query: SnapshotQuery): Promis
   };
 }
 
-async function loadSeries(client: TushareClient, query: SeriesQuery): Promise<MetricSeries> {
+async function loadSeries(client: TushareQueryClient, query: SeriesQuery): Promise<MetricSeries> {
   const stocks = await getStockBasicRows(client);
   const sec = stocks.find((s) => s.ts_code === query.tsCode);
   if (!sec) {
@@ -282,14 +289,14 @@ async function loadSeries(client: TushareClient, query: SeriesQuery): Promise<Me
   };
 }
 
-async function loadDisclosures(client: TushareClient, query: DisclosureQuery): Promise<Disclosure[]> {
+async function loadDisclosures(client: TushareQueryClient, query: DisclosureQuery): Promise<Disclosure[]> {
   const out: Disclosure[] = [];
 
   if (
     query.categories.includes("announcement") ||
     query.categories.includes("financial")
   ) {
-    // anns_d requires higher permission tier; skip silently if denied (code 40203/2002)
+    // anns_d uses independent-permission gateway route; soft-fail if creds missing or denied
     try {
       const rows = await client.query(
         "anns_d",
@@ -312,8 +319,14 @@ async function loadDisclosures(client: TushareClient, query: DisclosureQuery): P
       }
     } catch (e: unknown) {
       const code = (e as { code?: number }).code;
-      // Permission denied → skip announcements section, continue to forecast
-      if (code !== 40203 && code !== 2002) throw e;
+      if (
+        code !== 40203 &&
+        code !== 2002 &&
+        code !== 40901 &&
+        !(e instanceof TushareIndependentConfigError)
+      ) {
+        throw e;
+      }
     }
   }
 
@@ -342,39 +355,8 @@ async function loadDisclosures(client: TushareClient, query: DisclosureQuery): P
   return out.sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export async function probeTushareApis(token: string) {
-  const client = new TushareClient(token);
-  const tradeDate = await getLatestTradeDate(client).catch(() => "20260807");
-  const apis: Array<{ api: string; params: Record<string, string> }> = [
-    { api: "stock_basic", params: { list_status: "L" } },
-    { api: "trade_cal", params: { exchange: "SSE", start_date: "20260101", end_date: "20260131" } },
-    { api: "daily", params: { trade_date: tradeDate } },
-    { api: "daily_basic", params: { trade_date: tradeDate } },
-    { api: "adj_factor", params: { trade_date: tradeDate } },
-    { api: "fina_indicator", params: { ts_code: "600519.SH", start_date: "20240101", end_date: "20251231" } },
-    { api: "forecast", params: { ts_code: "600519.SH", start_date: "20250101", end_date: "20251231" } },
-    { api: "anns_d", params: { ts_code: "600519.SH", start_date: "20250101", end_date: "20251231" } },
-    { api: "index_daily", params: { ts_code: "000300.SH", start_date: "20260801", end_date: tradeDate } },
-  ];
-
-  const report = [];
-  for (const item of apis) {
-    try {
-      const rows = await client.query(item.api, item.params);
-      report.push({
-        api: item.api,
-        ok: true,
-        rowCount: rows.length,
-        sampleFields: rows[0] ? Object.keys(rows[0]).slice(0, 12) : [],
-      });
-    } catch (e) {
-      report.push({
-        api: item.api,
-        ok: false,
-        error: e instanceof Error ? e.message : String(e),
-        code: e instanceof Error && "code" in e ? (e as { code?: number }).code : undefined,
-      });
-    }
-  }
-  return report;
+export async function probeTushareApis(config: TushareGatewayConfig) {
+  const gateway = createTushareGateway(config);
+  const tradeDate = await getLatestTradeDate(gateway).catch(() => "20260807");
+  return probeTushareApisLegacy(gateway, tradeDate);
 }

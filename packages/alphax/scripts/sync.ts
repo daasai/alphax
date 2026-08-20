@@ -40,8 +40,9 @@ async function main() {
     process.exit(1);
   }
 
-  const { probeTushareApis } = await import("@alpha/alphabase/market/tushareAdapter");
-  const results = await probeTushareApis(process.env.TUSHARE_TOKEN);
+  const { probeTushareApis } = await import("@alpha/alphabase/market");
+  const { loadTushareGatewayConfigFromEnv } = await import("@alpha/alphabase/tushare");
+  const results = await probeTushareApis(loadTushareGatewayConfigFromEnv());
   const report = {
     status: "partial",
     provider: "tushare",

@@ -1,5 +1,6 @@
 import { readFileSync } from "fs";
 import path from "path";
+import { fileURLToPath } from "url";
 import type { MarketData } from "../domain/contracts";
 import type {
   Disclosure,
@@ -23,7 +24,8 @@ type Sec = {
 };
 
 function loadJson<T>(name: string): T {
-  const file = path.join(process.cwd(), "fixtures", "market", name);
+  const defaultFixtures = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../alphax/fixtures");
+  const file = path.join(process.env.ALPHABASE_FIXTURES_DIR ?? defaultFixtures, "market", name);
   return JSON.parse(readFileSync(file, "utf8")) as T;
 }
 
@@ -390,6 +392,17 @@ export function createFixtureMarketData(): MarketData {
           pctChg: r.pct_chg,
         }))
         .sort((a, b) => a.tradeDate.localeCompare(b.tradeDate));
+    },
+
+    async getLatestTradeDate() {
+      const tradeCal = loadJson<Array<{ cal_date: string; is_open: number }>>("trade_cal.json");
+      const openDates = tradeCal
+        .filter((d) => d.is_open === 1)
+        .map((d) => d.cal_date)
+        .sort((a, b) => b.localeCompare(a));
+      if (openDates[0]) return openDates[0];
+      const maxDaily = daily.map((d) => d.trade_date).sort((a, b) => b.localeCompare(a))[0];
+      return maxDaily ?? "20260807";
     },
   };
 }

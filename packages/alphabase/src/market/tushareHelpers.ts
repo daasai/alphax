@@ -1,6 +1,6 @@
-import type { DateRange, SecurityRef } from "../domain/types";
+import type { SecurityRef } from "../domain/types";
+import type { TushareQueryClient } from "../tushare/types";
 import { yyyymmdd } from "../utils/dates";
-import type { TushareClient } from "./tushareClient";
 
 type StockBasic = {
   ts_code: string;
@@ -13,7 +13,7 @@ type StockBasic = {
 let stockBasicCache: { at: number; rows: StockBasic[] } | null = null;
 const CACHE_MS = 60 * 60 * 1000;
 
-export async function getStockBasicRows(client: TushareClient): Promise<StockBasic[]> {
+export async function getStockBasicRows(client: TushareQueryClient): Promise<StockBasic[]> {
   const now = Date.now();
   if (stockBasicCache && now - stockBasicCache.at < CACHE_MS) {
     return stockBasicCache.rows;
@@ -34,7 +34,7 @@ export async function getStockBasicRows(client: TushareClient): Promise<StockBas
   return mapped;
 }
 
-export async function getLatestTradeDate(client: TushareClient): Promise<string> {
+export async function getLatestTradeDate(client: TushareQueryClient): Promise<string> {
   const end = yyyymmdd();
   const start = yyyymmdd(new Date(Date.now() - 14 * 86400000));
   const rows = await client.query(
@@ -60,9 +60,9 @@ export function toSecurityRef(row: StockBasic): SecurityRef {
 }
 
 export async function fetchIndexDaily(
-  client: TushareClient,
+  client: TushareQueryClient,
   tsCode: string,
-  period: DateRange,
+  period: { start: string; end: string },
 ): Promise<Array<{ tradeDate: string; close: number; pctChg: number }>> {
   const rows = await client.query(
     "index_daily",

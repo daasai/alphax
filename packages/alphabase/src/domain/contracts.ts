@@ -29,6 +29,7 @@ export interface MarketData {
     tsCode: string,
     period: DateRange,
   ): Promise<Array<{ tradeDate: string; close: number; pctChg: number }>>;
+  getLatestTradeDate(): Promise<string>;
 }
 
 export interface QueryPlanner {

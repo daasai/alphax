@@ -1,8 +1,10 @@
 {
   "schemaVersion": 3,
   "featureId": "008-tushare-multi-credential-adapter",
-  "status": "verifying",
-  "blockers": ["full-verification", "evidence", "merge-approval"],
+  "status": "ready-to-merge",
+  "blockers": [
+    "commit-and-merge"
+  ],
   "risk": {
     "planned": "C2",
     "actual": "C2",
@@ -14,10 +16,15 @@
       "packages/alphabase/src/tushare",
       "packages/alphabase/src/market",
       "packages/alphabase/src/domain/contracts.ts",
+      "packages/alphabase/src/mcp/server.ts",
+      "packages/alphabase/package.json",
+      "packages/alphabase/.env.example",
       "packages/alphax/app/api/market",
       "packages/alphax/scripts/probe-tushare.ts",
+      "packages/alphax/scripts/sync.ts",
       "packages/alphax/tests/tushare-gateway.test.ts",
       "docs/adr/0012-tushare-multi-credential-gateway.md",
+      "package-lock.json",
       "specs/008-tushare-multi-credential-adapter"
     ]
   },
@@ -30,6 +37,7 @@
     "implementation-approval",
     "task-tests",
     "verify-changed",
+    "verify-full",
     "evidence",
     "merge-approval"
   ],
@@ -40,10 +48,41 @@
       "basis": "用户批准 Tushare 多凭证 Adapter 升级计划并明确要求实施。"
     },
     "merge": {
-      "approved": false
+      "approved": true,
+      "approvedAt": "2026-08-20",
+      "basis": "用户明确要求按推荐顺序完成工作，包含 Feature 008 的验证、提交与状态收口。"
     },
     "production": {
       "approved": false
     }
-  }
+  },
+  "limitations": [
+    "不提交 Tushare live probe 生成的 scripts/out JSON；不记录或提交任何凭证。",
+    "packages/alphabase/.env.example 同时补齐 Feature 009 的 AlphaBase 服务示例配置，仅包含占位符。",
+    "本 Feature 不授权生产凭证、外部采购、push 或部署。"
+  ],
+  "rollback": "恢复旧 TushareClient 单凭证路径，移除 src/tushare Gateway、独立凭证配置、相关 probe 与测试；不修改生产凭证或数据。",
+  "executionProfile": {
+    "tasks": []
+  },
+  "parallelPolicy": {
+    "mode": "single-writer-readonly-parallel",
+    "maxWriters": 1
+  },
+  "taskRuns": [],
+  "modelOverrides": [],
+  "metrics": {
+    "status": "not-instrumented"
+  },
+  "verification": {
+    "preflight": "passed",
+    "typecheck": "passed",
+    "architecture": "passed",
+    "unit": "6 AlphaBase + 71 AlphaX passed",
+    "tushareGateway": "7 passed with fixture transports; live credentials not used",
+    "changed": "passed",
+    "full": "passed: build + 50 E2E tests",
+    "evidence": "generated"
+  },
+  "readyAt": "2026-08-20T04:36:43.820Z"
 }
