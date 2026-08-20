@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getMarketData } from "@alpha/alphabase/market";
-import { percentileRank } from "@alpha/alphabase/analytics/returns";
+import { getMarketData } from "@/lib/alphabase/client";
+import { percentileRank } from "@/lib/alphabase/client";
 import { yearsAgoYmd, yyyymmdd, formatYmdDisplay } from "@alpha/alphabase/utils/dates";
 import { OpenResearchOverlayButton } from "./OpenResearchOverlayButton";
 import { StockWatchButton } from "./StockWatchButton";
@@ -67,7 +67,7 @@ export default async function StockPage({ params }: { params: Promise<{ code: st
 
   const lastPe = pe.points.at(-1)?.value;
   const pePct =
-    lastPe == null ? null : percentileRank(pe.points.map((p) => p.value), lastPe);
+    lastPe == null ? null : await percentileRank(pe.points.map((p) => p.value), lastPe);
 
   // Dedupe ROE points that share the same report date (F32).
   const roeByDate = new Map<string, { date: string; value: number }>();

@@ -7,9 +7,10 @@
 | [c4.md](architecture/c4.md) | 现状 C4（Context / Container）；目标态见 [agent-os-target.md](architecture/agent-os-target.md) |
 | [agent-os-target.md](architecture/agent-os-target.md) | AlphaX Personal Investment Agent OS + DSH Runtime Worker 目标架构 |
 | [architecture-audit.md](architecture-audit.md) | Sprint 5 实现核对（非 C4） |
-| [ADR 0004](adr/0004-nextjs-sqlite-tushare-baseline.md) | Next.js 单体 + SQLite + Tushare 适配器 |
+| [ADR 0004](adr/0004-nextjs-sqlite-tushare-baseline.md) | 已被 ADR 0013 取代的 Next.js 单体历史基线 |
+| [ADR 0013](adr/0013-separate-alphax-alphabase-processes.md) | Accepted：AlphaX 与 AlphaBase 独立进程、私有 HTTP 契约与凭证隔离 |
 | [ADR 0005](adr/0005-limit-pre-v1-data-service-boundary.md) | V1.0 前仅限个人/种子试用；Tushare 只服务 AlphaX |
-| [ADR 0009（Proposed）](adr/0009-expand-seed-alphabase-tushare-data-service-authority.md) | 以已获种子期授权扩大 AlphaBase 的 Tushare 获取、缓存、RAG 与结果服务范围；拟取代 ADR 0005 |
+| [ADR 0012](adr/0012-tushare-multi-credential-gateway.md) | Tushare 多凭证 Gateway（积分/独立/promax 分流） |
 | [ADR 0006](adr/0006-alphax-agent-control-plane-dsh-runtime.md) | Accepted：AlphaX Agent Control Plane + DSH Runtime Worker |
 | [ADR 0007](adr/0007-independent-alphax-dsh-companion.md) | Accepted：独立 AlphaX + 薄客户端 DSH Companion；Managed DSH 是唯一深研究执行面 |
 
@@ -26,7 +27,7 @@
 | 版本 | 文档 | 说明 |
 |---|---|---|
 | v0.5-draft（愿景对齐稿） | [v0.5-agent-os-概要.md](prd/v0.5-agent-os-概要.md) | 将 BP 价值主张接到 Personal Investment Agent OS；未取代 v0.4.1 交互权威 |
-| v0.5 产品设计草案 | [v0.5-alphabase-industry-evidence-monitoring-design-v0.1.md](prd/v0.5-alphabase-industry-evidence-monitoring-design-v0.1.md) | 产业链证据与动态监听的 P0 数据纵切；待产品与架构批准后进入 Spec Kit |
+| v0.5 AlphaBase 设计草案 | [v0.5-alphabase-industry-evidence-monitoring-design-v0.1.md](prd/v0.5-alphabase-industry-evidence-monitoring-design-v0.1.md) | 金融事实、证据、产业关系、确定性计算与变化检测内核；待架构批准后进入 Spec Kit |
 | v0.4.1（当前交互基线） | [v0.4.1-交互与状态收敛.md](prd/v0.4.1-交互与状态收敛.md) | 拆分快速核查/深度研究/持续监控三路；证据状态与复核状态两轴；收敛组件与对象契约 |
 | v0.4 | [v0.4-magnifi体验重构.md](prd/v0.4-magnifi体验重构.md) | 以 Magnifi UX 重构信息架构 |
 | v0.3 | [v0.3-核心交互对齐.md](prd/v0.3-核心交互对齐.md) | 核心交互与设计系统对齐 |
