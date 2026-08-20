@@ -1,8 +1,8 @@
 # Feature 004 产品质量人工评审表
 
-**评审状态**：自动预审全部通过，待人工责任判断与签署  
-**问答过程**：`artifacts/agentic/004-managed-dsh-runtime/reply-quality/report.html`  
-**真实模型问答过程**：`artifacts/agentic/004-managed-dsh-runtime/live-model-fixture/report.html`  
+**评审状态**：通过（自动预审与人工责任判断均已完成）
+**问答过程**：`artifacts/agentic/004-managed-dsh-runtime/reply-quality/report.html`
+**真实模型问答过程**：`artifacts/agentic/004-managed-dsh-runtime/live-model-fixture/report.html`
 **产品基线**：Feature 003 已批准的 V3 Generative UI；Feature 004 不新增视觉基线。
 
 > 确定性报告覆盖 `runtime-double` 与 `managed-pi` 各 10 Case，并包含真实独立进程 Proposal 黄金路径；真实 DeepSeek `deepseek-v4-flash` 另完成固定 Fixture 6 类 Case × 2 轮、共 12 次且零失败，且已通过官方 `/models` 可用性预检、未做模型别名映射。Manifest 中 `automatedReview.productQuality.passed=true`、`judgePassed=true`、`approvalReady=true`；仍需人工判断真实用户价值、解释质量和产品体验。
@@ -30,10 +30,10 @@
 ## 评审结论
 
 - 自动预审结论：`通过`
-- 人工结论：`待评 / 通过 / 有条件通过 / 不通过`
-- 阻塞问题：
-- 可接受限制：
-- 评审人：
-- 日期：
+- 人工结论：`通过`
+- 阻塞问题：无
+- 可接受限制：仅覆盖固定 Fixture、已列明机器断言与当前候选版本；不代表生产体验、生产 SLA 或默认 Runtime 切换批准
+- 评审人：产品与项目负责人（用户明确批准）
+- 日期：2026-08-20
 
 人工评审通过只代表产品回复质量门禁，不代表 Dependency Review、合并或生产批准。

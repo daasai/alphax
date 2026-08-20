@@ -1,0 +1,5 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-read* (literal "/etc/passwd"))
+(deny file-read* (literal "/private/etc/passwd"))

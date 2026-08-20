@@ -1,7 +1,7 @@
 # Feature 004 金融工程人工评审表
 
-**评审状态**：自动预审全部通过，待人工责任判断与签署  
-**机器报告**：`artifacts/agentic/004-managed-dsh-runtime/reply-quality/manifest.json`  
+**评审状态**：通过（自动预审与人工责任判断均已完成）
+**机器报告**：`artifacts/agentic/004-managed-dsh-runtime/reply-quality/manifest.json`
 **问答过程**：`artifacts/agentic/004-managed-dsh-runtime/reply-quality/report.html`
 **真实模型报告**：`artifacts/agentic/004-managed-dsh-runtime/live-model-fixture/report.html`
 
@@ -30,10 +30,10 @@
 ## 评审结论
 
 - 自动预审结论：`通过`
-- 人工结论：`待评 / 通过 / 有条件通过 / 不通过`
-- 阻塞问题：
-- 可接受限制：
-- 评审人：
-- 日期：
+- 人工结论：`通过`
+- 阻塞问题：无
+- 可接受限制：仅覆盖固定 Fixture、已列明机器断言与当前候选版本；不代表生产数据正确性、长期统计稳定性或生产批准
+- 评审人：产品与项目负责人（用户明确批准）
+- 日期：2026-08-20
 
 人工评审通过只代表金融工程质量门禁，不代表 Dependency Review、合并或生产批准。

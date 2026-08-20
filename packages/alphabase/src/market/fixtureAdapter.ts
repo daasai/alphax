@@ -1,4 +1,4 @@
-import { readFileSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import type { MarketData } from "../domain/contracts";
@@ -25,7 +25,15 @@ type Sec = {
 
 function loadJson<T>(name: string): T {
   const defaultFixtures = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../alphax/fixtures");
-  const file = path.join(process.env.ALPHABASE_FIXTURES_DIR ?? defaultFixtures, "market", name);
+  const configured = process.env.ALPHABASE_FIXTURES_DIR ?? process.env.ALPHABASE_FIXTURE_DIR;
+  const candidates = [
+    configured ? path.join(configured, "market", name) : "",
+    path.join(defaultFixtures, "market", name),
+    path.join(process.cwd(), "fixtures", "market", name),
+    path.join(process.cwd(), "..", "alphax", "fixtures", "market", name),
+  ].filter(Boolean);
+  const file = candidates.find((candidate) => existsSync(candidate));
+  if (!file) throw new Error(`AlphaBase fixture not found: ${name}`);
   return JSON.parse(readFileSync(file, "utf8")) as T;
 }
 
@@ -100,6 +108,10 @@ export function createFixtureMarketData(): MarketData {
   const latestDate = daily.reduce((m, r) => (r.trade_date > m ? r.trade_date : m), "00000000");
 
   return {
+    async getLatestTradeDate() {
+      return latestDate;
+    },
+
     async searchSecurities(query: string) {
       const q = query.trim().toLowerCase();
       if (!q) return securities.slice(0, 8).map(toRef);
@@ -394,15 +406,5 @@ export function createFixtureMarketData(): MarketData {
         .sort((a, b) => a.tradeDate.localeCompare(b.tradeDate));
     },
 
-    async getLatestTradeDate() {
-      const tradeCal = loadJson<Array<{ cal_date: string; is_open: number }>>("trade_cal.json");
-      const openDates = tradeCal
-        .filter((d) => d.is_open === 1)
-        .map((d) => d.cal_date)
-        .sort((a, b) => b.localeCompare(a));
-      if (openDates[0]) return openDates[0];
-      const maxDaily = daily.map((d) => d.trade_date).sort((a, b) => b.localeCompare(a))[0];
-      return maxDaily ?? "20260807";
-    },
   };
 }

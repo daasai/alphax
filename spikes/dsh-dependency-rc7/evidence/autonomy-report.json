@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "method": "确定性模型控制下一步工具选择；宿主只提供能力，不编码场景工作流",
+  "limitation": "证明 DSH Agent Loop 支持动态多步路径，不代表真实模型在开放输入上的质量",
+  "cases": [
+    {
+      "scenario": "missing-evidence",
+      "expected": [
+        "alpha_primary",
+        "alpha_supplement"
+      ],
+      "decision": "发现缺失字段后补证",
+      "actual": [
+        "alpha_primary",
+        "alpha_supplement"
+      ],
+      "completed": true,
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "scenario": "retry-parameter",
+      "expected": [
+        "alpha_search",
+        "alpha_search"
+      ],
+      "decision": "首次无结果后修改参数重试",
+      "actual": [
+        "alpha_search",
+        "alpha_search"
+      ],
+      "completed": true,
+      "passed": true,
+      "stderr": ""
+    },
+    {
+      "scenario": "stop-when-sufficient",
+      "expected": [
+        "alpha_lookup"
+      ],
+      "decision": "证据充分后主动停止",
+      "actual": [
+        "alpha_lookup"
+      ],
+      "completed": true,
+      "passed": true,
+      "stderr": ""
+    }
+  ],
+  "passed": true
+}

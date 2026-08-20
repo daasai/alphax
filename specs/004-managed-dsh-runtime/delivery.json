@@ -1,10 +1,14 @@
 {
   "schemaVersion": 3,
   "featureId": "004-managed-dsh-runtime",
-  "status": "awaiting-approval",
-  "blockers": ["T049", "merge-approval"],
+  "status": "ready-to-merge",
+  "blockers": [],
+  "acceptancePolicy": {
+    "userVisible": false,
+    "basis": "Feature 004 交付 Runtime、Gateway、Final Gate 与 API 控制面，不新增页面、组件或视觉基线；用户可见 Generative UI 继续沿用 Feature 003 已批准基线。"
+  },
   "reconciliation": {
-    "state": "implementation-worktree-uncommitted"
+    "state": "worktree-only-uncommitted"
   },
   "risk": {
     "planned": "C2",
@@ -91,7 +95,9 @@
       "basis": "用户在审阅 GO_WITH_LIMITATIONS 最终结果后明确回复‘批准’，授权精确版本 pi-agent-core@0.84.2 与 pi-ai@0.84.2 写入根 lockfile并启动最小 Managed Pi Adapter；不包含 SQLite backend、合并或生产部署。"
     },
     "merge": {
-      "approved": false
+      "approved": true,
+      "approvedAt": "2026-08-20",
+      "basis": "用户明确要求‘先关闭并合并 Feature 004’。该批准仅覆盖 Feature 004 关闭与合并，不包含生产部署或默认 Runtime 切换。"
     },
     "production": {
       "approved": false
@@ -107,7 +113,7 @@
     "piSpike": "21 tests registered: 20 deterministic passed and the OS sandbox case skipped in ordinary sandbox but passed in its required elevated lane; npm audit 0; one live DeepSeek tool loop passed; clean installs and deterministic Evidence Bundle reproduced twice",
     "managedPiAdapter": "exact Core/AI dependencies locked; AlphaX attested adapter, independent one-run process transport, Worker-side attestation verification, Gateway round-trip, cancellation/process recovery and Final Gate Proposal golden path passed; default Runtime remains Runtime Double",
     "evidence": "generated at artifacts/agentic/004-managed-dsh-runtime/evidence.json; verify-changed and verify-full passed",
-    "humanReviews": "financial engineering and product quality automated pre-review passed with per-dimension proof; the live-model fixed-Fixture report adds 12/12 question/tool/answer traces and explicit residual human judgments; human signatures pending",
+    "humanReviews": "financial engineering and product quality automated pre-review passed with per-dimension proof; the live-model fixed-Fixture report adds 12/12 question/tool/answer traces; the product and project owner approved both human reviews on 2026-08-20",
     "convergence": "passed with zero actionable implementation findings; no convergence tasks appended"
   },
   "limitations": [
@@ -123,5 +129,6 @@
     "不改变 Feature 003 已批准的用户界面与视觉基线。",
     "不包含 AlphaBase 产业事实与证据内核、Personal Skill、Companion、Advisory 或交易。"
   ],
-  "rollback": "默认 Runtime 仍为 RuntimeDouble，未迁移或删除用户权威状态。若 Managed Pi 候选失败，保持 RuntimeDouble，撤销 Managed Pi Adapter/Worker 与精确 Core/AI 根依赖，并归档独立 Spike；不得触碰 AlphaX 权威 Run、Gateway、Final Gate 或既有用户数据。"
+  "rollback": "默认 Runtime 仍为 RuntimeDouble，未迁移或删除用户权威状态。若 Managed Pi 候选失败，保持 RuntimeDouble，撤销 Managed Pi Adapter/Worker 与精确 Core/AI 根依赖，并归档独立 Spike；不得触碰 AlphaX 权威 Run、Gateway、Final Gate 或既有用户数据。",
+  "readyAt": "2026-08-20T04:25:22.344Z"
 }

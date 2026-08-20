@@ -1,7 +1,7 @@
 # ADR 0006｜采用 AlphaX Agent Control Plane 与 DSH Runtime Worker
 
 日期: 2026-08-14
-状态: Accepted
+状态: Superseded by [0010](0010-adopt-pi-agent-core-managed-runtime.md)
 
 ## 上下文（Context）
 
@@ -91,4 +91,3 @@ Alpha 的个性化产品状态和金融真实性不能由通用 Harness 持有�
 - [Pi Agent 可行性评估](../research/16-pi-agent-feasibility-2026-08-12.md)
 - [DeepSeek Harness 可行性评估](../research/17-deepseek-harness-feasibility-2026-08-14.md)
 - [Harness 对比与选型](../research/18-agent-harness-comparison-2026-08-14.md)
-

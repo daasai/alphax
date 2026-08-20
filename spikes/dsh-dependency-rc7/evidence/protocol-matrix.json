@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "runtime": "real-dsh-rc7-micro-spine",
+  "initialized": {
+    "serverInfo": {
+      "name": "deepseek-harness-sdk-runtime",
+      "version": "0.0.1"
+    }
+  },
+  "messageIdPresent": true,
+  "scenario": "default",
+  "completed": true,
+  "notificationCount": 27,
+  "eventTypes": [
+    "agent/inbox/spliced",
+    "turn/start",
+    "agent/inbox/spliced",
+    "step/start",
+    "user/message",
+    "request/header",
+    "request/context",
+    "assistant/chunk",
+    "assistant/chunk",
+    "assistant/chunk",
+    "assistant/chunk",
+    "assistant/chunk",
+    "assistant/message",
+    "tool/call",
+    "tool/result",
+    "step/end",
+    "step/start",
+    "assistant/chunk",
+    "assistant/chunk",
+    "assistant/chunk",
+    "assistant/chunk",
+    "assistant/chunk",
+    "assistant/message",
+    "step/end",
+    "turn/end"
+  ],
+  "toolCalls": [
+    {
+      "name": "alpha_lookup",
+      "arguments": "{\"symbol\":\"510300\"}"
+    }
+  ],
+  "toolResults": 1,
+  "assistantMessages": 2
+}

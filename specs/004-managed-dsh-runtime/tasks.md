@@ -76,7 +76,7 @@
 - [x] T046 运行 `npm run verify:changed -- 004-managed-dsh-runtime` 并修复所有新增失败
 - [x] T047 运行 `npm run verify:full -- 004-managed-dsh-runtime`、回复质量专项门禁和两次 Runtime Double/Managed Pi 黄金路径
 - [x] T048 生成 `npm run agentic:evidence -- 004-managed-dsh-runtime` 并核对版本/hash/限制/回滚
-- [ ] T049 完成金融工程与产品人工评审，不把其解释为合并或生产批准
+- [x] T049 完成金融工程与产品人工评审；用户于 2026-08-20 明确要求关闭并合并 Feature 004，该批准同时覆盖本项人工评审与合并，但不包含生产部署或默认 Runtime 切换
 - [x] T050 执行 Converge，更新 `delivery.json` 实际风险、门禁和限制，等待合并批准
 - [x] T051 在 `specs/004-managed-dsh-runtime/runtime-release.md` 固化 P0/生产部署、RuntimeRelease manifest、Shadow/Canary、升级与回滚操作合同
 - [x] T052 在 `specs/004-managed-dsh-runtime/companion-boundary.md` 固化未来 AlphaX Companion Plugin 的 Public Edge、Scope、协议协商和不可信宿主边界，不实现插件代码

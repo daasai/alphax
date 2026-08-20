@@ -32,6 +32,10 @@ export function createTushareMarketData(config: TushareGatewayConfig): MarketDat
   const client = createTushareGateway(config);
 
   return {
+    getLatestTradeDate() {
+      return getLatestTradeDate(client);
+    },
+
     async searchSecurities(query) {
       const rows = await getStockBasicRows(client);
       const q = query.trim().toLowerCase();
@@ -68,9 +72,6 @@ export function createTushareMarketData(config: TushareGatewayConfig): MarketDat
       return fetchIndexDaily(client, tsCode, period);
     },
 
-    getLatestTradeDate() {
-      return getLatestTradeDate(client);
-    },
   };
 }
 

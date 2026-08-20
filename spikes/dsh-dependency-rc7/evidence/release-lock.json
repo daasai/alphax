@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-08-18",
+  "source": {
+    "repository": "https://github.com/deepseek-ai/deepseek-harness.git",
+    "tag": "dsh-v0.1.0-rc.7",
+    "commit": "99f6f02fecdb7dff40c3fbc9470f5907c29f74ca"
+  },
+  "artifacts": [
+    {
+      "name": "@deepseek-ai/dsh",
+      "version": "0.1.0-rc.7",
+      "integrity": "sha512-ZceDCJ8FAywih+USW/OMk9jEhunlvJBGEz4kqrhau23hPzbciOazZrywH0nBRsaalSeAJ1JGBmjtw4OSjToStw==",
+      "sha256": "2f8f0b763d611ac536f7a9411ee43c0afc067c1b8732c3102c04dbe398bcacc5",
+      "shasum": "8a69013c06179d7af437de92fb4a9a2e1fd7d410",
+      "license": "MIT",
+      "entryCount": 20,
+      "runtimeCandidate": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-client",
+      "version": "0.1.0-rc.7",
+      "integrity": "sha512-AOBa9xGU9lzlY8eILJ9khUmvuppn80GfUPlT6xVM2zkMkhls6m9GqkUibP+P2//2yOkodxoYRPRQ+pQoyYZX6w==",
+      "sha256": "fc56962ea96c9540f3c76778ecc7cc62be2248d0fff663a67b28a39ed2c42c7b",
+      "shasum": "b85450d8192079f0cb87984c76c19ca67fea5792",
+      "license": "MIT",
+      "entryCount": 13,
+      "runtimeCandidate": true
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-protocol",
+      "version": "0.1.0-rc.7",
+      "integrity": "sha512-ZuGH+MtBTMf1xLthvAUvXXlPePPfOqjOcWEkSno3OyLf5SLON7lwAttDz8BQnjMLOfJdpsY//CO9AILsyE/S2w==",
+      "sha256": "a05841680185bca8d8d6c484b338ffc0f755f3b25dcf96acad83d6ddf7b6b7f2",
+      "shasum": "bdf5e7d543290ee889627935416953e945a449cb",
+      "license": "MIT",
+      "entryCount": 11,
+      "runtimeCandidate": true
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-jsonrpc-server",
+      "version": "0.1.0-rc.7",
+      "integrity": "sha512-ipqsNaUmleUgAAiSwKcAROqMoa8UKXtlk8MBL2vjl7upjeFrYsoVkS6dGfUlrPT+K41eEEiVYk15GD6zlfNw2A==",
+      "sha256": "5a6418b1058ee03239895f198b17a2e073761bb13834c731dbc639ea9f5ad4c2",
+      "shasum": "3f23c138ccba1f03ffdcdcf4011630efa8630c08",
+      "license": "MIT",
+      "entryCount": 10,
+      "runtimeCandidate": true
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-jsonrpc-demo",
+      "version": "0.1.0-rc.7",
+      "integrity": "sha512-EpdJUtZOeOXd+SQ5GAxw0YrYvcMQ94He4SiO/aij2nrlZaonvXnW1WaIg4lxp5fsepoPugZHGkSIyH9q87RNyw==",
+      "sha256": "6ac3caa9e584d7bb6c2f5552b4f519eb83c232c30aea5b45b10896c627535d84",
+      "shasum": "3677365ef32fa68b208bed3678319755e56ed73e",
+      "license": "MIT",
+      "entryCount": 14,
+      "runtimeCandidate": false
+    }
+  ],
+  "observations": {
+    "packageGitHeadPresent": false,
+    "publishedPackagesDeclareEngines": false,
+    "publishedPackagesDeclareLifecycleScripts": false,
+    "sourceRequiredNode": "^22.19.0 || >=24.0.0",
+    "sourcePackageManager": "pnpm@11.7.0"
+  }
+}

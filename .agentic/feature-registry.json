@@ -60,22 +60,22 @@
     {
       "featureId": "004-managed-dsh-runtime",
       "number": 4,
-      "status": "awaiting-approval",
+      "status": "ready-to-merge",
       "specPath": "specs/004-managed-dsh-runtime",
       "registrySource": "main",
       "workspace": "/Users/shawn/Nexus/Alpha/.worktrees/004-managed-dsh-runtime",
       "branch": "feature/004-managed-dsh-runtime",
-      "readyAt": null,
+      "readyAt": "2026-08-20T04:25:22.344Z",
       "mergedAt": null,
       "completedAt": null,
       "mergeCommit": null,
       "supersededBy": null,
       "blockers": [
-        "T049",
-        "merge-approval"
+        "commit-and-merge"
       ],
       "reconciliation": {
-        "state": "implementation-worktree-uncommitted"
+        "state": "implementation-committed-and-approved",
+        "approvedAt": "2026-08-20"
       }
     },
     {

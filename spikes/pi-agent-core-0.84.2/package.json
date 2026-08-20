@@ -1,0 +1,22 @@
+{
+  "name": "@alpha/pi-agent-core-dependency-spike-0.84.2",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "audit": "node scripts/run-audit.mjs",
+    "evidence": "node scripts/generate-evidence.mjs",
+    "verify:live": "node scripts/run-live-deepseek.mjs",
+    "verify:isolation": "ALPHA_OS_SANDBOX_TEST=1 node --test tests/process-isolation.test.mjs",
+    "verify": "npm run evidence && npm run audit && npm test"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "0.84.2",
+    "@earendil-works/pi-ai": "0.84.2",
+    "@earendil-works/pi-session-backend-sqlite-node": "0.84.2"
+  }
+}

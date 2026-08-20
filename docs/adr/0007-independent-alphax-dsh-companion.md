@@ -1,7 +1,7 @@
 # 0007. 采用独立 AlphaX 与薄客户端 DSH Companion
 
 日期: 2026-08-14
-状态: Accepted
+状态: Superseded by [0010](0010-adopt-pi-agent-core-managed-runtime.md)
 
 ## 上下文（Context）
 

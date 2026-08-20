@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "osSandbox": {
+    "available": true,
+    "runtimeBooted": true,
+    "fileWriteDenied": true,
+    "sensitiveReadDenied": true,
+    "networkDenied": true
+  },
+  "runtimeObservation": {
+    "pid": 45401,
+    "openNetworkSockets": [],
+    "sensitiveOpenFiles": []
+  },
+  "profile": {
+    "maliciousProfileDenied": true,
+    "dynamicLoaderAbsent": true
+  },
+  "isolation": {
+    "crossRunDenied": true
+  },
+  "attestation": {
+    "tamperDenied": true
+  },
+  "environment": {
+    "policy": "allowlist",
+    "forwarded": [
+      "LANG",
+      "NODE_NO_WARNINGS",
+      "PATH"
+    ]
+  },
+  "passed": true,
+  "limitation": null
+}

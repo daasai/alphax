@@ -2,6 +2,9 @@
   "name": "alphax",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
     "dev": "next dev",
     "db:generate": "prisma generate",
@@ -16,6 +19,7 @@
     "probe:tushare": "tsx scripts/probe-tushare.ts",
     "probe:deepseek": "tsx scripts/probe-deepseek.ts",
     "eval:planner": "tsx scripts/eval-planner.ts",
+    "eval:dsh-reply-quality": "tsx scripts/verify-dsh-reply-quality.ts",
     "cli:ask": "tsx scripts/cli-ask.ts",
     "check:copy": "tsx scripts/check-copy.ts",
     "test:e2e": "playwright test",
@@ -26,6 +30,8 @@
     "@alpha/contracts": "*",
     "@alpha/alphabase": "*",
     "@auth/prisma-adapter": "^2.11.3",
+    "@earendil-works/pi-agent-core": "0.84.2",
+    "@earendil-works/pi-ai": "0.84.2",
     "@prisma/client": "5.22.0",
     "lucide-react": "^1.28.0",
     "next": "16.3.0",

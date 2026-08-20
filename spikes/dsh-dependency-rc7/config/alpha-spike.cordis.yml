@@ -1,0 +1,10 @@
+# 第一轮只固化允许的目标形态；尚未作为可启动 Profile 使用。
+# 第二轮只有在 micro-spine 证明不装载禁止能力后才会启用该入口。
+
+- id: alpha-micro-spine
+  name: './src/alpha-micro-spine.mjs'
+
+- id: sdk-jsonrpc-server
+  name: '@deepseek-ai/dsh-sdk-jsonrpc-server'
+  config:
+    maxTokensAsSuccess: false

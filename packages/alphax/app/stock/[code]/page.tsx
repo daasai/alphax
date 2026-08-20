@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getMarketData } from "@/lib/alphabase/client";
-import { percentileRank } from "@/lib/alphabase/client";
+import { getMarketData, percentileRank } from "@/lib/alphabase/client";
 import { yearsAgoYmd, yyyymmdd, formatYmdDisplay } from "@alpha/alphabase/utils/dates";
 import { OpenResearchOverlayButton } from "./OpenResearchOverlayButton";
 import { StockWatchButton } from "./StockWatchButton";
