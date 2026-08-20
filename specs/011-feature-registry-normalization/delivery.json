@@ -1,9 +1,12 @@
 {
   "schemaVersion": 3,
   "featureId": "011-feature-registry-normalization",
-  "status": "ready-to-merge",
+  "status": "completed",
   "readyAt": "2026-08-20T02:45:00.000Z",
-  "blockers": ["commit-and-merge"],
+  "mergedAt": "2026-08-20T02:48:41.000Z",
+  "completedAt": "2026-08-20T02:48:41.000Z",
+  "mergeCommit": "e98a169",
+  "blockers": [],
   "risk": {
     "planned": "C2",
     "actual": "C2",

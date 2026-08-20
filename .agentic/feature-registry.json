@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-20T02:41:22.017Z",
+  "updatedAt": "2026-08-20T02:48:41.000Z",
   "features": [
     {
       "featureId": "001-agentic-coding-scaffold",
@@ -168,17 +168,17 @@
     {
       "featureId": "011-feature-registry-normalization",
       "number": 11,
-      "status": "ready-to-merge",
+      "status": "completed",
       "specPath": "specs/011-feature-registry-normalization",
       "registrySource": "main",
       "workspace": "/Users/shawn/Nexus/Alpha/alpha",
       "branch": "main",
       "readyAt": "2026-08-20T02:45:00.000Z",
-      "mergedAt": null,
-      "completedAt": null,
-      "mergeCommit": null,
+      "mergedAt": "2026-08-20T02:48:41.000Z",
+      "completedAt": "2026-08-20T02:48:41.000Z",
+      "mergeCommit": "e98a169",
       "supersededBy": null,
-      "blockers": ["commit-and-merge"],
+      "blockers": [],
       "reconciliation": null
     }
   ]
