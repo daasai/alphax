@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { ROOT, RISK_ORDER, changedPaths, deliveryFor, git, maxRisk, readJson, scopePaths } from "./lib.mjs";
 import { validateFeatureIntegrity } from "./feature-integrity-lib.mjs";
 import { buildSchedule, validateAndRouteTasks, validateFeatureIdentity, withExecutionDefaults } from "./orchestration-lib.mjs";
+import { validateFeatureRegistry } from "./feature-registry-lib.mjs";
 
 const args = process.argv.slice(2);
 const worktree = args.includes("--worktree");
@@ -39,6 +40,8 @@ const featureIds = selectedFeature ? [selectedFeature] : [...new Set(paths.flatM
 }))];
 
 const failures = [];
+const registry = validateFeatureRegistry();
+if (!registry.ok) failures.push(`Feature Registry failed: ${registry.errors.join("; ")}`);
 if (RISK_ORDER.indexOf(actualRisk) >= RISK_ORDER.indexOf("C1") && featureIds.length === 0) {
   failures.push("C1+ diff has no changed Spec Kit Feature artifacts.");
 }

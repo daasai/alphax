@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 3,
+  "reconciliation": {
+    "state": "delivery-record-behind-historical-validation",
+    "reason": "Historical validation exists, but tasks, evidence and merge approval are not reconciled in this delivery record."
+  },
+  "featureId": "006-evidence-graph-factory-spike",
+  "status": "active",
+  "risk": {
+    "planned": "C2",
+    "actual": "C0",
+    "effective": "C2",
+    "classifiedAt": "2026-08-19"
+  },
+  "scope": {
+    "include": [
+      "experiments/evidence-graph-factory-spike",
+      "specs/006-evidence-graph-factory-spike"
+    ]
+  },
+  "requiredGates": [
+    "doctor",
+    "risk",
+    "implementation-approval",
+    "task-tests",
+    "verify-changed",
+    "evidence",
+    "merge-approval"
+  ],
+  "approvals": {
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-19",
+      "basis": "用户明确要求“请启动spike，验证该方案”，批准 006-evidence-graph-factory-spike 的隔离 C2 实施；不包含 commit、merge、deploy、采购或生产动作。"
+    },
+    "merge": {
+      "approved": false
+    },
+    "production": {
+      "approved": false
+    }
+  }
+}

@@ -40,7 +40,7 @@
 ## Success Criteria
 
 - **SC-001**: 模型矩阵、风险升级、覆盖理由、依赖环、单 writer 和编号冲突测试通过。
-- **SC-002**: Feature 003、Managed DSH 004 和 Industry Graph Spike 004 形成透明的回溯基线。
+- **SC-002**: Feature 003、Managed DSH 004 和已迁移为 010 的 Industry Graph Spike 形成透明的回溯基线。
 - **SC-003**: 新命令输出确定性 JSON，失败时返回非零状态。
 - **SC-004**: `verify:changed -- 005-agentic-orchestration` 与 Evidence Bundle 通过。
 - **SC-005**: 30% 周期目标保留为三样本试点目标，不在本 Feature 中声称已经达成。
@@ -50,4 +50,3 @@
 - 不调用模型 API，不实现自动派发服务。
 - 不允许多个写入 Agent，不自动 commit、merge、deploy。
 - 不修改 Alpha 产品运行时、数据库 schema 或金融逻辑。
-

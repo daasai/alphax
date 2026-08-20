@@ -19,7 +19,9 @@ Use one entry workflow so the user does not need to remember individual Spec Kit
 2. Run `npm run agentic:doctor`. Stop implementation if Doctor fails; report the exact remediation.
 3. Resolve the active Feature:
    - Resume the matching `specs/NNN-name/` Feature when it exists.
-   - Otherwise use `$speckit-specify`, `$speckit-clarify`, `$speckit-plan`,
+   - Otherwise run `npm run agentic:registry -- validate`, obtain the next number with
+     `npm run agentic:registry -- next`, and atomically reserve the exact ID with
+     `npm run agentic:registry -- reserve NNN-name` before using `$speckit-specify`, `$speckit-clarify`, `$speckit-plan`,
      `$speckit-checklist`, `$speckit-tasks`, and `$speckit-analyze` in order.
    - Use the C0 lightweight path only for documentation or verified no-behavior changes.
 4. Run `npm run agentic:context -- <feature-id>` and
@@ -57,3 +59,6 @@ Use one entry workflow so the user does not need to remember individual Spec Kit
 - Never lower risk based only on user-visible simplicity; classify the actual diff.
 - Never commit, push, merge, migrate, deploy, or send external notifications unless explicitly authorized.
 - Persist workflow state in `delivery.json`; do not rely on chat history for completion state.
+- Treat `.agentic/feature-registry.json` as the global identity and lifecycle index. A duplicate
+  number anywhere in a Git worktree, an unregistered Feature, or an invalid lifecycle state blocks
+  every new Feature and close operation until reconciled.

@@ -33,7 +33,8 @@
       "observations": ["真实 Adapter 被 Dependency Review 阻塞", "首次 full 暴露 lint 与 E2E 数据库初始化问题", "Double 证据不能替代真实运行时"]
     },
     {
-      "featureId": "004-industry-graph-spike",
+      "featureId": "010-industry-graph-spike",
+      "previousFeatureId": "004-industry-graph-spike",
       "type": "spike",
       "status": "implementation-approved-in-progress",
       "evidence": ["主工作区 delivery.json", "tasks.md", "隔离 worktree 状态"],
@@ -47,4 +48,3 @@
   ],
   "baselineConclusion": "三个样本均缺少完整任务级时间戳，因此只能用于瓶颈分类，不能作为已测量的速度基线或 30% 提速证明。"
 }
-

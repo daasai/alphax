@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 3,
+  "featureId": "008-tushare-multi-credential-adapter",
+  "status": "verifying",
+  "blockers": ["full-verification", "evidence", "merge-approval"],
+  "risk": {
+    "planned": "C2",
+    "actual": "C2",
+    "effective": "C2",
+    "classifiedAt": "2026-08-19"
+  },
+  "scope": {
+    "include": [
+      "packages/alphabase/src/tushare",
+      "packages/alphabase/src/market",
+      "packages/alphabase/src/domain/contracts.ts",
+      "packages/alphax/app/api/market",
+      "packages/alphax/scripts/probe-tushare.ts",
+      "packages/alphax/tests/tushare-gateway.test.ts",
+      "docs/adr/0012-tushare-multi-credential-gateway.md",
+      "specs/008-tushare-multi-credential-adapter"
+    ]
+  },
+  "acceptancePolicy": {
+    "userVisible": false
+  },
+  "requiredGates": [
+    "doctor",
+    "risk",
+    "implementation-approval",
+    "task-tests",
+    "verify-changed",
+    "evidence",
+    "merge-approval"
+  ],
+  "approvals": {
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-19",
+      "basis": "用户批准 Tushare 多凭证 Adapter 升级计划并明确要求实施。"
+    },
+    "merge": {
+      "approved": false
+    },
+    "production": {
+      "approved": false
+    }
+  }
+}

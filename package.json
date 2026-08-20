@@ -31,6 +31,7 @@
     "agentic:ci": "node scripts/agentic/ci-guard.mjs",
     "agentic:evidence": "node scripts/agentic/collect-evidence.mjs",
     "agentic:feature-integrity": "node scripts/agentic/feature-integrity.mjs",
+    "agentic:registry": "node scripts/agentic/feature-registry.mjs",
     "agentic:close": "node scripts/agentic/close-feature.mjs",
     "verify:quick": "node scripts/agentic/verify.mjs quick",
     "verify:preflight": "node scripts/agentic/preflight.mjs",

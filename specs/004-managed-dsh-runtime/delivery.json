@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 3,
+  "featureId": "004-managed-dsh-runtime",
+  "status": "awaiting-approval",
+  "blockers": ["T049", "merge-approval"],
+  "reconciliation": {
+    "state": "implementation-worktree-uncommitted"
+  },
+  "risk": {
+    "planned": "C2",
+    "actual": "C2",
+    "effective": "C2",
+    "classifiedAt": "2026-08-18"
+  },
+  "scope": {
+    "include": [
+      ".agentic/project.json",
+      "AGENTS.md",
+      "docs/adr",
+      "spikes/dsh-dependency-rc7",
+      "spikes/pi-agent-core-0.84.2",
+      "packages/alphax/lib/runtime",
+      "packages/alphax/lib/agent",
+      "packages/alphax/lib/alphabase",
+      "packages/alphax/app/api/agent",
+      "packages/alphax/tests",
+      "packages/alphax/e2e",
+      "packages/alphax/package.json",
+      "package.json",
+      "scripts/agentic",
+      "specs/004-managed-dsh-runtime"
+    ]
+  },
+  "context": {
+    "documents": [
+      "docs/prd/v0.5-agent-os-概要-v3.1.md",
+      "docs/architecture/agent-os-target.md",
+      "docs/adr/0010-adopt-pi-agent-core-managed-runtime.md",
+      "docs/research/20-pi-vs-dsh-final-decision-2026-08-19.html",
+      "docs/adr/0006-alphax-agent-control-plane-dsh-runtime.md",
+      "docs/adr/0007-independent-alphax-dsh-companion.md",
+      "docs/adr/0008-controlled-generative-ui-contract.md",
+      "docs/research/19-dsh-plugin-ui-reuse-assessment-2026-08-17.md",
+      "specs/004-managed-dsh-runtime/dsh-dependency-spike.md",
+      ".specify/memory/constitution.md"
+    ]
+  },
+  "requiredGates": [
+    "doctor",
+    "risk",
+    "implementation-approval",
+    "pi-dependency-review",
+    "runtime-boundary",
+    "financial-authority",
+    "security-isolation",
+    "contract",
+    "unit",
+    "fault-injection",
+    "dsh-reply-quality-evaluation",
+    "reply-quality-report",
+    "financial-engineering-review",
+    "product-quality-review",
+    "golden-path-twice",
+    "verify-changed",
+    "verify-full",
+    "evidence",
+    "merge-approval"
+  ],
+  "approvals": {
+    "spec": {
+      "approved": true,
+      "approvedAt": "2026-08-18",
+      "basis": "用户在补充 Agent 自主工具调用边界和 DSH Reply Quality Evaluation 专项门禁后明确回复‘批准 spec’。"
+    },
+    "implementation": {
+      "approved": true,
+      "approvedAt": "2026-08-18",
+      "basis": "用户在确认 Managed DSH 部署、RuntimeRelease 升级机制和 AlphaX Companion Plugin 边界后明确要求更新文档并开始开发，批准 Feature 004 的 C2 实施；不包含生产部署、生产迁移或合并。"
+    },
+    "runtimeCandidatePivot": {
+      "approved": true,
+      "approvedAt": "2026-08-19",
+      "from": "DeepSeek Harness 0.1.0-rc.7",
+      "to": "Pi Agent Core 0.84.2 candidate",
+      "basis": "用户明确批准将 Alpha 生产 Agent Runtime 候选由 DSH 改为 Pi Agent Core，停止 DSH 根依赖集成并启动独立 Pi Dependency Spike；不包含 Pi 根 lockfile、合并或生产部署批准。"
+    },
+    "dependencyReview": {
+      "approved": true,
+      "reviewedAt": "2026-08-19",
+      "status": "approved_for_exact_core_ai_and_minimal_adapter",
+      "basis": "用户在审阅 GO_WITH_LIMITATIONS 最终结果后明确回复‘批准’，授权精确版本 pi-agent-core@0.84.2 与 pi-ai@0.84.2 写入根 lockfile并启动最小 Managed Pi Adapter；不包含 SQLite backend、合并或生产部署。"
+    },
+    "merge": {
+      "approved": false
+    },
+    "production": {
+      "approved": false
+    }
+  },
+  "verification": {
+    "changed": "passed",
+    "full": "passed",
+    "unit": "106 AlphaX + 3 AlphaBase passed",
+    "e2e": "51 passed, including Managed Runtime completion, terminal cancellation, invalid control, cross-user isolation and malicious input coverage",
+    "replyQuality": "20 cases passed: the same 10-case suite ran against runtime-double and managed-pi; hardGatePassed=true, judgePassed=true, financialEngineering.passed=true, productQuality.passed=true and approvalReady=true; the question/action/tool/proposal/gate/answer process and per-dimension proof are available in the machine manifest and HTML review report",
+    "liveModelFixture": "DeepSeek deepseek-v4-flash availability was verified through the official /models endpoint and completed 6 fixed-Fixture cases across 2 rounds (12/12 passed) without model alias mapping: normal research, autonomous parameter correction, ambiguity clarification, tool failure, restricted intent and prompt injection. Only the Fixture Gateway was exposed; productionDataUsed=false, credentialsRecorded=false, and formal Proposals remained AlphaX-generated and Final-Gate-controlled.",
+    "piSpike": "21 tests registered: 20 deterministic passed and the OS sandbox case skipped in ordinary sandbox but passed in its required elevated lane; npm audit 0; one live DeepSeek tool loop passed; clean installs and deterministic Evidence Bundle reproduced twice",
+    "managedPiAdapter": "exact Core/AI dependencies locked; AlphaX attested adapter, independent one-run process transport, Worker-side attestation verification, Gateway round-trip, cancellation/process recovery and Final Gate Proposal golden path passed; default Runtime remains Runtime Double",
+    "evidence": "generated at artifacts/agentic/004-managed-dsh-runtime/evidence.json; verify-changed and verify-full passed",
+    "humanReviews": "financial engineering and product quality automated pre-review passed with per-dimension proof; the live-model fixed-Fixture report adds 12/12 question/tool/answer traces and explicit residual human judgments; human signatures pending",
+    "convergence": "passed with zero actionable implementation findings; no convergence tasks appended"
+  },
+  "limitations": [
+    "ADR 0010 已停止 DSH 根依赖与正式 Adapter 路径；既有 DSH Spike 仅作为历史研究和对照证据保留。",
+    "Pi Dependency Review 已批准精确 Core/AI 依赖和最小 Adapter；SQLite backend、默认 Runtime 切换、合并和生产部署仍未批准。",
+    "当前 Worker transport 证明独立进程协议与黄金路径，但尚未接入生产 Linux container/seccomp/network policy 或持久化 Queue/Run Store，因此不得用于生产或默认 Runtime。",
+    "Alpha 已将最低 Node 版本提升为 >=22.19.0；本轮 Full Verification 使用 Node 24.5.0 通过，正式 Runtime 仍须在构建与部署环境固定兼容版本。",
+    "Pi SQLite Session backend 在 Node 22 显示 node:sqlite ExperimentalWarning；它不得替代 AlphaX 权威状态，只可作为 Runtime 短期上下文与恢复缓存候选。",
+    "Pi 官方不内置文件、进程、网络或凭证权限系统；即使 Spike 通过，仍必须由 AlphaX 保留 one-run-per-process、OS 沙箱、环境 allowlist、Financial Tool Gateway 和 Final Gate。",
+    "仅验证本地 Fixture 与隔离运行时闭环，不包含生产部署、生产 Queue 或生产凭证。",
+    "真实 DeepSeek 验证仅覆盖固定 Fixture 的 6 类 Case、连续 2 轮共 12 次；它证明本次候选配置可用，但不代表真实市场数据正确性、长期统计稳定性或生产 SLA。",
+    "不开放社区插件、用户代码、通用 Shell、任意 HTTP 或未经批准的 MCP。",
+    "不改变 Feature 003 已批准的用户界面与视觉基线。",
+    "不包含 AlphaBase 产业事实与证据内核、Personal Skill、Companion、Advisory 或交易。"
+  ],
+  "rollback": "默认 Runtime 仍为 RuntimeDouble，未迁移或删除用户权威状态。若 Managed Pi 候选失败，保持 RuntimeDouble，撤销 Managed Pi Adapter/Worker 与精确 Core/AI 根依赖，并归档独立 Spike；不得触碰 AlphaX 权威 Run、Gateway、Final Gate 或既有用户数据。"
+}

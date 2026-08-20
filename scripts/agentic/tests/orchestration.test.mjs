@@ -73,14 +73,14 @@ test("调度器固定为单 writer 策略", () => {
   assert.match(result.errors.join("\n"), /must be 1/);
 });
 
-test("Feature 身份阻止目标编号冲突并披露历史冲突", () => {
+test("Feature 身份阻止目标编号冲突和任何历史冲突", () => {
   const inventory = [
     { featureId: "004-managed-dsh-runtime", worktree: "/a" },
     { featureId: "004-industry-graph-spike", worktree: "/b" },
     { featureId: "005-agentic-orchestration", worktree: "/c" }
   ];
   const current = validateFeatureIdentity("005-agentic-orchestration", inventory);
-  assert.equal(current.ok, true);
+  assert.equal(current.ok, false);
   assert.deepEqual(current.legacyConflicts[0].featureIds, ["004-industry-graph-spike", "004-managed-dsh-runtime"]);
   const duplicate = validateFeatureIdentity("004-new-feature", inventory);
   assert.equal(duplicate.ok, false);

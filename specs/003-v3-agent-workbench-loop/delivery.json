@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "featureId": "003-v3-agent-workbench-loop",
-  "status": "ready-to-merge",
+  "status": "completed",
   "reopenedAt": "2026-08-19T00:00:00.000Z",
   "reopenReason": "Workbench detail only renders component metadata. The promised restoration of readable results, parameters, evidence, and latest successful data was not delivered or verified.",
   "acceptancePolicy": {
@@ -141,5 +141,12 @@
     "禁止 Advisory、交易执行、生产 Credential、外部网络和生产数据。"
   ],
   "rollback": "将本 Feature 的 migration 与 V3 Route/Service 作为一个有界变更回滚；保留传统路由和 Feature 前用户数据，只移除本 Feature 创建的 Fixture 数据，并恢复原落地路由。",
-  "closedAt": "2026-08-19T13:31:52.013Z"
+  "readyAt": "2026-08-19T13:32:27.282Z",
+  "mergedAt": "2026-08-19T13:32:27.282Z",
+  "completedAt": "2026-08-19T13:32:27.282Z",
+  "mergeCommit": "84b174b",
+  "reconciliation": {
+    "state": "historical-state-corrected",
+    "reason": "The approved recovery closure is integrated on main at 84b174b."
+  }
 }

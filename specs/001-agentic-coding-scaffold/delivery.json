@@ -1,7 +1,11 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "featureId": "001-agentic-coding-scaffold",
-  "status": "active",
+  "status": "awaiting-approval",
+  "reconciliation": {
+    "state": "integrated-unreconciled",
+    "reason": "Tasks and evidence are complete and the scaffold is integrated, but the persisted merge approval is false."
+  },
   "risk": {
     "planned": "C2"
   },

@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "featureId": "005-agentic-orchestration",
   "status": "completed",
   "completedAt": "2026-08-19T06:10:37Z",
@@ -263,8 +263,9 @@
   "limitations": [
     "本 Feature 只实现本地确定性路由与编排合同，不调用模型 API 或自动创建 Agent。",
     "历史样本缺少完整任务级时间戳，只能形成不完整回溯基线，不得声称已实现 30% 提速。",
-    "历史 004 编号冲突将被披露；新编号会被严格阻止重复，但本 Feature 不重命名用户尚未收敛的 004 工作。"
+    "历史 004 编号冲突已由 Feature 011 迁移：Managed Runtime 保留 004，Industry Graph Spike 改为 010 并由 006 取代。"
   ],
   "rollback": "恢复 package、CI、verify 和 Skill 修改，移除新增 orchestration 策略、脚本、测试及 005 Feature 文件；不影响应用、数据库和既有 Feature 证据。",
-  "closedAt": "2026-08-19T06:00:25.950Z"
+  "readyAt": "2026-08-19T06:00:25.950Z",
+  "mergedAt": "2026-08-19T06:10:37.000Z"
 }

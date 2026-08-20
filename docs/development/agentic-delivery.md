@@ -19,6 +19,9 @@
 
 ```bash
 npm run agentic:doctor
+npm run agentic:registry -- validate
+npm run agentic:registry -- next
+npm run agentic:registry -- reserve 012-feature-name
 npm run agentic:context -- 001-feature
 npm run agentic:risk -- 001-feature
 npm run agentic:workspace -- 001-feature -- --create
@@ -36,6 +39,15 @@ npm run agentic:close -- 001-feature
 `specs/<feature>/delivery.json` 记录范围、风险、门禁、审批、限制和回滚。聊天中的完成声明
 不得修改交付状态。生成证据默认位于 `artifacts/agentic/<feature>/`，不提交 Git。
 
+`.agentic/feature-registry.json` 是全局身份与生命周期索引。新 Feature 必须先原子预留编号，
+再生成规格；检查范围覆盖主工作区和全部 Git worktree。任何重复编号、未登记 Feature 或
+非法状态都会阻止创建、CI 和关闭操作。
+
+规范状态只有：`planned`、`active`、`verifying`、`awaiting-approval`、
+`ready-to-merge`、`completed`、`superseded`、`cancelled`。阻塞原因记录在
+`blockers`，不得自造状态字符串。`readyAt` 表示门禁完成，`mergedAt`/`mergeCommit`
+表示 Git 落地，`completedAt` 表示生命周期结束；不得再用 `closedAt` 混合这些语义。
+
 ## 风险
 
 - C0：文档或无行为变化，可走轻量通道。
@@ -46,5 +58,5 @@ npm run agentic:close -- 001-feature
 
 ## Runtime
 
-项目要求 Node `>=20.12.0`，推荐 Node 22。运行 `npm run agentic:doctor` 可检查环境。
+项目要求 Node `>=22.0.0`，推荐 Node 22。运行 `npm run agentic:doctor` 可检查环境。
 CI 固定 Node 22；市场数据默认使用 Fixture。

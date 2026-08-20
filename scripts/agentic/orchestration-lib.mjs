@@ -140,7 +140,7 @@ export function validateFeatureIdentity(featureId, inventory = null) {
     .filter(([, names]) => names.size > 1)
     .map(([number, names]) => ({ number, featureIds: [...names].sort() }));
   return {
-    ok: distinct.length <= 1 && (distinct.length === 0 || distinct[0] === featureId),
+    ok: distinct.length <= 1 && (distinct.length === 0 || distinct[0] === featureId) && legacyConflicts.length === 0,
     featureId,
     matches: distinct,
     legacyConflicts: legacyConflicts.filter((item) => item.number !== prefix)

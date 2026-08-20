@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alpha.local/schemas/feature-registry.schema.json",
+  "title": "Alpha Feature Registry",
+  "type": "object",
+  "required": ["schemaVersion", "updatedAt", "features"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["featureId", "number", "status", "specPath", "registrySource"],
+        "properties": {
+          "featureId": { "type": "string", "pattern": "^[0-9]{3}-[a-z0-9-]+$" },
+          "number": { "type": "integer", "minimum": 1, "maximum": 999 },
+          "status": {
+            "enum": ["planned", "active", "verifying", "awaiting-approval", "ready-to-merge", "completed", "superseded", "cancelled"]
+          },
+          "specPath": { "type": "string", "minLength": 1 },
+          "registrySource": { "enum": ["main", "worktree-only"] },
+          "workspace": { "type": ["string", "null"] },
+          "branch": { "type": ["string", "null"] },
+          "readyAt": { "type": ["string", "null"] },
+          "mergedAt": { "type": ["string", "null"] },
+          "completedAt": { "type": ["string", "null"] },
+          "mergeCommit": { "type": ["string", "null"] },
+          "supersededBy": { "type": ["string", "null"] },
+          "blockers": { "type": "array", "items": { "type": "string" } },
+          "reconciliation": { "type": ["object", "null"] }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
