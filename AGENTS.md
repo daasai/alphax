@@ -61,7 +61,7 @@ MARKET_DATA_PROVIDER=fixture npm run test
 - Feature 以 `specs/NNN-kebab-name/` 为交付单位，必须包含 `spec.md`、`plan.md`、
   `tasks.md` 和 `delivery.json`。
 - Spec Kit 管理规格到实现；`.agentic/` 和 `scripts/agentic/` 管理环境、风险、门禁和证据。
-- 运行前先执行 `npm run agentic:doctor`。Node 必须满足 `>=22.0.0`。
+- 运行前先执行 `npm run agentic:doctor`。Node 必须满足 `>=22.19.0`；Managed Pi 验证和生产 Worker 推荐固定 Node 24。
 - C0-C4 风险取计划与实际 Diff 的较高等级；Agent 可提高、不可自行降低风险。
 - C2 实施与合并均需确认；C3 每个生产影响动作需明确确认；C4 禁止自治。
 - 完成声明前必须运行 `verify:changed` 并生成 Evidence Bundle；Skills 的自然语言结论不构成证据。

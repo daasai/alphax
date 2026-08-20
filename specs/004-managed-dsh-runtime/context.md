@@ -1,0 +1,194 @@
+# Context Pack: 004-managed-dsh-runtime
+
+Generated: 2026-08-19T13:38:44.407Z
+
+## Delivery State
+
+- Status: automated-pre-review-passed-awaiting-human-reviews-and-merge-approval
+- Planned risk: C2
+- Actual risk: C2
+- Effective risk: C2
+
+## Required Project Context
+
+- [AGENTS.md](../../AGENTS.md)
+- [CONTEXT.md](../../CONTEXT.md)
+- [.specify/memory/constitution.md](../../.specify/memory/constitution.md)
+- [docs/prd/v0.5-agent-os-概要-v3.1.md](../../docs/prd/v0.5-agent-os-概要-v3.1.md)
+- [docs/architecture/agent-os-target.md](../../docs/architecture/agent-os-target.md)
+- [docs/adr/0010-adopt-pi-agent-core-managed-runtime.md](../../docs/adr/0010-adopt-pi-agent-core-managed-runtime.md)
+- [docs/research/20-pi-vs-dsh-final-decision-2026-08-19.html](../../docs/research/20-pi-vs-dsh-final-decision-2026-08-19.html)
+- [docs/adr/0006-alphax-agent-control-plane-dsh-runtime.md](../../docs/adr/0006-alphax-agent-control-plane-dsh-runtime.md)
+- [docs/adr/0007-independent-alphax-dsh-companion.md](../../docs/adr/0007-independent-alphax-dsh-companion.md)
+- [docs/adr/0008-controlled-generative-ui-contract.md](../../docs/adr/0008-controlled-generative-ui-contract.md)
+- [docs/research/19-dsh-plugin-ui-reuse-assessment-2026-08-17.md](../../docs/research/19-dsh-plugin-ui-reuse-assessment-2026-08-17.md)
+- [specs/004-managed-dsh-runtime/dsh-dependency-spike.md](../../specs/004-managed-dsh-runtime/dsh-dependency-spike.md)
+
+## Spec Kit Artifacts
+
+- READY: spec.md
+- READY: plan.md
+- READY: tasks.md
+
+## Scoped Working Tree Changes
+
+- .agentic/project.json
+- AGENTS.md
+- docs/adr/0006-alphax-agent-control-plane-dsh-runtime.md
+- docs/adr/0007-independent-alphax-dsh-companion.md
+- docs/adr/0010-adopt-pi-agent-core-managed-runtime.md
+- package.json
+- packages/alphax/app/api/agent/answers/route.ts
+- packages/alphax/app/api/agent/runs/[id]/route.ts
+- packages/alphax/e2e/v3-runtime-recovery.spec.ts
+- packages/alphax/lib/runtime/agentRuntime.ts
+- packages/alphax/lib/runtime/contracts.ts
+- packages/alphax/lib/runtime/eventProjector.ts
+- packages/alphax/lib/runtime/executeRuntimeAnswer.ts
+- packages/alphax/lib/runtime/managedPiAdapter.ts
+- packages/alphax/lib/runtime/pi/processTransport.ts
+- packages/alphax/lib/runtime/profile.ts
+- packages/alphax/lib/runtime/recovery.ts
+- packages/alphax/lib/runtime/runStore.ts
+- packages/alphax/lib/runtime/runtimeDouble.ts
+- packages/alphax/lib/runtime/runtimeRegistry.ts
+- packages/alphax/package.json
+- packages/alphax/tests/evals/automated-review.test.ts
+- packages/alphax/tests/evals/hard-gates.test.ts
+- packages/alphax/tests/evals/judge.test.ts
+- packages/alphax/tests/evals/report-completeness.test.ts
+- packages/alphax/tests/final-gate/proposal-gate.test.ts
+- packages/alphax/tests/gateway/adversarial.test.ts
+- packages/alphax/tests/gateway/financial-tool-gateway.test.ts
+- packages/alphax/tests/runtime/contracts.test.ts
+- packages/alphax/tests/runtime/event-ordering.test.ts
+- packages/alphax/tests/runtime/execute-runtime-answer.test.ts
+- packages/alphax/tests/runtime/lifecycle.test.ts
+- packages/alphax/tests/runtime/managed-pi-adapter.test.ts
+- packages/alphax/tests/runtime/managed-pi-process-golden.test.ts
+- packages/alphax/tests/runtime/no-boundary-bypass.test.ts
+- packages/alphax/tests/runtime/profile-security.test.ts
+- packages/alphax/tests/runtime/recovery.test.ts
+- packages/alphax/tests/runtime/runtime-registry.test.ts
+- scripts/agentic/collect-evidence.mjs
+- scripts/agentic/verify-dsh-reply-quality.mjs
+- scripts/agentic/verify-live-model-fixture.mjs
+- scripts/agentic/verify.mjs
+- specs/004-managed-dsh-runtime/checklists/requirements.md
+- specs/004-managed-dsh-runtime/checklists/runtime-quality.md
+- specs/004-managed-dsh-runtime/companion-boundary.md
+- specs/004-managed-dsh-runtime/context.md
+- specs/004-managed-dsh-runtime/contracts/reply-quality-report.md
+- specs/004-managed-dsh-runtime/contracts/runtime.md
+- specs/004-managed-dsh-runtime/data-model.md
+- specs/004-managed-dsh-runtime/delivery.json
+- specs/004-managed-dsh-runtime/dependency-review.md
+- specs/004-managed-dsh-runtime/dsh-dependency-spike.md
+- specs/004-managed-dsh-runtime/financial-engineering-review.md
+- specs/004-managed-dsh-runtime/pi-dependency-spike.md
+- specs/004-managed-dsh-runtime/plan.md
+- specs/004-managed-dsh-runtime/product-quality-review.md
+- specs/004-managed-dsh-runtime/quickstart.md
+- specs/004-managed-dsh-runtime/research.md
+- specs/004-managed-dsh-runtime/runtime-release.md
+- specs/004-managed-dsh-runtime/spec.md
+- specs/004-managed-dsh-runtime/tasks.md
+- spikes/dsh-dependency-rc7/.env.example
+- spikes/dsh-dependency-rc7/.gitignore
+- spikes/dsh-dependency-rc7/.npmrc
+- spikes/dsh-dependency-rc7/README.md
+- spikes/dsh-dependency-rc7/config/alpha-spike.cordis.yml
+- spikes/dsh-dependency-rc7/evidence/audit-report.json
+- spikes/dsh-dependency-rc7/evidence/autonomy-report.json
+- spikes/dsh-dependency-rc7/evidence/license-report.json
+- spikes/dsh-dependency-rc7/evidence/lifecycle-report.json
+- spikes/dsh-dependency-rc7/evidence/live-compatibility-report.json
+- spikes/dsh-dependency-rc7/evidence/plugin-closure.json
+- spikes/dsh-dependency-rc7/evidence/protocol-matrix.json
+- spikes/dsh-dependency-rc7/evidence/release-lock.json
+- spikes/dsh-dependency-rc7/evidence/reproducibility-report.json
+- spikes/dsh-dependency-rc7/evidence/runtime-attestation.json
+- spikes/dsh-dependency-rc7/evidence/sbom.cdx.json
+- spikes/dsh-dependency-rc7/evidence/security-report.json
+- spikes/dsh-dependency-rc7/evidence/spike-report.md
+- spikes/dsh-dependency-rc7/package-lock.json
+- spikes/dsh-dependency-rc7/package.json
+- spikes/dsh-dependency-rc7/scripts/generate-attestation.mjs
+- spikes/dsh-dependency-rc7/scripts/generate-evidence.mjs
+- spikes/dsh-dependency-rc7/scripts/run-audit.mjs
+- spikes/dsh-dependency-rc7/scripts/run-live-compatibility.mjs
+- spikes/dsh-dependency-rc7/scripts/verify-reproducibility.mjs
+- spikes/dsh-dependency-rc7/src/alpha-micro-spine.mjs
+- spikes/dsh-dependency-rc7/src/attestation.mjs
+- spikes/dsh-dependency-rc7/src/autonomy-probe.mjs
+- spikes/dsh-dependency-rc7/src/capability-attempt.mjs
+- spikes/dsh-dependency-rc7/src/child-env.mjs
+- spikes/dsh-dependency-rc7/src/client-probe.mjs
+- spikes/dsh-dependency-rc7/src/demo-agent.mjs
+- spikes/dsh-dependency-rc7/src/lifecycle-probe.mjs
+- spikes/dsh-dependency-rc7/src/profile-policy.mjs
+- spikes/dsh-dependency-rc7/src/run-scoped-client.mjs
+- spikes/dsh-dependency-rc7/src/runtime-entry.mjs
+- spikes/dsh-dependency-rc7/src/security-probe.mjs
+- spikes/dsh-dependency-rc7/src/service-probe.mjs
+- spikes/dsh-dependency-rc7/src/strict-jsonrpc-guard.mjs
+- spikes/dsh-dependency-rc7/src/trace-policy.mjs
+- spikes/dsh-dependency-rc7/tests/artifact.test.mjs
+- spikes/dsh-dependency-rc7/tests/attestation.test.mjs
+- spikes/dsh-dependency-rc7/tests/autonomy.test.mjs
+- spikes/dsh-dependency-rc7/tests/demo.test.mjs
+- spikes/dsh-dependency-rc7/tests/lifecycle.test.mjs
+- spikes/dsh-dependency-rc7/tests/micro-spine.test.mjs
+- spikes/dsh-dependency-rc7/tests/protocol.test.mjs
+- spikes/dsh-dependency-rc7/tests/security.test.mjs
+- spikes/pi-agent-core-0.84.2/.env.example
+- spikes/pi-agent-core-0.84.2/.gitignore
+- spikes/pi-agent-core-0.84.2/.npmrc
+- spikes/pi-agent-core-0.84.2/README.md
+- spikes/pi-agent-core-0.84.2/config/macos-spike.sb
+- spikes/pi-agent-core-0.84.2/evidence/audit-report.json
+- spikes/pi-agent-core-0.84.2/evidence/dependency-report.json
+- spikes/pi-agent-core-0.84.2/evidence/live-deepseek-report.json
+- spikes/pi-agent-core-0.84.2/evidence/release-lock.json
+- spikes/pi-agent-core-0.84.2/evidence/reproducibility-report.json
+- spikes/pi-agent-core-0.84.2/evidence/sbom.cdx.json
+- spikes/pi-agent-core-0.84.2/evidence/spike-final-report.md
+- spikes/pi-agent-core-0.84.2/evidence/spike-round-1-report.md
+- spikes/pi-agent-core-0.84.2/evidence/spike-round-2-report.md
+- spikes/pi-agent-core-0.84.2/package-lock.json
+- spikes/pi-agent-core-0.84.2/package.json
+- spikes/pi-agent-core-0.84.2/scripts/generate-evidence.mjs
+- spikes/pi-agent-core-0.84.2/scripts/run-audit.mjs
+- spikes/pi-agent-core-0.84.2/scripts/run-live-deepseek.mjs
+- spikes/pi-agent-core-0.84.2/scripts/worker-probe.mjs
+- spikes/pi-agent-core-0.84.2/src/managed-profile.mjs
+- spikes/pi-agent-core-0.84.2/src/minimal-agent.mjs
+- spikes/pi-agent-core-0.84.2/tests/autonomy.test.mjs
+- spikes/pi-agent-core-0.84.2/tests/lifecycle.test.mjs
+- spikes/pi-agent-core-0.84.2/tests/minimal-agent.test.mjs
+- spikes/pi-agent-core-0.84.2/tests/parallel-ordering.test.mjs
+- spikes/pi-agent-core-0.84.2/tests/process-isolation.test.mjs
+- spikes/pi-agent-core-0.84.2/tests/security.test.mjs
+- spikes/pi-agent-core-0.84.2/tests/session-sqlite.test.mjs
+
+## Required Gates
+
+- doctor
+- risk
+- implementation-approval
+- pi-dependency-review
+- runtime-boundary
+- financial-authority
+- security-isolation
+- contract
+- unit
+- fault-injection
+- dsh-reply-quality-evaluation
+- reply-quality-report
+- financial-engineering-review
+- product-quality-review
+- golden-path-twice
+- verify-changed
+- verify-full
+- evidence
+- merge-approval

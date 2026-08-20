@@ -47,6 +47,9 @@ try {
     delivery = validateFeature();
   }
   quick();
+  if (delivery?.requiredGates?.includes("dsh-reply-quality-evaluation")) {
+    execute(npmRun("dsh-reply-quality", "verify:dsh-reply-quality"));
+  }
   if (mode === "changed") execute(npmRun("build", "build"));
   if (mode === "full" || mode === "release") {
     execute(run("lint-baseline", process.execPath, ["scripts/agentic/lint-baseline.mjs"]));

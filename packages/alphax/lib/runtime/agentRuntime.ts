@@ -1,12 +1,15 @@
-import type { StreamEvent } from "@/lib/genui/contracts";
 import { composeEtfAnswer } from "@/lib/agent/composeAnswer";
+import type { ControlReceipt, RunEnvelope, RuntimeEvent, RuntimeHandle, RuntimeInput } from "@/lib/runtime/contracts";
 
 export interface AgentRuntime {
-  run(input: { artifactId: string; query: string; context: Record<string, unknown> }): AsyncIterable<StreamEvent>;
+  submit(envelope: RunEnvelope, input: RuntimeInput): Promise<RuntimeHandle>;
+  events(handle: RuntimeHandle, afterSequence?: number): AsyncIterable<RuntimeEvent>;
+  cancel(handle: RuntimeHandle, reason: string): Promise<ControlReceipt>;
+  recover(runId: string): Promise<RuntimeHandle>;
 }
 
-/** C2 Fixture 运行时：保留未来 Managed DSH 的窄接口，不引入 DSH。 */
-export class LocalDeterministicRuntime implements AgentRuntime {
+/** C2 Fixture 运行时：保留 Managed Pi 的窄接口，不在 Web 进程内启动 Agent loop。 */
+export class LocalDeterministicRuntime {
   async *run(input: { artifactId: string; query: string; context: Record<string, unknown> }) {
     const now = new Date().toISOString();
     let sequence = 0;

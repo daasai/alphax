@@ -1,8 +1,10 @@
 # AlphaX Personal Investment Agent OS 目标架构
 
+> **2026-08-19 修订提示：** 本文关于“Managed DSH 是生产 Runtime、Pi 不承担生产 Agent loop”的选择，已被 [ADR 0010](../adr/0010-adopt-pi-agent-core-managed-runtime.md) 取代。当前生产候选为 Pi Agent Core，但仅获准开展独立 Dependency Spike；在新的 Dependency Review 通过并获得根 lockfile 单独批准前，不得把 Pi 写入 Alpha 根依赖或实现正式 Adapter。本文其余 AlphaX 权威控制面、AlphaBase 金融内核与 DSH Companion 不可信客户端边界继续有效。
+
 > 日期：2026-08-14
 > 状态：Design Approved，尚未进入实现
-> 关联决策：[ADR 0006](../adr/0006-alphax-agent-control-plane-dsh-runtime.md) · [ADR 0007](../adr/0007-independent-alphax-dsh-companion.md)
+> 关联决策：[ADR 0010](../adr/0010-adopt-pi-agent-core-managed-runtime.md)（当前） · [ADR 0006](../adr/0006-alphax-agent-control-plane-dsh-runtime.md)（已取代） · [ADR 0007](../adr/0007-independent-alphax-dsh-companion.md)（已取代）
 > 关联研究：[Pi](../research/16-pi-agent-feasibility-2026-08-12.md) · [DeepSeek Harness](../research/17-deepseek-harness-feasibility-2026-08-14.md) · [对比报告](../research/18-agent-harness-comparison-2026-08-14.md)
 
 ## 1. 决策摘要
@@ -1019,4 +1021,3 @@ Beta 演进到 AlphaX API、Durable Task Queue、Managed DSH Worker Pool、生�
 - token 撤销、过期和 scope 失败均 fail closed 且可审计；
 - Public Edge 协议与 `AgentRuntime` 协议可独立升级；
 - Cloud、Companion、Local 三种部署形态保持相同 authority 与 forbidden paths。
-

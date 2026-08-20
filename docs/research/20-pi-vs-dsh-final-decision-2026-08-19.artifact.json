@@ -1,0 +1,204 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Alpha Agent Runtime 最终选型：Pi vs DSH",
+    "description": "基于 2026-08-19 最新官方资料、npm 制品元数据、Alpha Feature 004 实证和目标架构约束形成的决策报告。",
+    "generatedAt": "2026-08-19T10:30:00+08:00",
+    "cards": [],
+    "charts": [
+      {
+        "id": "fit_comparison",
+        "title": "Alpha 适配性决策量表",
+        "subtitle": "1–5 分编辑性判断；用于显示权衡结构，不是运行基准或客观测量。",
+        "type": "bar",
+        "dataset": "fit_scores",
+        "sourceId": "decision_rubric",
+        "encodings": {
+          "x": {
+            "field": "dimension",
+            "type": "ordinal",
+            "label": "决策维度"
+          },
+          "y": {
+            "field": "score",
+            "type": "quantitative",
+            "label": "适配性评分"
+          },
+          "color": {
+            "field": "runtime",
+            "type": "nominal",
+            "label": "Runtime"
+          }
+        },
+        "yAxisTitle": "编辑性评分（1–5）",
+        "valueFormat": "number",
+        "layout": "full"
+      }
+    ],
+    "tables": [],
+    "sources": [
+      {
+        "id": "pi_repo",
+        "label": "Pi 官方仓库与安全边界",
+        "url": "https://github.com/earendil-works/pi"
+      },
+      {
+        "id": "pi_core",
+        "label": "Pi Agent Core 官方文档",
+        "url": "https://github.com/earendil-works/pi/blob/main/packages/agent/README.md"
+      },
+      {
+        "id": "pi_sdk",
+        "label": "Pi Coding Agent SDK 官方文档",
+        "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sdk.md"
+      },
+      {
+        "id": "pi_package",
+        "label": "Pi Agent Core 0.84.2 npm 制品",
+        "url": "https://www.npmjs.com/package/@earendil-works/pi-agent-core/v/0.84.2"
+      },
+      {
+        "id": "dsh_release",
+        "label": "DeepSeek Harness rc.7 官方发布",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.0-rc.7"
+      },
+      {
+        "id": "decision_rubric",
+        "label": "Alpha 产品与架构决策量表（编辑性判断）",
+        "path": "docs/research/20-pi-vs-dsh-final-decision-2026-08-19.artifact.json",
+        "query": {
+          "engine": "static-sql",
+          "language": "sql",
+          "description": "将报告中逐项说明的编辑性适配判断整理为 1–5 分可视化数据；不是运行基准。",
+          "sql": "SELECT * FROM (VALUES ('P0运行能力','Pi Core',5),('P0运行能力','DSH',5),('AlphaX嵌入','Pi Core',5),('AlphaX嵌入','DSH',3),('安全基础设施','Pi Core',3),('安全基础设施','DSH',4),('Session与恢复','Pi Core',4),('Session与恢复','DSH',5),('供应链可控性','Pi Core',4),('供应链可控性','DSH',3),('发布成熟度','Pi Core',4),('发布成熟度','DSH',2),('高级编排能力','Pi Core',3),('高级编排能力','DSH',5),('控制面不重叠','Pi Core',5),('控制面不重叠','DSH',2)) AS rubric(dimension, runtime, score)",
+          "tables_used": [],
+          "metric_definitions": {
+            "score": "Alpha 产品与架构编辑性判断，1 表示很不适配，5 表示高度适配；不代表实测性能。"
+          }
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Alpha Agent Runtime 最终选型：Pi vs DSH"
+      },
+      {
+        "id": "executive_summary",
+        "type": "markdown",
+        "body": "## Executive Summary\n\n- **最终架构建议改选 Pi。** 停止把 DSH rc.7 写入 Alpha 根 lockfile；将 `@earendil-works/pi-agent-core` 作为生产 `AgentRuntime` 的首选内核候选，DSH 降为参考实现、对照评测与可选生态入口。\n- **这不是因为 Pi 的平台能力多于 DSH，而是因为它更符合 Alpha 的权力划分。** AlphaX 已经拥有 Control Plane、Financial Tool Gateway、Evidence、Final Gate、Run Store、恢复与评测；Pi 提供足够小的 Agent loop 和事件内核，避免再引入一套重叠的插件平台与控制语义。\n- **8 月 14 日旧结论的关键前提已经失效。** Pi 当前 `0.84.2` 已具备有序工具执行、工具前后拦截、停止控制、持久 Session/SQLite backend、遥测、Skills/扩展和 JSON-RPC；旧报告所称“durable AgentHarness 尚未完成”不能再用于支持 DSH。\n- **架构选型可以现在确定，具体版本准入仍需一轮独立 Pi Dependency Spike。** 只有 Spike 通过供应链、隔离、取消、事件顺序、恢复和真实模型质量门禁，才允许把精确版本写入根 lockfile。"
+      },
+      {
+        "id": "changed_facts",
+        "type": "markdown",
+        "body": "## 新事实使旧选型结论失效\n\n2026-08-19 核验的 Pi 官方主线已经迁移到 `earendil-works/pi`，Agent Core 与 Coding Agent 当前版本均为 `0.84.2`，要求 Node `>=22.19.0`、MIT 许可证。Agent Core 官方文档现已明确提供：并行/顺序工具执行、按源顺序提交结果、`beforeToolCall`/`afterToolCall`、`shouldStopAfterTurn`、abort/waitForIdle、steer/follow-up、可等待的事件订阅、SQLite Session backend 和遥测。Coding Agent SDK 进一步提供持久 JSONL Session、树形分支、compaction、Skills、扩展和 JSON-RPC。\n\nPi 官方同时明确：它**不内置**文件、进程、网络或凭证权限系统，默认继承宿主进程权限，需要外部容器或沙箱。这个限制对通用桌面 Agent 很重要；但对 Alpha 不是否决项，因为 Alpha 的目标架构本来就要求运行时置于 AlphaX 管理的 OS 沙箱中，并且只能经 Financial Tool Gateway 调用获批金融能力。\n\n相对地，DSH rc.7 的独立 Spike 已证明其 Agent Loop、安全闭包和真实 DeepSeek 工具调用可运行，但它仍是 pre-release，Alpha 实测必须固定 25 个 DSH 包、启动前校验 8 个关键文件，并用 one-run-per-process 补偿 SDK 无 wire-level cancel。DSH 的 Cordis 插件树、Skills、MCP、Subagent、UI/Job Panel 等能力强于 Pi Core，但大部分不是 Alpha P0 Runtime 的必要能力。"
+      },
+      {
+        "id": "comparison",
+        "type": "markdown",
+        "body": "## 对 Alpha 而言，Pi 的小内核优于 DSH 的大平台\n\n| 决策维度 | Pi Agent Core 0.84.2 | DSH rc.7 | Alpha 判断 |\n|---|---|---|---|\n| Agent loop 与工具调用 | 完整；并行/顺序、前后拦截、停止控制 | 完整；事件更丰富、插件化调度更强 | 两者均满足 P0 |\n| 嵌入 AlphaX | 原生 TypeScript 小内核，可在 Adapter 内精确组装 | 建议独立进程 + SDK/Cordis Profile | Pi 更直接 |\n| 权限与沙箱 | 官方明确外置 | 有内置基础设施，但 Alpha 仍需外置业务授权和 OS 边界 | Alpha 已拥有外层，Pi 的边界更清晰 |\n| Session/恢复 | JSONL/SQLite、分支、compaction；业务恢复仍由 AlphaX 负责 | append-only Session、JSONL/SQLite、更多运行时恢复机制 | DSH 略强，但非权威状态不能下沉 |\n| Provider | `pi-ai` 原生多 Provider | 可通过 `llm-pi-ai` 或官方 Provider | Pi 路径更短 |\n| Subagent/MCP/Skills | Core 较小；Coding Agent 有 Skills/扩展/RPC | 原生平台能力更完整 | DSH 强，但 P0 不应启用这些大权限面 |\n| 依赖与升级 | Core 直接依赖较少；内部包为 `^0.84.2`，Alpha 需 lockfile 精确冻结 | 25 包最小闭包，rc 版本与 Cordis 组合复杂 | Pi 更易审计，但仍需冻结传递依赖 |\n| 发布成熟度 | 非 1.0、快速迭代，minor 可破坏 API；生态和发布历史更长 | Developer Preview / pre-release | Pi 风险更低但并非低风险 |\n| Alpha 控制面重复 | 少 | 高：Approval、Skills、MCP、Session、Telemetry 与 Alpha 自有层部分重叠 | Pi 明显更合适 |\n| 已有本地实证 | 尚未做同等级 Spike | 18/18、零漏洞、双复现、真实模型闭环通过 | DSH 当前证据更强，Pi 必须补做 Spike |\n\n**关键不是谁功能最多，而是谁只拥有它该拥有的权力。** 对 Alpha 的生产 Runtime，最优解是 `AlphaX Control Plane + 小型可替换 Agent Kernel`，不是在 AlphaX 内再管理一套通用 Agent 平台。"
+      },
+      {
+        "id": "comparison_chart",
+        "type": "chart",
+        "chartId": "fit_comparison",
+        "layout": "full"
+      },
+      {
+        "id": "decision",
+        "type": "markdown",
+        "body": "## 最终决策：生产候选改为 Pi Core，DSH 不进入根依赖\n\n1. 选择 `@earendil-works/pi-agent-core@0.84.2` 作为 Feature 004 生产 Agent loop 的**候选基线**；Provider 使用同版本 `pi-ai`。\n2. P0 不引入 `pi-coding-agent`：不加载其 Bash、文件编辑、默认扩展发现、用户级 Skills 和交互 CLI。只程序化注册 Alpha 发布的 typed financial tools。\n3. Pi 继续被包在现有窄 `AgentRuntime` Interface 后。`RunEnvelope`、Capability、Budget、Tool Catalog 由 AlphaX 创建；Pi 只产生运行事件、工具请求和 Proposal。\n4. Pi 不直连 AlphaBase、Prisma、长期记忆、任意 HTTP、Shell、MCP 或产品写接口；OS 沙箱、环境 allowlist、one-run-per-process 和 Final Gate 保留。\n5. Pi Session 只保存运行期 narrative/context，不成为用户长期记忆、金融证据、产品状态或合规账本。AlphaX Run Store 仍是任务状态权威。\n6. DSH rc.7 不写入 Alpha 根 lockfile，不实现正式 `ManagedDshRuntime`；现有 Spike 保留为已完成的技术研究、对照评测和未来兼容性参考。\n\n这是**架构选型决策**，不是对 Pi 0.84.2 供应链的无条件批准。版本准入必须由独立 Spike 再给出 GO/NO-GO。"
+      },
+      {
+        "id": "target_architecture",
+        "type": "markdown",
+        "body": "## 新的运行链路更短，也更可替换\n\n```text\nAlphaX Super Agent / Control Plane\n  → RunEnvelope + Capability + Budget\n  → AgentRuntime Interface\n  → Managed Pi Worker（固定版本、单 Run、OS 隔离）\n  → Financial Tool Gateway\n  → AlphaBase（金融事实与确定性计算）\n  → Evidence + Final Gate\n  → Generative UI / Workbench / Authoritative Store\n```\n\nPi 的 Provider、消息或 Session 类型不得泄漏到 AlphaX 产品合同。未来若 Pi 不再适合，只替换 Adapter 和 Worker 制品，不迁移 Alpha 的领域状态。"
+      },
+      {
+        "id": "next_steps",
+        "type": "markdown",
+        "body": "## 下一步：先做对称的 Pi Dependency Spike，再集成\n\n1. 冻结 `pi-agent-core@0.84.2`、`pi-ai@0.84.2` 及必要 Session backend 的完整 lockfile、tarball integrity、许可证和 SBOM；禁止使用范围依赖产生版本漂移。\n2. 用与 DSH 相同的 Fixture、DeepSeek Key 和评测问题验证：工具选择、补证、改参重试、充分即停、前置文本后继续工具调用。\n3. 复用 DSH Spike 的安全门禁：环境 allowlist、OS 断网、敏感文件、恶意参数、第二 Session、超时、SIGTERM/SIGKILL、孤儿进程和 stdout 事件纯度。\n4. 核验 Pi 的事件屏障、abort 语义、并行工具源顺序、Session crash-tail、compaction 后证据完整性，以及升级/回滚制品证明。\n5. 连续两次干净安装复现，并生成包含真实问答全过程的报告。只有全部通过，才更新 Feature 004 Spec/Plan/Tasks、起草取代 ADR 0006 的新 ADR，并申请根 lockfile 批准。"
+      },
+      {
+        "id": "questions",
+        "type": "markdown",
+        "body": "## 仍需由 Spike 回答的问题\n\n- Agent Core 新增 SQLite backend 的 crash consistency、并发所有权和版本迁移语义是否足够，还是 P0 应完全由 Alpha Run Store 管理 Session？\n- Pi `abort()` 对正在执行的金融工具是传播 AbortSignal、等待结束还是必须杀进程？\n- `pi-ai` 对当前 DeepSeek tool-call/streaming/reasoning 的真实兼容性是否稳定？\n- 传递依赖使用 `^0.84.2` 时，根 lockfile 与 Runtime Attestation 能否阻止内部包静默漂移？\n- Pi 快速发布和 minor-breaking 规则下，Alpha 的 RuntimeRelease 升级窗口应如何冻结？"
+      },
+      {
+        "id": "caveats",
+        "type": "markdown",
+        "body": "## Caveats and Assumptions\n\n- Pi 的结论基于 2026-08-19 官方仓库、官方 SDK/Agent Core 文档和 npm 0.84.2 制品元数据；尚未完成与 DSH 同等级的本地运行 Spike，因此不能直接写入根依赖。\n- DSH 的结论包含 Alpha 本地实证，证据强度高于当前 Pi；保留其 Spike 是为了防止仅凭文档做不可逆迁移。\n- 比较对象是 Pi Agent Core，而不是 Pi Coding Agent 产品。后者的文件、Shell、动态扩展和用户级配置不属于 Alpha 生产权限面。\n- 本报告只决定 Agent loop 内核，不改变 AlphaX、AlphaBase、Financial Tool Gateway、Evidence、Final Gate、AgentRuntime Interface 和动态 UI 的产品架构。"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-19T10:30:00+08:00",
+    "status": "ready",
+    "datasets": {
+      "fit_scores": [
+        { "dimension": "P0运行能力", "runtime": "Pi Core", "score": 5 },
+        { "dimension": "P0运行能力", "runtime": "DSH", "score": 5 },
+        { "dimension": "AlphaX嵌入", "runtime": "Pi Core", "score": 5 },
+        { "dimension": "AlphaX嵌入", "runtime": "DSH", "score": 3 },
+        { "dimension": "安全基础设施", "runtime": "Pi Core", "score": 3 },
+        { "dimension": "安全基础设施", "runtime": "DSH", "score": 4 },
+        { "dimension": "Session与恢复", "runtime": "Pi Core", "score": 4 },
+        { "dimension": "Session与恢复", "runtime": "DSH", "score": 5 },
+        { "dimension": "供应链可控性", "runtime": "Pi Core", "score": 4 },
+        { "dimension": "供应链可控性", "runtime": "DSH", "score": 3 },
+        { "dimension": "发布成熟度", "runtime": "Pi Core", "score": 4 },
+        { "dimension": "发布成熟度", "runtime": "DSH", "score": 2 },
+        { "dimension": "高级编排能力", "runtime": "Pi Core", "score": 3 },
+        { "dimension": "高级编排能力", "runtime": "DSH", "score": 5 },
+        { "dimension": "控制面不重叠", "runtime": "Pi Core", "score": 5 },
+        { "dimension": "控制面不重叠", "runtime": "DSH", "score": 2 }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "pi_repo",
+      "label": "Pi 官方仓库与安全边界",
+      "url": "https://github.com/earendil-works/pi"
+    },
+    {
+      "id": "pi_core",
+      "label": "Pi Agent Core 官方文档",
+      "url": "https://github.com/earendil-works/pi/blob/main/packages/agent/README.md"
+    },
+    {
+      "id": "pi_sdk",
+      "label": "Pi Coding Agent SDK 官方文档",
+      "url": "https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/sdk.md"
+    },
+    {
+      "id": "pi_package",
+      "label": "Pi Agent Core 0.84.2 npm 制品",
+      "url": "https://www.npmjs.com/package/@earendil-works/pi-agent-core/v/0.84.2"
+    },
+    {
+      "id": "dsh_release",
+      "label": "DeepSeek Harness rc.7 官方发布",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.0-rc.7"
+    },
+    {
+      "id": "decision_rubric",
+      "label": "Alpha 产品与架构决策量表（编辑性判断）",
+      "path": "docs/research/20-pi-vs-dsh-final-decision-2026-08-19.artifact.json",
+      "query": {
+        "engine": "static-sql",
+        "language": "sql",
+        "description": "将报告中逐项说明的编辑性适配判断整理为 1–5 分可视化数据；不是运行基准。",
+        "sql": "SELECT * FROM (VALUES ('P0运行能力','Pi Core',5),('P0运行能力','DSH',5),('AlphaX嵌入','Pi Core',5),('AlphaX嵌入','DSH',3),('安全基础设施','Pi Core',3),('安全基础设施','DSH',4),('Session与恢复','Pi Core',4),('Session与恢复','DSH',5),('供应链可控性','Pi Core',4),('供应链可控性','DSH',3),('发布成熟度','Pi Core',4),('发布成熟度','DSH',2),('高级编排能力','Pi Core',3),('高级编排能力','DSH',5),('控制面不重叠','Pi Core',5),('控制面不重叠','DSH',2)) AS rubric(dimension, runtime, score)",
+        "tables_used": [],
+        "metric_definitions": {
+          "score": "Alpha 产品与架构编辑性判断，1 表示很不适配，5 表示高度适配；不代表实测性能。"
+        }
+      }
+    }
+  ]
+}

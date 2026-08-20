@@ -1,6 +1,6 @@
 <!--
 Sync Impact Report
-- Version change: 1.0.0 -> 1.0.1
+- Version change: 1.0.1 -> 1.1.0
 - Added principles:
   - I. User-Value Vertical Slices
   - II. Deterministic Financial Authority
@@ -13,7 +13,10 @@ Sync Impact Report
   - Delivery Workflow and Quality Gates
 - Removed sections: none
 - Clarified:
-  - Corrected the persisted Feature state filename from delivery.yaml to delivery.json
+  - Generalized the managed research worker from a DSH-specific implementation to a replaceable Managed Agent Runtime.
+  - Preserved AlphaX control authority, AlphaBase financial authority, and the Financial Tool Gateway boundary while allowing an approved runtime kernel such as Pi Agent Core.
+- Approval:
+  - User explicitly approved replacing the Alpha production Agent Runtime candidate from DSH to Pi Agent Core on 2026-08-19; this does not approve root dependency installation, merge, or production deployment.
 - Deferred TODOs: none
 -->
 # Alpha Constitution
@@ -39,7 +42,7 @@ silently recalculate formal financial values. Material claims MUST remain tracea
 ### III. Explicit System and Security Boundaries
 
 AlphaX MUST own user identity, user state, workbenches, permissions, policies, notifications, and
-final product commits. Managed DSH MUST remain a replaceable per-run research worker. AlphaBase
+final product commits. The Managed Agent Runtime MUST remain a replaceable per-run research worker. AlphaBase
 MUST NOT receive user memory, private judgments, or product intent. Credentials, production data,
 arbitrary code execution, trading actions, and unauthorized network or cross-user access MUST NOT
 enter Coding Agent workspaces or product runtimes.
@@ -72,7 +75,7 @@ Repeated failures MUST be converted into repository context, tests, rules, fixtu
 - `packages/alphabase/src/domain` MUST remain free of market, database, Next.js, Prisma, and model
   SDK dependencies.
 - UI components MUST NOT directly access Prisma, market-data providers, or production credentials.
-- Managed DSH financial access MUST pass through an AlphaX Financial Tool Gateway and explicit
+- Managed Agent Runtime financial access MUST pass through an AlphaX Financial Tool Gateway and explicit
   per-run capability policy.
 - Generated UI MUST use registered, schema-validated components and MUST NOT execute arbitrary
   generated code.
@@ -116,4 +119,4 @@ Every Feature plan and review MUST check constitutional compliance. Any justifie
 name the affected principle, have an expiry or remediation plan, and receive the approval required
 by its risk class. Unrecorded exceptions are invalid.
 
-**Version**: 1.0.1 | **Ratified**: 2026-08-17 | **Last Amended**: 2026-08-17
+**Version**: 1.1.0 | **Ratified**: 2026-08-17 | **Last Amended**: 2026-08-19

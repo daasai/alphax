@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=22.19.0"
   },
   "workspaces": [
     "packages/*"
@@ -30,6 +30,10 @@
     "verify:quick": "node scripts/agentic/verify.mjs quick",
     "verify:changed": "node scripts/agentic/verify.mjs changed",
     "verify:full": "node scripts/agentic/verify.mjs full",
-    "verify:release": "node scripts/agentic/verify.mjs release"
+    "verify:release": "node scripts/agentic/verify.mjs release",
+    "verify:dsh-reply-quality": "node scripts/agentic/verify-dsh-reply-quality.mjs",
+    "verify:live-model-fixture": "node --env-file-if-exists=.env scripts/agentic/verify-live-model-fixture.mjs",
+    "demo:dsh-spike": "npm --prefix spikes/dsh-dependency-rc7 run demo --",
+    "demo:dsh-spike:live": "npm --prefix spikes/dsh-dependency-rc7 run demo:live --"
   }
 }

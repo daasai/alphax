@@ -1,0 +1,584 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "name": "@alpha/pi-agent-core-dependency-spike-0.84.2",
+      "version": "0.0.0"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "@anthropic-ai/sdk",
+      "version": "0.91.1",
+      "purl": "pkg:npm/%40anthropic-ai%2Fsdk@0.91.1"
+    },
+    {
+      "type": "library",
+      "name": "@aws-crypto/sha256-browser",
+      "version": "5.2.0",
+      "purl": "pkg:npm/%40aws-crypto%2Fsha256-browser@5.2.0"
+    },
+    {
+      "type": "library",
+      "name": "@aws-crypto/sha256-js",
+      "version": "5.2.0",
+      "purl": "pkg:npm/%40aws-crypto%2Fsha256-js@5.2.0"
+    },
+    {
+      "type": "library",
+      "name": "@aws-crypto/supports-web-crypto",
+      "version": "5.2.0",
+      "purl": "pkg:npm/%40aws-crypto%2Fsupports-web-crypto@5.2.0"
+    },
+    {
+      "type": "library",
+      "name": "@aws-crypto/util",
+      "version": "5.2.0",
+      "purl": "pkg:npm/%40aws-crypto%2Futil@5.2.0"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/client-bedrock-runtime",
+      "version": "3.1048.0",
+      "purl": "pkg:npm/%40aws-sdk%2Fclient-bedrock-runtime@3.1048.0"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/core",
+      "version": "3.977.8",
+      "purl": "pkg:npm/%40aws-sdk%2Fcore@3.977.8"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/credential-provider-env",
+      "version": "3.972.69",
+      "purl": "pkg:npm/%40aws-sdk%2Fcredential-provider-env@3.972.69"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/credential-provider-http",
+      "version": "3.972.71",
+      "purl": "pkg:npm/%40aws-sdk%2Fcredential-provider-http@3.972.71"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/credential-provider-http/node_modules/@smithy/node-http-handler",
+      "version": "4.11.2",
+      "purl": "pkg:npm/%40aws-sdk%2Fcredential-provider-http%2Fnode_modules%2F%40smithy%2Fnode-http-handler@4.11.2"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/credential-provider-ini",
+      "version": "3.973.14",
+      "purl": "pkg:npm/%40aws-sdk%2Fcredential-provider-ini@3.973.14"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/credential-provider-login",
+      "version": "3.972.76",
+      "purl": "pkg:npm/%40aws-sdk%2Fcredential-provider-login@3.972.76"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/credential-provider-node",
+      "version": "3.972.80",
+      "purl": "pkg:npm/%40aws-sdk%2Fcredential-provider-node@3.972.80"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/credential-provider-process",
+      "version": "3.972.69",
+      "purl": "pkg:npm/%40aws-sdk%2Fcredential-provider-process@3.972.69"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/credential-provider-sso",
+      "version": "3.973.13",
+      "purl": "pkg:npm/%40aws-sdk%2Fcredential-provider-sso@3.973.13"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/credential-provider-sso/node_modules/@aws-sdk/token-providers",
+      "version": "3.1111.0",
+      "purl": "pkg:npm/%40aws-sdk%2Fcredential-provider-sso%2Fnode_modules%2F%40aws-sdk%2Ftoken-providers@3.1111.0"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/credential-provider-web-identity",
+      "version": "3.972.75",
+      "purl": "pkg:npm/%40aws-sdk%2Fcredential-provider-web-identity@3.972.75"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/eventstream-handler-node",
+      "version": "3.972.33",
+      "purl": "pkg:npm/%40aws-sdk%2Feventstream-handler-node@3.972.33"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/middleware-eventstream",
+      "version": "3.972.28",
+      "purl": "pkg:npm/%40aws-sdk%2Fmiddleware-eventstream@3.972.28"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/middleware-websocket",
+      "version": "3.972.51",
+      "purl": "pkg:npm/%40aws-sdk%2Fmiddleware-websocket@3.972.51"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/nested-clients",
+      "version": "3.997.43",
+      "purl": "pkg:npm/%40aws-sdk%2Fnested-clients@3.997.43"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/nested-clients/node_modules/@smithy/node-http-handler",
+      "version": "4.11.2",
+      "purl": "pkg:npm/%40aws-sdk%2Fnested-clients%2Fnode_modules%2F%40smithy%2Fnode-http-handler@4.11.2"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/signature-v4-multi-region",
+      "version": "3.996.45",
+      "purl": "pkg:npm/%40aws-sdk%2Fsignature-v4-multi-region@3.996.45"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/token-providers",
+      "version": "3.1048.0",
+      "purl": "pkg:npm/%40aws-sdk%2Ftoken-providers@3.1048.0"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/types",
+      "version": "3.974.4",
+      "purl": "pkg:npm/%40aws-sdk%2Ftypes@3.974.4"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/util-locate-window",
+      "version": "3.965.10",
+      "purl": "pkg:npm/%40aws-sdk%2Futil-locate-window@3.965.10"
+    },
+    {
+      "type": "library",
+      "name": "@aws-sdk/xml-builder",
+      "version": "3.972.39",
+      "purl": "pkg:npm/%40aws-sdk%2Fxml-builder@3.972.39"
+    },
+    {
+      "type": "library",
+      "name": "@aws/lambda-invoke-store",
+      "version": "0.3.0",
+      "purl": "pkg:npm/%40aws%2Flambda-invoke-store@0.3.0"
+    },
+    {
+      "type": "library",
+      "name": "@babel/runtime",
+      "version": "7.29.7",
+      "purl": "pkg:npm/%40babel%2Fruntime@7.29.7"
+    },
+    {
+      "type": "library",
+      "name": "@earendil-works/pi-agent-core",
+      "version": "0.84.2",
+      "purl": "pkg:npm/%40earendil-works%2Fpi-agent-core@0.84.2"
+    },
+    {
+      "type": "library",
+      "name": "@earendil-works/pi-ai",
+      "version": "0.84.2",
+      "purl": "pkg:npm/%40earendil-works%2Fpi-ai@0.84.2"
+    },
+    {
+      "type": "library",
+      "name": "@earendil-works/pi-session-backend-sqlite-node",
+      "version": "0.84.2",
+      "purl": "pkg:npm/%40earendil-works%2Fpi-session-backend-sqlite-node@0.84.2"
+    },
+    {
+      "type": "library",
+      "name": "@earendil-works/pi-telemetry",
+      "version": "0.84.2",
+      "purl": "pkg:npm/%40earendil-works%2Fpi-telemetry@0.84.2"
+    },
+    {
+      "type": "library",
+      "name": "@google/genai",
+      "version": "1.52.0",
+      "purl": "pkg:npm/%40google%2Fgenai@1.52.0"
+    },
+    {
+      "type": "library",
+      "name": "@opentelemetry/api",
+      "version": "1.9.0",
+      "purl": "pkg:npm/%40opentelemetry%2Fapi@1.9.0"
+    },
+    {
+      "type": "library",
+      "name": "@protobufjs/aspromise",
+      "version": "1.1.2",
+      "purl": "pkg:npm/%40protobufjs%2Faspromise@1.1.2"
+    },
+    {
+      "type": "library",
+      "name": "@protobufjs/base64",
+      "version": "1.1.2",
+      "purl": "pkg:npm/%40protobufjs%2Fbase64@1.1.2"
+    },
+    {
+      "type": "library",
+      "name": "@protobufjs/codegen",
+      "version": "2.0.5",
+      "purl": "pkg:npm/%40protobufjs%2Fcodegen@2.0.5"
+    },
+    {
+      "type": "library",
+      "name": "@protobufjs/eventemitter",
+      "version": "1.1.1",
+      "purl": "pkg:npm/%40protobufjs%2Feventemitter@1.1.1"
+    },
+    {
+      "type": "library",
+      "name": "@protobufjs/fetch",
+      "version": "1.1.1",
+      "purl": "pkg:npm/%40protobufjs%2Ffetch@1.1.1"
+    },
+    {
+      "type": "library",
+      "name": "@protobufjs/float",
+      "version": "1.0.2",
+      "purl": "pkg:npm/%40protobufjs%2Ffloat@1.0.2"
+    },
+    {
+      "type": "library",
+      "name": "@protobufjs/path",
+      "version": "1.1.2",
+      "purl": "pkg:npm/%40protobufjs%2Fpath@1.1.2"
+    },
+    {
+      "type": "library",
+      "name": "@protobufjs/pool",
+      "version": "1.1.0",
+      "purl": "pkg:npm/%40protobufjs%2Fpool@1.1.0"
+    },
+    {
+      "type": "library",
+      "name": "@protobufjs/utf8",
+      "version": "1.1.2",
+      "purl": "pkg:npm/%40protobufjs%2Futf8@1.1.2"
+    },
+    {
+      "type": "library",
+      "name": "@smithy/core",
+      "version": "3.33.2",
+      "purl": "pkg:npm/%40smithy%2Fcore@3.33.2"
+    },
+    {
+      "type": "library",
+      "name": "@smithy/credential-provider-imds",
+      "version": "4.5.2",
+      "purl": "pkg:npm/%40smithy%2Fcredential-provider-imds@4.5.2"
+    },
+    {
+      "type": "library",
+      "name": "@smithy/fetch-http-handler",
+      "version": "5.7.2",
+      "purl": "pkg:npm/%40smithy%2Ffetch-http-handler@5.7.2"
+    },
+    {
+      "type": "library",
+      "name": "@smithy/is-array-buffer",
+      "version": "2.2.0",
+      "purl": "pkg:npm/%40smithy%2Fis-array-buffer@2.2.0"
+    },
+    {
+      "type": "library",
+      "name": "@smithy/node-http-handler",
+      "version": "4.7.3",
+      "purl": "pkg:npm/%40smithy%2Fnode-http-handler@4.7.3"
+    },
+    {
+      "type": "library",
+      "name": "@smithy/signature-v4",
+      "version": "5.7.2",
+      "purl": "pkg:npm/%40smithy%2Fsignature-v4@5.7.2"
+    },
+    {
+      "type": "library",
+      "name": "@smithy/types",
+      "version": "4.17.2",
+      "purl": "pkg:npm/%40smithy%2Ftypes@4.17.2"
+    },
+    {
+      "type": "library",
+      "name": "@smithy/util-buffer-from",
+      "version": "2.2.0",
+      "purl": "pkg:npm/%40smithy%2Futil-buffer-from@2.2.0"
+    },
+    {
+      "type": "library",
+      "name": "@smithy/util-utf8",
+      "version": "2.3.0",
+      "purl": "pkg:npm/%40smithy%2Futil-utf8@2.3.0"
+    },
+    {
+      "type": "library",
+      "name": "@types/node",
+      "version": "26.2.0",
+      "purl": "pkg:npm/%40types%2Fnode@26.2.0"
+    },
+    {
+      "type": "library",
+      "name": "@types/retry",
+      "version": "0.12.0",
+      "purl": "pkg:npm/%40types%2Fretry@0.12.0"
+    },
+    {
+      "type": "library",
+      "name": "agent-base",
+      "version": "7.1.4",
+      "purl": "pkg:npm/agent-base@7.1.4"
+    },
+    {
+      "type": "library",
+      "name": "base64-js",
+      "version": "1.5.1",
+      "purl": "pkg:npm/base64-js@1.5.1"
+    },
+    {
+      "type": "library",
+      "name": "bignumber.js",
+      "version": "9.3.1",
+      "purl": "pkg:npm/bignumber.js@9.3.1"
+    },
+    {
+      "type": "library",
+      "name": "bowser",
+      "version": "2.14.1",
+      "purl": "pkg:npm/bowser@2.14.1"
+    },
+    {
+      "type": "library",
+      "name": "buffer-equal-constant-time",
+      "version": "1.0.1",
+      "purl": "pkg:npm/buffer-equal-constant-time@1.0.1"
+    },
+    {
+      "type": "library",
+      "name": "data-uri-to-buffer",
+      "version": "4.0.1",
+      "purl": "pkg:npm/data-uri-to-buffer@4.0.1"
+    },
+    {
+      "type": "library",
+      "name": "debug",
+      "version": "4.4.3",
+      "purl": "pkg:npm/debug@4.4.3"
+    },
+    {
+      "type": "library",
+      "name": "diff",
+      "version": "8.0.4",
+      "purl": "pkg:npm/diff@8.0.4"
+    },
+    {
+      "type": "library",
+      "name": "ecdsa-sig-formatter",
+      "version": "1.0.11",
+      "purl": "pkg:npm/ecdsa-sig-formatter@1.0.11"
+    },
+    {
+      "type": "library",
+      "name": "extend",
+      "version": "3.0.2",
+      "purl": "pkg:npm/extend@3.0.2"
+    },
+    {
+      "type": "library",
+      "name": "fetch-blob",
+      "version": "3.2.0",
+      "purl": "pkg:npm/fetch-blob@3.2.0"
+    },
+    {
+      "type": "library",
+      "name": "formdata-polyfill",
+      "version": "4.0.10",
+      "purl": "pkg:npm/formdata-polyfill@4.0.10"
+    },
+    {
+      "type": "library",
+      "name": "gaxios",
+      "version": "7.3.1",
+      "purl": "pkg:npm/gaxios@7.3.1"
+    },
+    {
+      "type": "library",
+      "name": "gcp-metadata",
+      "version": "8.1.2",
+      "purl": "pkg:npm/gcp-metadata@8.1.2"
+    },
+    {
+      "type": "library",
+      "name": "google-auth-library",
+      "version": "10.9.1",
+      "purl": "pkg:npm/google-auth-library@10.9.1"
+    },
+    {
+      "type": "library",
+      "name": "google-logging-utils",
+      "version": "1.1.3",
+      "purl": "pkg:npm/google-logging-utils@1.1.3"
+    },
+    {
+      "type": "library",
+      "name": "http-proxy-agent",
+      "version": "7.0.2",
+      "purl": "pkg:npm/http-proxy-agent@7.0.2"
+    },
+    {
+      "type": "library",
+      "name": "https-proxy-agent",
+      "version": "7.0.6",
+      "purl": "pkg:npm/https-proxy-agent@7.0.6"
+    },
+    {
+      "type": "library",
+      "name": "ignore",
+      "version": "7.0.5",
+      "purl": "pkg:npm/ignore@7.0.5"
+    },
+    {
+      "type": "library",
+      "name": "json-bigint",
+      "version": "1.0.0",
+      "purl": "pkg:npm/json-bigint@1.0.0"
+    },
+    {
+      "type": "library",
+      "name": "json-schema-to-ts",
+      "version": "3.1.1",
+      "purl": "pkg:npm/json-schema-to-ts@3.1.1"
+    },
+    {
+      "type": "library",
+      "name": "jwa",
+      "version": "2.0.1",
+      "purl": "pkg:npm/jwa@2.0.1"
+    },
+    {
+      "type": "library",
+      "name": "jws",
+      "version": "4.0.1",
+      "purl": "pkg:npm/jws@4.0.1"
+    },
+    {
+      "type": "library",
+      "name": "long",
+      "version": "5.3.2",
+      "purl": "pkg:npm/long@5.3.2"
+    },
+    {
+      "type": "library",
+      "name": "ms",
+      "version": "2.1.3",
+      "purl": "pkg:npm/ms@2.1.3"
+    },
+    {
+      "type": "library",
+      "name": "node-domexception",
+      "version": "1.0.0",
+      "purl": "pkg:npm/node-domexception@1.0.0"
+    },
+    {
+      "type": "library",
+      "name": "node-fetch",
+      "version": "3.3.2",
+      "purl": "pkg:npm/node-fetch@3.3.2"
+    },
+    {
+      "type": "library",
+      "name": "openai",
+      "version": "6.40.0",
+      "purl": "pkg:npm/openai@6.40.0"
+    },
+    {
+      "type": "library",
+      "name": "p-retry",
+      "version": "4.6.2",
+      "purl": "pkg:npm/p-retry@4.6.2"
+    },
+    {
+      "type": "library",
+      "name": "partial-json",
+      "version": "0.1.7",
+      "purl": "pkg:npm/partial-json@0.1.7"
+    },
+    {
+      "type": "library",
+      "name": "protobufjs",
+      "version": "7.6.5",
+      "purl": "pkg:npm/protobufjs@7.6.5"
+    },
+    {
+      "type": "library",
+      "name": "retry",
+      "version": "0.13.1",
+      "purl": "pkg:npm/retry@0.13.1"
+    },
+    {
+      "type": "library",
+      "name": "safe-buffer",
+      "version": "5.2.1",
+      "purl": "pkg:npm/safe-buffer@5.2.1"
+    },
+    {
+      "type": "library",
+      "name": "ts-algebra",
+      "version": "2.0.0",
+      "purl": "pkg:npm/ts-algebra@2.0.0"
+    },
+    {
+      "type": "library",
+      "name": "tslib",
+      "version": "2.8.1",
+      "purl": "pkg:npm/tslib@2.8.1"
+    },
+    {
+      "type": "library",
+      "name": "typebox",
+      "version": "1.3.7",
+      "purl": "pkg:npm/typebox@1.3.7"
+    },
+    {
+      "type": "library",
+      "name": "undici-types",
+      "version": "8.3.0",
+      "purl": "pkg:npm/undici-types@8.3.0"
+    },
+    {
+      "type": "library",
+      "name": "web-streams-polyfill",
+      "version": "3.3.3",
+      "purl": "pkg:npm/web-streams-polyfill@3.3.3"
+    },
+    {
+      "type": "library",
+      "name": "ws",
+      "version": "8.21.3",
+      "purl": "pkg:npm/ws@8.21.3"
+    },
+    {
+      "type": "library",
+      "name": "yaml",
+      "version": "2.9.0",
+      "purl": "pkg:npm/yaml@2.9.0"
+    }
+  ]
+}

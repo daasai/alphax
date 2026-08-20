@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "cleanInstallRuns": 2,
+  "evidenceFiles": [
+    "runtime-attestation.json",
+    "plugin-closure.json",
+    "license-report.json",
+    "sbom.cdx.json",
+    "protocol-matrix.json",
+    "autonomy-report.json"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "hashes": {
+        "runtime-attestation.json": "7f59e2cad9b8c70ba4c39d4e21c13c28528bf72a49a9bcfc7f73007b4ec06a59",
+        "plugin-closure.json": "31a30fb8a85128ca342d7ecf6ab08af8238d5205965861ee801eb0ad15e3fe5b",
+        "license-report.json": "49ca572fdb1bf1ada6a0ad33aca5b0e7aa5c8cf5913384504d6ba6964016a96a",
+        "sbom.cdx.json": "f9f33cba58fd4a550d225b6ac8b29331ee64fbdbb8b8d6f8256722bb0f2ec5b6",
+        "protocol-matrix.json": "72765e41066eca020524bb650731506c4d760d7dd7902ecc16dd9bed9dca8a3b",
+        "autonomy-report.json": "b40b1c64d5201e8282f0be9a565d27cb73691c7c6580fc4ad143c35d8fc92134"
+      }
+    },
+    {
+      "round": 2,
+      "hashes": {
+        "runtime-attestation.json": "7f59e2cad9b8c70ba4c39d4e21c13c28528bf72a49a9bcfc7f73007b4ec06a59",
+        "plugin-closure.json": "31a30fb8a85128ca342d7ecf6ab08af8238d5205965861ee801eb0ad15e3fe5b",
+        "license-report.json": "49ca572fdb1bf1ada6a0ad33aca5b0e7aa5c8cf5913384504d6ba6964016a96a",
+        "sbom.cdx.json": "f9f33cba58fd4a550d225b6ac8b29331ee64fbdbb8b8d6f8256722bb0f2ec5b6",
+        "protocol-matrix.json": "72765e41066eca020524bb650731506c4d760d7dd7902ecc16dd9bed9dca8a3b",
+        "autonomy-report.json": "b40b1c64d5201e8282f0be9a565d27cb73691c7c6580fc4ad143c35d8fc92134"
+      }
+    }
+  ],
+  "consistent": true
+}

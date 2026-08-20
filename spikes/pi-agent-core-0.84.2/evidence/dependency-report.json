@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "packageCount": 95,
+  "piPackages": [
+    {
+      "path": "node_modules/@earendil-works/pi-agent-core",
+      "name": "@earendil-works/pi-agent-core",
+      "version": "0.84.2",
+      "resolved": "https://registry.npmjs.org/@earendil-works/pi-agent-core/-/pi-agent-core-0.84.2.tgz",
+      "integrity": "sha512-8Pn3wSCxj0cfo5I6jxQYVB/3uuQRmHhAlEclyjqpOuMEdQMIODHizRogv56FLdbU+dTiGnybeHQ2N+sV1/L2YA==",
+      "license": "MIT"
+    },
+    {
+      "path": "node_modules/@earendil-works/pi-ai",
+      "name": "@earendil-works/pi-ai",
+      "version": "0.84.2",
+      "resolved": "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-0.84.2.tgz",
+      "integrity": "sha512-6MzsrYIYNVlE7SfpbL2yYb67Qo58p/7Q+xWG1RZvoX1P80aRCHSod2/13aFpxkow1lPO2LEh3c495J0Gwmyjig==",
+      "license": "MIT"
+    },
+    {
+      "path": "node_modules/@earendil-works/pi-session-backend-sqlite-node",
+      "name": "@earendil-works/pi-session-backend-sqlite-node",
+      "version": "0.84.2",
+      "resolved": "https://registry.npmjs.org/@earendil-works/pi-session-backend-sqlite-node/-/pi-session-backend-sqlite-node-0.84.2.tgz",
+      "integrity": "sha512-0VrMmogNeERG10I8ohpT1wY28XEDQgxeNYUv0UtfhFAp/96Hzjgqi3AlwuPVuPQ1uBg+bwHf7+D8Igq1Sk69vQ==",
+      "license": "MIT"
+    },
+    {
+      "path": "node_modules/@earendil-works/pi-telemetry",
+      "name": "@earendil-works/pi-telemetry",
+      "version": "0.84.2",
+      "resolved": "https://registry.npmjs.org/@earendil-works/pi-telemetry/-/pi-telemetry-0.84.2.tgz",
+      "integrity": "sha512-wg5caea7uIv1BHRBm2Y116RvFG4oSAiP5qk9tA2463PDGIr4K8M1Ceyyg5DOpF/shUUl0gk826yQJAeAcHYB9g==",
+      "license": "MIT"
+    }
+  ],
+  "forbidden": [],
+  "packagesWithoutLicense": [],
+  "source": {
+    "repository": "https://github.com/earendil-works/pi",
+    "gitHead": "914cf1472e715297caa30db4b9535d534a9eb718",
+    "verifiedFrom": "npm registry metadata for all three direct candidates on 2026-08-19"
+  },
+  "deprecatedObserved": [
+    "node-domexception@1.0.0"
+  ],
+  "criticalFiles": {
+    "package.json": "49ded6a2c7ff40b24009aa970c3524456877884b49f1c35e871bf1d12e9892ef",
+    "package-lock.json": "2a98691b770b1090fe086fd3cca3c9a8935a157ccb3bcfc9360f74fa2258e99d",
+    "src/minimal-agent.mjs": "6af313da799971f927356e6c94e30e4fbeb92ff2baed021b2c89d69869a40c00",
+    "src/managed-profile.mjs": "d263ad781187726d039a1ed18e0a5a6e9568348bc0415b85b3492eea4e7d2a65",
+    "tests/minimal-agent.test.mjs": "50d2654bbb88ee5eb76c72a308ca435ed4039f4d61808e7c63bf992837dffe98",
+    "tests/lifecycle.test.mjs": "3d6477dc929a0a0a51b15caf7274ced4f39ef3877ef9ce7d8d9fc4306e66b929",
+    "tests/security.test.mjs": "9ce52f4834df6a0cd15b3599b14d36ec18892289d2ba7902ea62b67a7025ec44",
+    "tests/session-sqlite.test.mjs": "f3d70460ab7395cf8a99d253c3624171ce25d489de44d6a791777a1ba73773b5",
+    "tests/process-isolation.test.mjs": "4a7f5f9eb998b394b6bdb35c2121221ac603009b948274b8e3b761203e2c9d5c",
+    "tests/parallel-ordering.test.mjs": "c6f926cd361d870c6939fe5a54dc3547b9c90f434dd2eb096b76e99329543c02",
+    "tests/autonomy.test.mjs": "80dfd3f326e9f393fe0a6239c0d76948f1d0747d61ab6a17c0b8dc289f7ce89e",
+    "scripts/run-live-deepseek.mjs": "82bdaaa8f71a6ce712890e2aa453e9dcc9117e671284d07cf48441dee7a312bf",
+    "scripts/worker-probe.mjs": "62b9e10abd2a708481f10d6de38a4bcd639942a3319248608b49d955f5523d72",
+    "config/macos-spike.sb": "e5f3135b1357c43e4c9b45a543f31a4cadddaf3cfd1f8e7ad18c209aa45ea62f"
+  },
+  "limitation": "pi-ai 将 Anthropic、AWS Bedrock、Google 和 OpenAI Provider SDK 一并带入传递闭包；未使用不等于未进入供应链。"
+}

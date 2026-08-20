@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "runtime": "node@24.19.0",
+  "npm": "10.9.2",
+  "runs": 2,
+  "packageCountPerRun": 95,
+  "rootLockSha256": "2a98691b770b1090fe086fd3cca3c9a8935a157ccb3bcfc9360f74fa2258e99d",
+  "installedLockSha256": "6027d00dff4918d4e6e199074ae625d13abe33364b9a6f52be045ff5c5ab6a24",
+  "hashesMatched": true,
+  "installScripts": false,
+  "warnings": [
+    "node-domexception@1.0.0 is deprecated"
+  ],
+  "incompatibleWorkspaceRuntimeObserved": "Alpha default Node 22.17.1 is below Pi required >=22.19.0"
+}

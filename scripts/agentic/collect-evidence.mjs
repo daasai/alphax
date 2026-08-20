@@ -26,6 +26,16 @@ const reports = existsSync(evidenceDir)
       .filter((name) => name.startsWith("verify-") && name.endsWith(".json"))
       .map((name) => JSON.parse(readFileSync(resolve(evidenceDir, name), "utf8")))
   : [];
+const replyQualityManifestPath = resolve(evidenceDir, "reply-quality/manifest.json");
+const replyQualityReportPath = resolve(evidenceDir, "reply-quality/report.html");
+const replyQuality = existsSync(replyQualityManifestPath)
+  ? JSON.parse(readFileSync(replyQualityManifestPath, "utf8"))
+  : null;
+const liveModelFixtureManifestPath = resolve(evidenceDir, "live-model-fixture/manifest.json");
+const liveModelFixtureReportPath = resolve(evidenceDir, "live-model-fixture/report.html");
+const liveModelFixture = existsSync(liveModelFixtureManifestPath)
+  ? JSON.parse(readFileSync(liveModelFixtureManifestPath, "utf8"))
+  : null;
 
 const manifest = {
   schemaVersion: 1,
@@ -49,6 +59,39 @@ const manifest = {
     generatedAt: report.generatedAt,
     path: reportPath(feature.id, report.mode),
   })),
+  replyQuality: {
+    manifestPresent: Boolean(replyQuality),
+    reportPresent: existsSync(replyQualityReportPath),
+    hardGatePassed: replyQuality?.hardGatePassed ?? false,
+    judgePassed: replyQuality?.automatedReview?.judgePassed ?? false,
+    financialEngineeringPassed: replyQuality?.automatedReview?.financialEngineering?.passed ?? false,
+    productQualityPassed: replyQuality?.automatedReview?.productQuality?.passed ?? false,
+    approvalReady: replyQuality?.automatedReview?.approvalReady ?? false,
+    automatedReviewGeneratedAt: replyQuality?.automatedReview?.generatedAt ?? null,
+    cases: replyQuality?.results?.length ?? 0,
+    runtimeKinds: [...new Set((replyQuality?.results ?? []).map((result) => result.runtimeKind))],
+    manifestPath: `${config.paths.artifacts}/${feature.id}/reply-quality/manifest.json`,
+    reportPath: `${config.paths.artifacts}/${feature.id}/reply-quality/report.html`,
+  },
+  liveModelFixture: {
+    manifestPresent: Boolean(liveModelFixture),
+    reportPresent: existsSync(liveModelFixtureReportPath),
+    passed: liveModelFixture?.passed ?? false,
+    lane: liveModelFixture?.lane ?? null,
+    provider: liveModelFixture?.provider ?? null,
+    configuredModel: liveModelFixture?.configuredModel ?? null,
+    model: liveModelFixture?.model ?? null,
+    modelAliasApplied: liveModelFixture?.modelAliasApplied ?? false,
+    modelAvailabilityVerified: liveModelFixture?.modelAvailabilityVerified ?? false,
+    rounds: liveModelFixture?.rounds ?? 0,
+    cases: liveModelFixture?.caseCount ?? 0,
+    runs: liveModelFixture?.runCount ?? 0,
+    fixtureOnly: liveModelFixture?.fixtureOnly ?? false,
+    productionDataUsed: liveModelFixture?.productionDataUsed ?? true,
+    credentialsRecorded: liveModelFixture?.credentialsRecorded ?? true,
+    manifestPath: `${config.paths.artifacts}/${feature.id}/live-model-fixture/manifest.json`,
+    reportPath: `${config.paths.artifacts}/${feature.id}/live-model-fixture/report.html`,
+  },
   limitations: delivery.limitations ?? [],
   rollback: delivery.rollback ?? "Revert the Feature commit before release.",
   approvals: delivery.approvals ?? {},
