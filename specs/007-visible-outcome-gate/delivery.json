@@ -48,7 +48,7 @@
   },
   "limitations": [
     "Feature 007 是治理门禁，不新增用户界面或生产能力。",
-    "实现已随 Feature 003 修复提交 84b174b 集成 main；本轮只补齐独立验证、证据和 Registry 状态。",
+    "实现已随 Feature 003 修复提交 830bb33 集成 main；本轮只补齐独立验证、证据和 Registry 状态。",
     "不授权 push 或部署。"
   ],
   "rollback": "回退 Feature 007 的完整性检查与治理接线；不得回退 Feature 003 已验证的用户可见修复。",
@@ -77,5 +77,5 @@
   "readyAt": "2026-08-20T04:57:18.034Z",
   "mergedAt": "2026-08-20T04:58:00.000Z",
   "completedAt": "2026-08-20T04:58:00.000Z",
-  "mergeCommit": "84b174b"
+  "mergeCommit": "830bb33"
 }

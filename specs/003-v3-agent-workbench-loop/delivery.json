@@ -144,9 +144,9 @@
   "readyAt": "2026-08-19T13:32:27.282Z",
   "mergedAt": "2026-08-19T13:32:27.282Z",
   "completedAt": "2026-08-19T13:32:27.282Z",
-  "mergeCommit": "84b174b",
+  "mergeCommit": "830bb33",
   "reconciliation": {
     "state": "historical-state-corrected",
-    "reason": "The approved recovery closure is integrated on main at 84b174b."
+    "reason": "The approved recovery closure is integrated on main at 830bb33."
   }
 }

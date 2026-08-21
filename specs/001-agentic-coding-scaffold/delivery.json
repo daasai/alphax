@@ -5,7 +5,7 @@
   "readyAt": "2026-08-17T08:16:45.667Z",
   "mergedAt": "2026-08-17T08:55:40.000Z",
   "completedAt": "2026-08-20T04:10:17.000Z",
-  "mergeCommit": "843d1a7",
+  "mergeCommit": "1532367",
   "reconciliation": {
     "state": "historically-reconciled",
     "previousState": "integrated-unreconciled",

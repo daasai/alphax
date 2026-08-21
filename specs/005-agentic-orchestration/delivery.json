@@ -3,7 +3,7 @@
   "featureId": "005-agentic-orchestration",
   "status": "completed",
   "completedAt": "2026-08-19T06:10:37Z",
-  "mergeCommit": "09e4a38",
+  "mergeCommit": "67eeb33",
   "risk": {
     "planned": "C2",
     "actual": "C2",

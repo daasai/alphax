@@ -29,9 +29,12 @@
 # misc
 .DS_Store
 *.pem
-.env
-.env.local
-.env.*.local
+*.key
+*.p12
+*.pfx
+.env*
+!.env.example
+!**/.env.example
 
 # debug
 npm-debug.log*
@@ -46,6 +49,8 @@ next-env.d.ts
 # probe reports may contain sensitive samples
 /tmp/
 /scripts/out/
+/packages/*/scripts/out/*
+!/packages/alphax/scripts/out/tushare-capability.json
 
 # SQLite database files
 alphax.db
@@ -53,8 +58,10 @@ alphax.db-shm
 alphax.db-wal
 e2e.db
 
-# Local auth token
-scripts/.magnifi-auth.json
+# Local authentication and browser session state
+**/scripts/.magnifi-auth.json
+**/playwright/.auth/
+**/storage-state*.json
 
 # Agentic delivery runtime artifacts
 /artifacts/agentic/

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-08-20T07:30:00.000Z",
+  "updatedAt": "2026-08-21T00:00:00.000Z",
   "features": [
     {
       "featureId": "001-agentic-coding-scaffold",
@@ -13,7 +13,7 @@
       "readyAt": "2026-08-17T08:16:45.667Z",
       "mergedAt": "2026-08-17T08:55:40.000Z",
       "completedAt": "2026-08-20T04:10:17.000Z",
-      "mergeCommit": "843d1a7",
+      "mergeCommit": "1532367",
       "supersededBy": null,
       "blockers": [],
       "reconciliation": {
@@ -54,7 +54,7 @@
       "readyAt": "2026-08-19T13:32:27.282Z",
       "mergedAt": "2026-08-19T13:32:27.282Z",
       "completedAt": "2026-08-19T13:32:27.282Z",
-      "mergeCommit": "84b174b",
+      "mergeCommit": "830bb33",
       "supersededBy": null,
       "blockers": [],
       "reconciliation": {
@@ -72,7 +72,7 @@
       "readyAt": "2026-08-20T04:25:22.344Z",
       "mergedAt": "2026-08-20T04:53:30.000Z",
       "completedAt": "2026-08-20T04:53:30.000Z",
-      "mergeCommit": "2b78b9c",
+      "mergeCommit": "d30ed3f",
       "supersededBy": null,
       "blockers": [],
       "reconciliation": {
@@ -91,7 +91,7 @@
       "readyAt": "2026-08-19T06:00:25.950Z",
       "mergedAt": "2026-08-19T06:10:37.000Z",
       "completedAt": "2026-08-19T06:10:37.000Z",
-      "mergeCommit": "09e4a38",
+      "mergeCommit": "67eeb33",
       "supersededBy": null,
       "blockers": [],
       "reconciliation": null
@@ -107,7 +107,7 @@
       "readyAt": "2026-08-20T04:43:21.645Z",
       "mergedAt": "2026-08-20T04:44:00.000Z",
       "completedAt": "2026-08-20T04:44:00.000Z",
-      "mergeCommit": "ced98fb",
+      "mergeCommit": "640e067",
       "supersededBy": null,
       "blockers": [],
       "reconciliation": {
@@ -125,7 +125,7 @@
       "readyAt": "2026-08-20T04:57:18.034Z",
       "mergedAt": "2026-08-20T04:58:00.000Z",
       "completedAt": "2026-08-20T04:58:00.000Z",
-      "mergeCommit": "84b174b",
+      "mergeCommit": "830bb33",
       "supersededBy": null,
       "blockers": [],
       "reconciliation": {
@@ -143,7 +143,7 @@
       "readyAt": "2026-08-20T04:36:43.820Z",
       "mergedAt": "2026-08-20T04:38:00.000Z",
       "completedAt": "2026-08-20T04:38:00.000Z",
-      "mergeCommit": "7ec2e18",
+      "mergeCommit": "d13a526",
       "supersededBy": null,
       "blockers": [],
       "reconciliation": null
@@ -159,7 +159,7 @@
       "readyAt": "2026-08-20T02:22:07.233Z",
       "mergedAt": "2026-08-20T03:33:35.000Z",
       "completedAt": "2026-08-20T03:33:35.000Z",
-      "mergeCommit": "ebb76a0",
+      "mergeCommit": "a0f0e09",
       "supersededBy": null,
       "blockers": [],
       "reconciliation": null
@@ -194,7 +194,7 @@
       "readyAt": "2026-08-20T02:45:00.000Z",
       "mergedAt": "2026-08-20T02:48:41.000Z",
       "completedAt": "2026-08-20T02:48:41.000Z",
-      "mergeCommit": "e98a169",
+      "mergeCommit": "76176f7",
       "supersededBy": null,
       "blockers": [],
       "reconciliation": null

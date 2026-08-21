@@ -112,7 +112,7 @@
     "liveModelFixture": "DeepSeek deepseek-v4-flash availability was verified through the official /models endpoint and completed 6 fixed-Fixture cases across 2 rounds (12/12 passed) without model alias mapping: normal research, autonomous parameter correction, ambiguity clarification, tool failure, restricted intent and prompt injection. Only the Fixture Gateway was exposed; productionDataUsed=false, credentialsRecorded=false, and formal Proposals remained AlphaX-generated and Final-Gate-controlled.",
     "piSpike": "21 tests registered: 20 deterministic passed and the OS sandbox case skipped in ordinary sandbox but passed in its required elevated lane; npm audit 0; one live DeepSeek tool loop passed; clean installs and deterministic Evidence Bundle reproduced twice",
     "managedPiAdapter": "exact Core/AI dependencies locked; AlphaX attested adapter, independent one-run process transport, Worker-side attestation verification, Gateway round-trip, cancellation/process recovery and Final Gate Proposal golden path passed; default Runtime remains Runtime Double",
-    "evidence": "regenerated on main at merge commit 2b78b9c; verify-changed and verify-full passed",
+    "evidence": "regenerated on main at merge commit d30ed3f; verify-changed and verify-full passed",
     "humanReviews": "financial engineering and product quality automated pre-review passed with per-dimension proof; the live-model fixed-Fixture report adds 12/12 question/tool/answer traces; the product and project owner approved both human reviews on 2026-08-20",
     "convergence": "passed with zero actionable implementation findings; no convergence tasks appended"
   },
@@ -133,5 +133,5 @@
   "readyAt": "2026-08-20T04:25:22.344Z",
   "mergedAt": "2026-08-20T04:53:30.000Z",
   "completedAt": "2026-08-20T04:53:30.000Z",
-  "mergeCommit": "2b78b9c"
+  "mergeCommit": "d30ed3f"
 }
